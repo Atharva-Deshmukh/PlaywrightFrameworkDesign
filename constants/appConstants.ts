@@ -1,5 +1,7 @@
 // Application Constants
 export const APP_CONSTANTS = {
+  API_BASE_URL: 'https://api.practicesoftwaretesting.com',
+
   TIMEOUTS: {
     DEFAULT: 20000,
     LONG: 60000,

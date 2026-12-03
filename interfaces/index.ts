@@ -18,3 +18,10 @@
 export type { RentalItem } from "./rentalItem";
 export type { SortOption } from "./sortOption";
 export type { ProductDetails } from "./productDetails";
+export type { Brand, BrandPayload } from "./brand";
+export type { Category, CategoryPayload } from "./category";
+export type { Product, ProductPayload, Paginated } from "./product";
+export type { User, UserPayload, UserAddress } from "./user";
+export type { Cart, CartItem, CartItemPayload } from "./cart";
+export type { Favorite } from "./favorite";
+export type { Invoice, InvoicePayload, GuestInvoicePayload, InvoiceStatus, PaymentMethod } from "./invoice";

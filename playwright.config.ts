@@ -80,25 +80,31 @@ export default defineConfig({
     },
 
     {
+      /* API tests only: no browser, no login setup. Each suite logs in itself through the API (BaseAPI.getApiAccessToken) */
+      name: 'api',
+      testMatch: '**/api/**/*.spec.ts',
+    },
+
+    {
       /* Authenticated contexts are created per-test by tests/fixtures.ts (adminPage), not here */
       name: 'chromium',
       use: { ...devices['Desktop Chrome'] },
       dependencies: ['setup'],
-      testIgnore: '**/preflight/**',
+      testIgnore: ['**/preflight/**', '**/api/**'],
     },
 
     {
       name: 'firefox',
       use: { ...devices['Desktop Firefox'] },
       dependencies: ['setup'],
-      testIgnore: '**/preflight/**',
+      testIgnore: ['**/preflight/**', '**/api/**'],
     },
 
     {
       name: 'webkit',
       use: { ...devices['Desktop Safari'] },
       dependencies: ['setup'],
-      testIgnore: '**/preflight/**',
+      testIgnore: ['**/preflight/**', '**/api/**'],
     },
 
     /* Test against mobile viewports. */
