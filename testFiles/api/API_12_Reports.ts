@@ -12,7 +12,7 @@ import { loginAsAdmin, registerCustomerAndLogin, TestCustomer } from "@helpers/a
  */
 export function ReportsApiSuite() {
 
-    const api = new ApiManager();
+    const apiManager = new ApiManager();
     let adminToken: string;
     let customer: TestCustomer;
 
@@ -28,19 +28,19 @@ export function ReportsApiSuite() {
     ];
 
     test.beforeAll('Log in as admin and register a customer', async ({ request }) => {
-        adminToken = await loginAsAdmin(api, request);
-        customer = await registerCustomerAndLogin(api, request);
+        adminToken = await loginAsAdmin(apiManager, request);
+        customer = await registerCustomerAndLogin(apiManager, request);
     });
 
     test.afterAll('Delete the customer created for the tests', async ({ request }) => {
-        await api.users().deleteUser(request, adminToken, customer.id);
+        await apiManager.users().deleteUser(request, adminToken, customer.id);
     });
 
     test.describe("Reports - /reports", () => {
 
         for (const report of reports) {
             test(`GET /reports/${report.name} returns the report for an admin`, async ({ request }) => {
-                const response = await api.reports().getReport(request, adminToken, report.name, report.query);
+                const response = await apiManager.reports().getReport(request, adminToken, report.name, report.query);
                 expect(response.status()).toBe(200);
 
                 const rows: Record<string, unknown>[] = await response.json();
@@ -54,7 +54,7 @@ export function ReportsApiSuite() {
         }
 
         test("GET /reports/total-sales-of-years returns the current year and the years before it", async ({ request }) => {
-            const response = await api.reports().getReport(request, adminToken, "total-sales-of-years", { years: "3" });
+            const response = await apiManager.reports().getReport(request, adminToken, "total-sales-of-years", { years: "3" });
             expect(response.status()).toBe(200);
 
             const rows: { year: number }[] = await response.json();
@@ -63,7 +63,7 @@ export function ReportsApiSuite() {
         });
 
         test("GET /reports/average-sales-per-month returns the twelve months of the year", async ({ request }) => {
-            const response = await api.reports().getReport(request, adminToken, "average-sales-per-month", { year: String(new Date().getFullYear()) });
+            const response = await apiManager.reports().getReport(request, adminToken, "average-sales-per-month", { year: String(new Date().getFullYear()) });
             expect(response.status()).toBe(200);
 
             const rows: { month: number }[] = await response.json();
@@ -71,12 +71,12 @@ export function ReportsApiSuite() {
         });
 
         test("GET /reports/customers-by-country with an invalid token is rejected", async ({ request }) => {
-            const response = await api.reports().getReport(request, "not-a-real-token", "customers-by-country");
+            const response = await apiManager.reports().getReport(request, "not-a-real-token", "customers-by-country");
             expect(response.status()).toBe(401);
         });
 
         test("GET /reports/customers-by-country is forbidden for a customer", async ({ request }) => {
-            const response = await api.reports().getReport(request, customer.accessToken, "customers-by-country");
+            const response = await apiManager.reports().getReport(request, customer.accessToken, "customers-by-country");
             expect(response.status()).toBe(403);
         });
     });

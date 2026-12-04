@@ -12,13 +12,13 @@ import type { Cart } from "@interfaces";
  */
 export function CartsApiSuite() {
 
-    const api = new ApiManager();
+    const apiManager = new ApiManager();
     let productId: string;
     let createdCartIds: string[] = [];
 
     /* Setup for tests that need an existing cart: creates one and remembers it for the cleanup in afterAll */
     async function createCartForTest(request: APIRequestContext): Promise<string> {
-        const response = await api.carts().createCart(request);
+        const response = await apiManager.carts().createCart(request);
         expect(response.status()).toBe(201);
 
         const { id } = await response.json();
@@ -27,19 +27,19 @@ export function CartsApiSuite() {
     }
 
     async function getCart(request: APIRequestContext, cartId: string): Promise<Cart> {
-        const response = await api.carts().getCartById(request, cartId);
+        const response = await apiManager.carts().getCartById(request, cartId);
         expect(response.status()).toBe(200);
         return response.json();
     }
 
     test.beforeAll('Pick a product to put in the carts', async ({ request }) => {
-        productId = await getExistingProductId(api, request);
+        productId = await getExistingProductId(apiManager, request);
     });
 
     /* A cart a test already deleted answers 404, which is not asserted */
     test.afterAll('Delete the carts created by the tests', async ({ request }) => {
         for (const cartId of createdCartIds) {
-            await api.carts().deleteCart(request, cartId);
+            await apiManager.carts().deleteCart(request, cartId);
         }
         createdCartIds = [];
     });
@@ -57,7 +57,7 @@ export function CartsApiSuite() {
         test("POST /carts/{id} adds a product to the cart", async ({ request }) => {
             const cartId = await createCartForTest(request);
 
-            const response = await api.carts().addItem(request, cartId, { product_id: productId, quantity: 2 });
+            const response = await apiManager.carts().addItem(request, cartId, { product_id: productId, quantity: 2 });
             expect(response.status()).toBe(200);
             expect(await response.json()).toEqual({ result: "item added or updated" });
 
@@ -71,7 +71,7 @@ export function CartsApiSuite() {
         test("POST /carts/{id} with no product and quantity is rejected with the missing fields", async ({ request }) => {
             const cartId = await createCartForTest(request);
 
-            const response = await api.carts().addItem(request, cartId, {});
+            const response = await apiManager.carts().addItem(request, cartId, {});
             expect(response.status()).toBe(422);
 
             const { errors } = await response.json();
@@ -81,9 +81,9 @@ export function CartsApiSuite() {
 
         test("GET /carts/{id} returns the cart", async ({ request }) => {
             const cartId = await createCartForTest(request);
-            await api.carts().addItem(request, cartId, { product_id: productId, quantity: 1 });
+            await apiManager.carts().addItem(request, cartId, { product_id: productId, quantity: 1 });
 
-            const response = await api.carts().getCartById(request, cartId);
+            const response = await apiManager.carts().getCartById(request, cartId);
             expect(response.status()).toBe(200);
 
             const cart: Cart = await response.json();
@@ -92,15 +92,15 @@ export function CartsApiSuite() {
         });
 
         test("GET /carts/{id} for an unknown id returns 404", async ({ request }) => {
-            const response = await api.carts().getCartById(request, "does-not-exist");
+            const response = await apiManager.carts().getCartById(request, "does-not-exist");
             expect(response.status()).toBe(404);
         });
 
         test("PUT /carts/{id}/product/quantity changes the quantity of a product", async ({ request }) => {
             const cartId = await createCartForTest(request);
-            await api.carts().addItem(request, cartId, { product_id: productId, quantity: 1 });
+            await apiManager.carts().addItem(request, cartId, { product_id: productId, quantity: 1 });
 
-            const response = await api.carts().updateItemQuantity(request, cartId, { product_id: productId, quantity: 5 });
+            const response = await apiManager.carts().updateItemQuantity(request, cartId, { product_id: productId, quantity: 5 });
             expect(response.status()).toBe(200);
 
             await test.step("The cart holds the new quantity", async () => {
@@ -113,15 +113,15 @@ export function CartsApiSuite() {
         test("PUT /carts/{id}/product/quantity with no product and quantity is rejected", async ({ request }) => {
             const cartId = await createCartForTest(request);
 
-            const response = await api.carts().updateItemQuantity(request, cartId, {});
+            const response = await apiManager.carts().updateItemQuantity(request, cartId, {});
             expect(response.status()).toBe(422);
         });
 
         test("DELETE /carts/{id}/product/{productId} removes the product from the cart", async ({ request }) => {
             const cartId = await createCartForTest(request);
-            await api.carts().addItem(request, cartId, { product_id: productId, quantity: 1 });
+            await apiManager.carts().addItem(request, cartId, { product_id: productId, quantity: 1 });
 
-            const response = await api.carts().removeItem(request, cartId, productId);
+            const response = await apiManager.carts().removeItem(request, cartId, productId);
             expect(response.status()).toBe(204);
 
             await test.step("The cart is empty again", async () => {
@@ -133,11 +133,11 @@ export function CartsApiSuite() {
         test("DELETE /carts/{id} removes the cart", async ({ request }) => {
             const cartId = await createCartForTest(request);
 
-            const response = await api.carts().deleteCart(request, cartId);
+            const response = await apiManager.carts().deleteCart(request, cartId);
             expect(response.status()).toBe(204);
 
             await test.step("The cart is gone", async () => {
-                const getResponse = await api.carts().getCartById(request, cartId);
+                const getResponse = await apiManager.carts().getCartById(request, cartId);
                 expect(getResponse.status()).toBe(404);
             });
         });

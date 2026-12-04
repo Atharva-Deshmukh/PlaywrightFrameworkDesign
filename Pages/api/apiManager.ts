@@ -13,8 +13,8 @@ import { UsersApi } from "@pages/api/usersApi";
     ApiManager, logs in once with getApiAccessToken (inherited from BaseAPI) and asks for the resource
     it needs. Each resource class is built on first use, then reused.
 
-        const api = new ApiManager();
-        api.brands().createBrand(request, payload)
+        const apiManager = new ApiManager();
+        apiManager.brands().createBrand(request, payload)
 */
 export class ApiManager extends BaseAPI {
 

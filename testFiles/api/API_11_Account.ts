@@ -12,24 +12,24 @@ import type { User } from "@interfaces";
  */
 export function AccountApiSuite() {
 
-    const api = new ApiManager();
+    const apiManager = new ApiManager();
     const NEW_PASSWORD = "An0ther!Passw0rd#2027";
     let adminToken: string;
     let createdCustomerIds: string[] = [];
 
     async function registerCustomerForTest(request: APIRequestContext): Promise<TestCustomer> {
-        const customer = await registerCustomerAndLogin(api, request);
+        const customer = await registerCustomerAndLogin(apiManager, request);
         createdCustomerIds.push(customer.id);
         return customer;
     }
 
     test.beforeAll('Log in as admin', async ({ request }) => {
-        adminToken = await loginAsAdmin(api, request);
+        adminToken = await loginAsAdmin(apiManager, request);
     });
 
     test.afterAll('Delete the customers created by the tests', async ({ request }) => {
         for (const customerId of createdCustomerIds) {
-            await api.users().deleteUser(request, adminToken, customerId);
+            await apiManager.users().deleteUser(request, adminToken, customerId);
         }
         createdCustomerIds = [];
     });
@@ -39,7 +39,7 @@ export function AccountApiSuite() {
         test("POST /users/login returns a bearer token", async ({ request }) => {
             const customer = await registerCustomerForTest(request);
 
-            const response = await api.users().login(request, { email: customer.email, password: customer.password });
+            const response = await apiManager.users().login(request, { email: customer.email, password: customer.password });
             expect(response.status()).toBe(200);
 
             const body = await response.json();
@@ -51,18 +51,18 @@ export function AccountApiSuite() {
         test("POST /users/login with a wrong password is rejected", async ({ request }) => {
             const customer = await registerCustomerForTest(request);
 
-            const response = await api.users().login(request, { email: customer.email, password: "Wr0ng!Passw0rd#1" });
+            const response = await apiManager.users().login(request, { email: customer.email, password: "Wr0ng!Passw0rd#1" });
             expect(response.status()).toBe(401);
             expect(await response.json()).not.toHaveProperty("access_token");
         });
 
         test("POST /users/login with an e-mail that is not registered is rejected", async ({ request }) => {
-            const response = await api.users().login(request, { email: "api-auto-nobody@example.com", password: "Wr0ng!Passw0rd#1" });
+            const response = await apiManager.users().login(request, { email: "api-auto-nobody@example.com", password: "Wr0ng!Passw0rd#1" });
             expect(response.status()).toBe(401);
         });
 
         test("POST /users/login with no credentials is rejected", async ({ request }) => {
-            const response = await api.users().login(request, {});
+            const response = await apiManager.users().login(request, {});
             expect(response.status()).toBe(401);
         });
     });
@@ -72,7 +72,7 @@ export function AccountApiSuite() {
         test("GET /users/me returns the logged-in user", async ({ request }) => {
             const customer = await registerCustomerForTest(request);
 
-            const response = await api.users().getCurrentUser(request, customer.accessToken);
+            const response = await apiManager.users().getCurrentUser(request, customer.accessToken);
             expect(response.status()).toBe(200);
 
             const me: User = await response.json();
@@ -81,7 +81,7 @@ export function AccountApiSuite() {
         });
 
         test("GET /users/me with an invalid token is rejected", async ({ request }) => {
-            const response = await api.users().getCurrentUser(request, "not-a-real-token");
+            const response = await apiManager.users().getCurrentUser(request, "not-a-real-token");
             expect(response.status()).toBe(401);
         });
     });
@@ -91,33 +91,33 @@ export function AccountApiSuite() {
         test("GET /users/refresh returns a new token and retires the old one", async ({ request }) => {
             const customer = await registerCustomerForTest(request);
 
-            const response = await api.users().refreshToken(request, customer.accessToken);
+            const response = await apiManager.users().refreshToken(request, customer.accessToken);
             expect(response.status()).toBe(200);
             const { access_token: newToken } = await response.json();
             expect(newToken).toBeTruthy();
             expect(newToken).not.toBe(customer.accessToken);
 
             await test.step("The new token works and the old one does not", async () => {
-                expect((await api.users().getCurrentUser(request, newToken)).status()).toBe(200);
-                expect((await api.users().getCurrentUser(request, customer.accessToken)).status()).toBe(401);
+                expect((await apiManager.users().getCurrentUser(request, newToken)).status()).toBe(200);
+                expect((await apiManager.users().getCurrentUser(request, customer.accessToken)).status()).toBe(401);
             });
         });
 
         test("GET /users/logout invalidates the token", async ({ request }) => {
             const customer = await registerCustomerForTest(request);
 
-            const response = await api.users().logout(request, customer.accessToken);
+            const response = await apiManager.users().logout(request, customer.accessToken);
             expect(response.status()).toBe(200);
             expect(await response.json()).toEqual({ message: "Successfully logged out" });
 
             await test.step("The token no longer works", async () => {
-                const meResponse = await api.users().getCurrentUser(request, customer.accessToken);
+                const meResponse = await apiManager.users().getCurrentUser(request, customer.accessToken);
                 expect(meResponse.status()).toBe(401);
             });
         });
 
         test("GET /users/logout with an invalid token is rejected", async ({ request }) => {
-            const response = await api.users().logout(request, "not-a-real-token");
+            const response = await apiManager.users().logout(request, "not-a-real-token");
             expect(response.status()).toBe(401);
         });
     });
@@ -127,7 +127,7 @@ export function AccountApiSuite() {
         test("POST /users/change-password replaces the password", async ({ request }) => {
             const customer = await registerCustomerForTest(request);
 
-            const response = await api.users().changePassword(request, customer.accessToken, {
+            const response = await apiManager.users().changePassword(request, customer.accessToken, {
                 current_password: customer.password,
                 new_password: NEW_PASSWORD,
                 new_password_confirmation: NEW_PASSWORD,
@@ -136,10 +136,10 @@ export function AccountApiSuite() {
             expect(await response.json()).toEqual({ success: true });
 
             await test.step("The new password logs in and the old one does not", async () => {
-                const newLogin = await api.users().login(request, { email: customer.email, password: NEW_PASSWORD });
+                const newLogin = await apiManager.users().login(request, { email: customer.email, password: NEW_PASSWORD });
                 expect(newLogin.status()).toBe(200);
 
-                const oldLogin = await api.users().login(request, { email: customer.email, password: customer.password });
+                const oldLogin = await apiManager.users().login(request, { email: customer.email, password: customer.password });
                 expect(oldLogin.status()).toBe(401);
             });
         });
@@ -147,7 +147,7 @@ export function AccountApiSuite() {
         test("POST /users/change-password with a wrong current password is rejected", async ({ request }) => {
             const customer = await registerCustomerForTest(request);
 
-            const response = await api.users().changePassword(request, customer.accessToken, {
+            const response = await apiManager.users().changePassword(request, customer.accessToken, {
                 current_password: "Wr0ng!Passw0rd#1",
                 new_password: NEW_PASSWORD,
                 new_password_confirmation: NEW_PASSWORD,
@@ -156,7 +156,7 @@ export function AccountApiSuite() {
             expect((await response.json()).success).toBe(false);
 
             await test.step("The old password still works", async () => {
-                const login = await api.users().login(request, { email: customer.email, password: customer.password });
+                const login = await apiManager.users().login(request, { email: customer.email, password: customer.password });
                 expect(login.status()).toBe(200);
             });
         });
@@ -164,7 +164,7 @@ export function AccountApiSuite() {
         test("POST /users/change-password with a weak or unconfirmed new password is rejected", async ({ request }) => {
             const customer = await registerCustomerForTest(request);
 
-            const response = await api.users().changePassword(request, customer.accessToken, {
+            const response = await apiManager.users().changePassword(request, customer.accessToken, {
                 current_password: customer.password,
                 new_password: "weak",
                 new_password_confirmation: "different",
@@ -174,7 +174,7 @@ export function AccountApiSuite() {
         });
 
         test("POST /users/change-password with an invalid token is rejected", async ({ request }) => {
-            const response = await api.users().changePassword(request, "not-a-real-token", {
+            const response = await apiManager.users().changePassword(request, "not-a-real-token", {
                 current_password: "x",
                 new_password: NEW_PASSWORD,
                 new_password_confirmation: NEW_PASSWORD,
@@ -185,7 +185,7 @@ export function AccountApiSuite() {
         test("POST /users/forgot-password accepts the e-mail of a registered customer", async ({ request }) => {
             const customer = await registerCustomerForTest(request);
 
-            const response = await api.users().forgotPassword(request, customer.email);
+            const response = await apiManager.users().forgotPassword(request, customer.email);
             expect(response.status()).toBe(200);
             expect(await response.json()).toEqual({ success: true });
         });

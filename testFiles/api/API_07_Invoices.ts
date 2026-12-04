@@ -16,7 +16,7 @@ import type { Invoice, InvoicePayload, Paginated } from "@interfaces";
  */
 export function InvoicesApiSuite() {
 
-    const api = new ApiManager();
+    const apiManager = new ApiManager();
     let adminToken: string;
     let customer: TestCustomer;
     let productId: string;
@@ -25,12 +25,12 @@ export function InvoicesApiSuite() {
 
     /* A cart with one product: an invoice is created from a cart */
     async function createCartForInvoice(request: APIRequestContext): Promise<string> {
-        const cartResponse = await api.carts().createCart(request);
+        const cartResponse = await apiManager.carts().createCart(request);
         expect(cartResponse.status()).toBe(201);
         const { id } = await cartResponse.json();
         createdCartIds.push(id);
 
-        const itemResponse = await api.carts().addItem(request, id, { product_id: productId, quantity: 1 });
+        const itemResponse = await apiManager.carts().addItem(request, id, { product_id: productId, quantity: 1 });
         expect(itemResponse.status()).toBe(200);
         return id;
     }
@@ -38,20 +38,20 @@ export function InvoicesApiSuite() {
     /* Setup for tests that need an existing invoice: creates one for the customer and returns it as the API stores it */
     async function createInvoiceForTest(request: APIRequestContext, overrides: Partial<InvoicePayload> = {}): Promise<{ invoice: Invoice; payload: InvoicePayload }> {
         const payload = buildInvoicePayload(address, await createCartForInvoice(request), overrides);
-        const response = await api.invoices().createInvoice(request, customer.accessToken, payload);
+        const response = await apiManager.invoices().createInvoice(request, customer.accessToken, payload);
         expect(response.status()).toBe(201);
 
         const { id } = await response.json();
-        const getResponse = await api.invoices().getInvoiceById(request, customer.accessToken, id);
+        const getResponse = await apiManager.invoices().getInvoiceById(request, customer.accessToken, id);
         return { invoice: await getResponse.json(), payload };
     }
 
     test.beforeAll('Register a customer, pick a product and look up a valid address', async ({ request }) => {
-        adminToken = await loginAsAdmin(api, request);
-        customer = await registerCustomerAndLogin(api, request);
-        productId = await getExistingProductId(api, request);
+        adminToken = await loginAsAdmin(apiManager, request);
+        customer = await registerCustomerAndLogin(apiManager, request);
+        productId = await getExistingProductId(apiManager, request);
 
-        const lookupResponse = await api.postcode().lookupPostcode(request, INVOICE_POSTCODE_QUERY);
+        const lookupResponse = await apiManager.postcode().lookupPostcode(request, INVOICE_POSTCODE_QUERY);
         expect(lookupResponse.status()).toBe(200);
         address = await lookupResponse.json();
     });
@@ -59,10 +59,10 @@ export function InvoicesApiSuite() {
     /* The customer is only deleted when they own no invoice, which the API answers with 409 otherwise; that is not asserted */
     test.afterAll('Delete the carts and the customer created by the tests', async ({ request }) => {
         for (const cartId of createdCartIds) {
-            await api.carts().deleteCart(request, cartId);
+            await apiManager.carts().deleteCart(request, cartId);
         }
         createdCartIds = [];
-        await api.users().deleteUser(request, adminToken, customer.id);
+        await apiManager.users().deleteUser(request, adminToken, customer.id);
     });
 
     test.describe("Invoices - /invoices", () => {
@@ -70,7 +70,7 @@ export function InvoicesApiSuite() {
         test("POST /invoices creates an invoice from a cart", async ({ request }) => {
             const payload = buildInvoicePayload(address, await createCartForInvoice(request));
 
-            const response = await api.invoices().createInvoice(request, customer.accessToken, payload);
+            const response = await apiManager.invoices().createInvoice(request, customer.accessToken, payload);
             expect(response.status()).toBe(201);
 
             const created = await response.json();
@@ -79,7 +79,7 @@ export function InvoicesApiSuite() {
             expect(created.total).toBeGreaterThan(0);
 
             await test.step("The invoice can be read back with its lines and payment", async () => {
-                const getResponse = await api.invoices().getInvoiceById(request, customer.accessToken, created.id);
+                const getResponse = await apiManager.invoices().getInvoiceById(request, customer.accessToken, created.id);
                 expect(getResponse.status()).toBe(200);
 
                 const invoice: Invoice = await getResponse.json();
@@ -90,7 +90,7 @@ export function InvoicesApiSuite() {
         });
 
         test("POST /invoices with empty fields is rejected with the missing fields", async ({ request }) => {
-            const response = await api.invoices().createInvoice(request, customer.accessToken, {});
+            const response = await apiManager.invoices().createInvoice(request, customer.accessToken, {});
 
             expect(response.status()).toBe(422);
             const errors = await response.json();
@@ -102,7 +102,7 @@ export function InvoicesApiSuite() {
         test("POST /invoices with a city that does not belong to the country is rejected", async ({ request }) => {
             const payload = buildInvoicePayload(address, await createCartForInvoice(request), { billing_city: "Nowhereville" });
 
-            const response = await api.invoices().createInvoice(request, customer.accessToken, payload);
+            const response = await apiManager.invoices().createInvoice(request, customer.accessToken, payload);
             expect(response.status()).toBe(422);
             expect(await response.json()).toHaveProperty("billing_country");
         });
@@ -110,14 +110,14 @@ export function InvoicesApiSuite() {
         test("POST /invoices with an invalid token is rejected", async ({ request }) => {
             const payload = buildInvoicePayload(address, await createCartForInvoice(request));
 
-            const response = await api.invoices().createInvoice(request, "not-a-real-token", payload);
+            const response = await apiManager.invoices().createInvoice(request, "not-a-real-token", payload);
             expect(response.status()).toBe(401);
         });
 
         test("POST /invoices/guest creates an invoice that belongs to no user", async ({ request }) => {
             const payload = buildGuestInvoicePayload(address, await createCartForInvoice(request));
 
-            const response = await api.invoices().createGuestInvoice(request, payload);
+            const response = await apiManager.invoices().createGuestInvoice(request, payload);
             expect(response.status()).toBe(201);
 
             const created = await response.json();
@@ -126,7 +126,7 @@ export function InvoicesApiSuite() {
         });
 
         test("POST /invoices/guest with empty fields is rejected with the missing fields", async ({ request }) => {
-            const response = await api.invoices().createGuestInvoice(request, {});
+            const response = await apiManager.invoices().createGuestInvoice(request, {});
 
             expect(response.status()).toBe(422);
             const { errors } = await response.json();
@@ -138,7 +138,7 @@ export function InvoicesApiSuite() {
         test("GET /invoices lists the invoices of the customer, including a new one", async ({ request }) => {
             const { invoice } = await createInvoiceForTest(request);
 
-            const response = await api.invoices().getInvoices(request, customer.accessToken);
+            const response = await apiManager.invoices().getInvoices(request, customer.accessToken);
             expect(response.status()).toBe(200);
 
             const page: Paginated<Invoice> = await response.json();
@@ -147,7 +147,7 @@ export function InvoicesApiSuite() {
         });
 
         test("GET /invoices lists the invoices of every customer for an admin", async ({ request }) => {
-            const response = await api.invoices().getInvoices(request, adminToken);
+            const response = await apiManager.invoices().getInvoices(request, adminToken);
             expect(response.status()).toBe(200);
 
             const page: Paginated<Invoice> = await response.json();
@@ -156,14 +156,14 @@ export function InvoicesApiSuite() {
         });
 
         test("GET /invoices with an invalid token is rejected", async ({ request }) => {
-            const response = await api.invoices().getInvoices(request, "not-a-real-token");
+            const response = await apiManager.invoices().getInvoices(request, "not-a-real-token");
             expect(response.status()).toBe(401);
         });
 
         test("GET /invoices/{id} returns the invoice", async ({ request }) => {
             const { invoice, payload } = await createInvoiceForTest(request);
 
-            const response = await api.invoices().getInvoiceById(request, customer.accessToken, invoice.id);
+            const response = await apiManager.invoices().getInvoiceById(request, customer.accessToken, invoice.id);
             expect(response.status()).toBe(200);
             expect(await response.json()).toMatchObject({
                 id: invoice.id,
@@ -174,7 +174,7 @@ export function InvoicesApiSuite() {
         });
 
         test("GET /invoices/{id} for an unknown id returns 404", async ({ request }) => {
-            const response = await api.invoices().getInvoiceById(request, customer.accessToken, "does-not-exist");
+            const response = await apiManager.invoices().getInvoiceById(request, customer.accessToken, "does-not-exist");
             expect(response.status()).toBe(404);
         });
 
@@ -182,12 +182,12 @@ export function InvoicesApiSuite() {
             const { invoice, payload } = await createInvoiceForTest(request);
             const newValues = { ...payload, billing_street: "Replaced Street 99" };
 
-            const response = await api.invoices().updateInvoice(request, customer.accessToken, invoice.id, newValues);
+            const response = await apiManager.invoices().updateInvoice(request, customer.accessToken, invoice.id, newValues);
             expect(response.status()).toBe(200);
             expect(await response.json()).toEqual({ success: true });
 
             await test.step("The new street is stored", async () => {
-                const getResponse = await api.invoices().getInvoiceById(request, customer.accessToken, invoice.id);
+                const getResponse = await apiManager.invoices().getInvoiceById(request, customer.accessToken, invoice.id);
                 expect(await getResponse.json()).toMatchObject({ id: invoice.id, billing_street: "Replaced Street 99" });
             });
         });
@@ -195,12 +195,12 @@ export function InvoicesApiSuite() {
         test("PATCH /invoices/{id} changes only the field that is sent", async ({ request }) => {
             const { invoice } = await createInvoiceForTest(request);
 
-            const response = await api.invoices().patchInvoice(request, customer.accessToken, invoice.id, { billing_street: "Patched Street 1" });
+            const response = await apiManager.invoices().patchInvoice(request, customer.accessToken, invoice.id, { billing_street: "Patched Street 1" });
             expect(response.status()).toBe(200);
             expect(await response.json()).toEqual({ success: true });
 
             await test.step("The street changed and the city did not", async () => {
-                const getResponse = await api.invoices().getInvoiceById(request, customer.accessToken, invoice.id);
+                const getResponse = await apiManager.invoices().getInvoiceById(request, customer.accessToken, invoice.id);
                 expect(await getResponse.json()).toMatchObject({ id: invoice.id, billing_street: "Patched Street 1", billing_city: invoice.billing_city });
             });
         });
@@ -208,14 +208,14 @@ export function InvoicesApiSuite() {
         test("PUT and PATCH /invoices/{id} are refused for someone who does not own the invoice", async ({ request }) => {
             const { invoice, payload } = await createInvoiceForTest(request);
 
-            const putResponse = await api.invoices().updateInvoice(request, adminToken, invoice.id, { ...payload, billing_street: "Not Yours 1" });
+            const putResponse = await apiManager.invoices().updateInvoice(request, adminToken, invoice.id, { ...payload, billing_street: "Not Yours 1" });
             expect(putResponse.status()).toBe(404);
 
-            const patchResponse = await api.invoices().patchInvoice(request, adminToken, invoice.id, { billing_street: "Not Yours 2" });
+            const patchResponse = await apiManager.invoices().patchInvoice(request, adminToken, invoice.id, { billing_street: "Not Yours 2" });
             expect(patchResponse.status()).toBe(404);
 
             await test.step("The invoice is unchanged", async () => {
-                const getResponse = await api.invoices().getInvoiceById(request, customer.accessToken, invoice.id);
+                const getResponse = await apiManager.invoices().getInvoiceById(request, customer.accessToken, invoice.id);
                 expect((await getResponse.json()).billing_street).toBe(invoice.billing_street);
             });
         });
@@ -223,12 +223,12 @@ export function InvoicesApiSuite() {
         test("PUT /invoices/{id}/status changes the status and its message", async ({ request }) => {
             const { invoice } = await createInvoiceForTest(request);
 
-            const response = await api.invoices().updateInvoiceStatus(request, adminToken, invoice.id, { status: "SHIPPED", status_message: "On its way" });
+            const response = await apiManager.invoices().updateInvoiceStatus(request, adminToken, invoice.id, { status: "SHIPPED", status_message: "On its way" });
             expect(response.status()).toBe(200);
             expect(await response.json()).toEqual({ success: true });
 
             await test.step("The new status is stored", async () => {
-                const getResponse = await api.invoices().getInvoiceById(request, customer.accessToken, invoice.id);
+                const getResponse = await apiManager.invoices().getInvoiceById(request, customer.accessToken, invoice.id);
                 expect(await getResponse.json()).toMatchObject({ id: invoice.id, status: "SHIPPED", status_message: "On its way" });
             });
         });
@@ -236,7 +236,7 @@ export function InvoicesApiSuite() {
         test("PUT /invoices/{id}/status with a status that does not exist is rejected", async ({ request }) => {
             const { invoice } = await createInvoiceForTest(request);
 
-            const response = await api.invoices().updateInvoiceStatus(request, adminToken, invoice.id, { status: "NOT_A_STATUS" });
+            const response = await apiManager.invoices().updateInvoiceStatus(request, adminToken, invoice.id, { status: "NOT_A_STATUS" });
             expect(response.status()).toBe(422);
             expect((await response.json()).errors).toHaveProperty("status");
         });
@@ -244,7 +244,7 @@ export function InvoicesApiSuite() {
         test("GET /invoices/search finds an invoice by its number", async ({ request }) => {
             const { invoice } = await createInvoiceForTest(request);
 
-            const response = await api.invoices().searchInvoices(request, customer.accessToken, { q: invoice.invoice_number });
+            const response = await apiManager.invoices().searchInvoices(request, customer.accessToken, { q: invoice.invoice_number });
             expect(response.status()).toBe(200);
 
             const page: Paginated<Invoice> = await response.json();
@@ -252,7 +252,7 @@ export function InvoicesApiSuite() {
         });
 
         test("GET /invoices/search with an invalid token is rejected", async ({ request }) => {
-            const response = await api.invoices().searchInvoices(request, "not-a-real-token", { q: "INV" });
+            const response = await apiManager.invoices().searchInvoices(request, "not-a-real-token", { q: "INV" });
             expect(response.status()).toBe(401);
         });
 
@@ -260,7 +260,7 @@ export function InvoicesApiSuite() {
         test("GET /invoices/{number}/download-pdf-status reports the state of the PDF", async ({ request }) => {
             const { invoice } = await createInvoiceForTest(request);
 
-            const response = await api.invoices().getPdfStatus(request, customer.accessToken, invoice.invoice_number);
+            const response = await apiManager.invoices().getPdfStatus(request, customer.accessToken, invoice.invoice_number);
             expect([200, 400]).toContain(response.status());
             expect((await response.json()).status).toMatch(/^(NOT_INITIATED|INITIATED)$/);
         });
@@ -268,18 +268,18 @@ export function InvoicesApiSuite() {
         test("GET /invoices/{number}/download-pdf has no document until the PDF is generated", async ({ request }) => {
             const { invoice } = await createInvoiceForTest(request);
 
-            const response = await api.invoices().downloadPdf(request, customer.accessToken, invoice.invoice_number);
+            const response = await apiManager.invoices().downloadPdf(request, customer.accessToken, invoice.invoice_number);
             expect(response.status()).toBe(404);
         });
 
         test("DELETE /invoices/{id} is not allowed and keeps the invoice", async ({ request }) => {
             const { invoice } = await createInvoiceForTest(request);
 
-            const response = await api.invoices().deleteInvoice(request, adminToken, invoice.id);
+            const response = await apiManager.invoices().deleteInvoice(request, adminToken, invoice.id);
             expect(response.status()).toBe(405);
 
             await test.step("The invoice still exists", async () => {
-                const getResponse = await api.invoices().getInvoiceById(request, customer.accessToken, invoice.id);
+                const getResponse = await apiManager.invoices().getInvoiceById(request, customer.accessToken, invoice.id);
                 expect(getResponse.status()).toBe(200);
             });
         });
