@@ -2,8 +2,8 @@ name: API Scheduled Tests
 
 on:
   schedule:
-    # 20:30 UTC = 02:00 IST, on odd days of the month (1, 3, 5, ...). Scheduled runs only fire from the default branch
-    - cron: "30 20 */2 * *"
+    # 18:30 UTC on Sunday = 00:00 (12 AM) IST on Monday, once a week. Scheduled runs only fire from the default branch
+    - cron: "30 18 * * 0"
   workflow_dispatch:
 
 permissions:
