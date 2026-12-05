@@ -1,9 +1,9 @@
-name: API Nightly
+name: API Scheduled Tests
 
 on:
   schedule:
-    # 20:30 UTC = 02:00 IST, every day. Scheduled runs only fire from the default branch
-    - cron: "30 20 * * *"
+    # 20:30 UTC = 02:00 IST, on odd days of the month (1, 3, 5, ...). Scheduled runs only fire from the default branch
+    - cron: "30 20 */2 * *"
   workflow_dispatch:
 
 permissions:
@@ -33,15 +33,17 @@ jobs:
 
       # API tests use only the request fixture, so no browsers are installed
       - name: Run contract-based API tests
-        run: npm run test:api:contract -- --reporter=list,html
+        run: npm run test:api:contract
 
       - name: Upload report
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v4
         with:
           name: api-contract-report
-          path: playwright-report/
-          retention-days: 14
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 7
 
   workflow-api-tests:
     name: API workflow-based tests
@@ -63,12 +65,14 @@ jobs:
         run: echo '{}' > user-secret.json
 
       - name: Run workflow-based API tests
-        run: npm run test:api:workflow -- --reporter=list,html
+        run: npm run test:api:workflow
 
       - name: Upload report
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v4
         with:
           name: api-workflow-report
-          path: playwright-report/
-          retention-days: 14
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 7
