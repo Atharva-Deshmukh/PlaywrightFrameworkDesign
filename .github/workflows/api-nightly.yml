@@ -76,3 +76,55 @@ jobs:
             playwright-report/
             test-results/
           retention-days: 7
+
+  # Runs after both test jobs (even when they fail) and publishes their reports to GitHub Pages
+  publish-report:
+    name: Publish reports to GitHub Pages
+    needs: [contract-api-tests, workflow-api-tests]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: api-contract-report
+          path: site/contract
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: api-workflow-report
+          path: site/workflow
+
+      # Each artifact holds playwright-report/ and test-results/; the site only needs the report, served from /contract/ and /workflow/
+      - name: Build the site
+        run: |
+          for suite in contract workflow; do
+            mv site/$suite/playwright-report/* site/$suite/
+            rm -rf site/$suite/playwright-report site/$suite/test-results
+          done
+          cat > site/index.html <<'EOF'
+          <!doctype html>
+          <meta charset="utf-8">
+          <title>API test reports</title>
+          <h1>Latest API test reports</h1>
+          <ul>
+            <li><a href="contract/">Contract-based tests</a></li>
+            <li><a href="workflow/">Workflow-based tests</a></li>
+          </ul>
+          EOF
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+      - id: deployment
+        uses: actions/deploy-pages@v4
