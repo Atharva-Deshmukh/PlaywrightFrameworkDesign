@@ -1,0 +1,74 @@
+name: API Nightly
+
+on:
+  schedule:
+    # 20:30 UTC = 02:00 IST, every day. Scheduled runs only fire from the default branch
+    - cron: "30 20 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  # The two jobs have no `needs`, so they start together on separate runners
+  contract-api-tests:
+    name: API contract-based tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      PASSWORD: ${{ secrets.PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+          cache: npm
+
+      - run: npm ci
+
+      # Users.ts imports this git-ignored file for MFA secrets; API tests do not need any
+      - name: Create empty user-secret.json
+        run: echo '{}' > user-secret.json
+
+      # API tests use only the request fixture, so no browsers are installed
+      - name: Run contract-based API tests
+        run: npm run test:api:contract -- --reporter=list,html
+
+      - name: Upload report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: api-contract-report
+          path: playwright-report/
+          retention-days: 14
+
+  workflow-api-tests:
+    name: API workflow-based tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      PASSWORD: ${{ secrets.PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+          cache: npm
+
+      - run: npm ci
+
+      - name: Create empty user-secret.json
+        run: echo '{}' > user-secret.json
+
+      - name: Run workflow-based API tests
+        run: npm run test:api:workflow -- --reporter=list,html
+
+      - name: Upload report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: api-workflow-report
+          path: playwright-report/
+          retention-days: 14
