@@ -2,7 +2,7 @@ import { test, expect, APIRequestContext } from "@playwright/test";
 import { ApiManager } from "@pages/api/apiManager";
 import { buildCategoryPayload } from "@testdata/apiData";
 import type { Category } from "@interfaces";
-import { getUser } from "../../Users";
+import { getUser } from "../../../Users";
 
 /**
  * CategoriesApiSuite - CRUD of /categories

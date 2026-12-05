@@ -2,7 +2,7 @@ import { test, expect, APIRequestContext } from "@playwright/test";
 import { ApiManager } from "@pages/api/apiManager";
 import { API_USER_PASSWORD, buildUserPayload } from "@testdata/apiData";
 import type { Paginated, User, UserPayload } from "@interfaces";
-import { getUser } from "../../Users";
+import { getUser } from "../../../Users";
 
 /**
  * UsersApiSuite - CRUD of /users

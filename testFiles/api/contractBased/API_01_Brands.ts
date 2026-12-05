@@ -2,7 +2,7 @@ import { test, expect, APIRequestContext } from "@playwright/test";
 import { ApiManager } from "@pages/api/apiManager";
 import { buildBrandPayload } from "@testdata/apiData";
 import type { Brand } from "@interfaces";
-import { getUser } from "../../Users";
+import { getUser } from "../../../Users";
 
 /**
  * BrandsApiSuite - CRUD of /brands
