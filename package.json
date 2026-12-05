@@ -15,6 +15,8 @@
     "prepare": "husky",
     "test:preflight": "playwright test --project=auth-preflight",
     "test:api": "playwright test --project=api",
+    "test:api:contract": "playwright test --project=api tests/api/contract-based",
+    "test:api:workflow": "playwright test --project=api tests/api/workflow-based",
     "lint:commit": "commitlint --from=origin/master --format ./commitlint.formatter.js"
   },
   "dependencies": {
