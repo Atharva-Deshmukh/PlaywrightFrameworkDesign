@@ -1,4 +1,4 @@
-import { Page, Locator } from "@playwright/test";
+import { Page, Locator, expect } from "@playwright/test";
 import { APP_CONSTANTS } from "@constants/appConstants";
 
 /* Encapsulates the "Show live shop activity" widget (live sales stream), shared across all pages.
@@ -20,6 +20,9 @@ export class LiveActivity {
 		revenue: '[data-test="live-activity-revenue"]',
 		activityItem: '[data-test="live-activity-item"]',
 		clearButton: '[data-test="live-activity-clear"]',
+		header: '.live-header',
+		statusDot: '[data-test="live-activity-status"]',
+		badge: '[data-test="live-activity-badge"]',
 	};
 
 	get activityWindow(): Locator {
@@ -55,5 +58,39 @@ export class LiveActivity {
 
 	async getRevenueText(): Promise<string> {
 		return (await this.page.locator(this.selectors.revenue).innerText()).trim();
+	}
+
+	async verifyHeaderIsVisible(): Promise<void> {
+		const header = this.page.locator(this.selectors.header);
+
+		await expect(header).toBeVisible();
+		await expect(header).toContainText("Live shop activity");
+		await expect(header.locator(this.selectors.statusDot)).toBeVisible();
+		await expect(header.locator(this.selectors.closeButton)).toBeVisible();
+		console.log("✅ Live activity header is visible");
+	}
+
+	// The feed is silent for the first few seconds after opening (and after Clear), so poll instead of sleeping a fixed time
+	async verifySalesCountIsPositive(): Promise<void> {
+		await expect.poll(() => this.getSalesCount(), { timeout: this.waits.DEFAULT }).toBeGreaterThan(0);
+		await expect(this.activityItems.first()).toBeVisible();
+		console.log(`✅ Live sales seen: ${await this.getSalesCount()}`);
+	}
+
+	// Brief by design: the next incoming sale replaces the 0, so assert straight after clicking Clear
+	async verifySalesCountIsZero(): Promise<void> {
+		await expect(this.page.locator(this.selectors.salesCount)).toHaveText("0", { timeout: this.waits.SMALL });
+		console.log("✅ Sales count reset to 0 after clearing the feed");
+	}
+
+	/* The badge only exists while the window is closed and shows how many sales the feed held at the moment it
+	   was closed (the stream pauses meanwhile). Closing right after Clear leaves it empty, so callers must let a
+	   new sale arrive first. */
+	async verifyBadgeCountIsPositive(): Promise<void> {
+		const badge = this.page.locator(this.selectors.badge);
+
+		await expect(badge).toBeVisible({ timeout: this.waits.SHORT });
+		await expect.poll(async () => Number((await badge.innerText()).trim()), { timeout: this.waits.SHORT }).toBeGreaterThan(0);
+		console.log(`✅ Live activity badge shows ${(await badge.innerText()).trim()}`);
 	}
 }

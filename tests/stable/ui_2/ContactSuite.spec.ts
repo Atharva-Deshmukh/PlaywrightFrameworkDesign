@@ -1,6 +1,6 @@
 import { test } from "@fixtures";
-import { ContactSuiteWorkflows } from "@testFiles/ui/SPEC_04_ContactSuite";
+import { ContactSuiteWorkflows } from "@testFiles/ui/ContactSuite";
 
-test.describe("SPEC_04_ContactSuite", async () => {
+test.describe("ContactSuite", async () => {
     ContactSuiteWorkflows();
 });

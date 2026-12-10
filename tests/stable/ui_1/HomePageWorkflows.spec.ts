@@ -1,6 +1,6 @@
 import { test } from "@fixtures";
-import { HomePageWorkflows } from "@testFiles/ui/SPEC_01_HomePageWorkflows";
+import { HomePageWorkflows } from "@testFiles/ui/HomePageWorkflows";
 
-test.describe("SPEC_01_HomePageWorkflows", async () => {
+test.describe("HomePageWorkflows", async () => {
     HomePageWorkflows();
 });

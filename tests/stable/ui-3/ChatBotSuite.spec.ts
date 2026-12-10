@@ -1,6 +1,6 @@
 import { test } from "@fixtures";
-import { ChatBotSuiteWorkflows } from "@testFiles/ui/SPEC_03_ChatBotSuite";
+import { ChatBotSuiteWorkflows } from "@testFiles/ui/ChatBotSuite";
 
-test.describe("SPEC_03_ChatBotSuite", async () => {
+test.describe("ChatBotSuite", async () => {
     ChatBotSuiteWorkflows();
 });
