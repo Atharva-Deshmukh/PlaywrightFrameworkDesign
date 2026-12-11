@@ -22,7 +22,26 @@ export class Navbar {
 		signInLink: '[data-test="nav-sign-in"]',
 		userMenuButton: '[data-test="nav-menu"]',
 		signOutLink: '[data-test="nav-sign-out"]',
+		cartLink: '[data-test="nav-cart"]',
+		cartBadge: '[data-test="cart-quantity"]',
+		categoriesMenu: '[aria-label="nav-categories"]',
 	};
+
+	async selectCategory(label: string): Promise<void> {
+		await this.page.locator(this.selectors.categoriesButton).click();
+		await this.page.locator(this.selectors.categoriesMenu).getByRole('link', { name: label, exact: true }).click();
+		console.log(`✅ Selected category from Categories menu: ${label}`);
+	}
+
+	async verifyCartBadgeCount(expected: number): Promise<void> {
+		await expect(this.page.locator(this.selectors.cartBadge)).toHaveText(String(expected));
+		console.log(`✅ Cart badge shows: ${expected}`);
+	}
+
+	async openCart(): Promise<void> {
+		await this.page.locator(this.selectors.cartLink).click();
+		console.log("✅ Opened cart from navbar");
+	}
 
 	// Callers verify the destination page themselves (e.g. HomePage.verifyHomePageIsReached())
 	async clickHome(): Promise<void> {

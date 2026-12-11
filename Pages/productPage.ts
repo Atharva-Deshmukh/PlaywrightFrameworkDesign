@@ -33,7 +33,19 @@ export class ProductPage extends BasePage {
 		specsTable: '[data-test="product-specs"]',
 		specRow: '[data-test="spec-row"]',
 		relatedProductName: 'a.card .card-title',
+		toast: '#toast-container',
 	};
+
+	/* The success toast appears once the product is added to the cart. The default quantity (1) is left untouched. */
+	async addToCart(quantity: number = 1): Promise<void> {
+		if (quantity !== 1) {
+			await this.page.locator(this.selectors.quantityInput).fill(String(quantity));
+		}
+		await this.page.locator(this.selectors.addToCart).click();
+
+		await expect(this.page.locator(this.selectors.toast)).toContainText(/added to shopping cart/i);
+		console.log(`✅ Added to cart (quantity ${quantity})`);
+	}
 
 	async verifyProductPageIsReached(): Promise<void> {
 		// A product id (ULID) must follow /product/

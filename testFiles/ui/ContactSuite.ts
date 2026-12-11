@@ -1,5 +1,6 @@
 import { test } from "@fixtures";
 import { CONTACT_MESSAGE, CONTACT_SUCCESS_MESSAGE } from "@testdata/contactData";
+import { getUser } from "../../Users";
 
 /**
  * ContactSuiteWorkflows
@@ -7,8 +8,8 @@ import { CONTACT_MESSAGE, CONTACT_SUCCESS_MESSAGE } from "@testdata/contactData"
  * given an admin user's auth state has already been restored and the user is on the home page
  * when opening Contact from the navbar and submitting the contact form
  * then
- *   1. the contact page should open with the "Contact" heading
- *   2. the form should accept the details and an empty .txt attachment
+ *   1. the contact page should open with the "Contact" heading and greet the logged-in user by name
+ *   2. the form (subject, message, attachment only) should accept the details and an empty .txt attachment
  *   3. clicking Send should replace the form with the success message
  */
 export function ContactSuiteWorkflows() {
@@ -24,6 +25,7 @@ export function ContactSuiteWorkflows() {
         await test.step('Open Contact from the navbar and verify the contact page', async () => {
             await homePage.navbar.openContact();
             await contactPage.verifyContactPageIsReached();
+            await contactPage.verifyGreeting(getUser('admin_user_1').displayName);
         });
 
         await test.step('Fill the contact form', async () => {

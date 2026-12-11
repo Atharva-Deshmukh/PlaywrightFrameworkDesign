@@ -3,7 +3,7 @@ import { BasePage } from "@pages/basePage";
 import { SortField, SortDirection } from "@constants/sortOptions";
 import type { SortOption } from "@interfaces/sortOption";
 import { Co2Rating, co2RatingRank, toCo2Rating } from "@constants/co2Rating";
-import { normalizeText, parsePrice } from "@helpers/textUtils";
+import { normalizeText, parsePrice, exactTextPattern } from "@helpers/textUtils";
 
 /* Encapsulates the storefront home page (product catalog) */
 export class HomePage extends BasePage {
@@ -229,5 +229,20 @@ export class HomePage extends BasePage {
 
 	async openProductCard(index: number): Promise<void> {
 		await this.page.locator(this.selectors.individualProductCard).nth(index).click();
+	}
+
+	/* Category and home pages share the same product grid, so this works on both */
+	async verifyProductCardsLoaded(): Promise<void> {
+		await expect(this.page.locator(this.selectors.productName).first()).toBeVisible({ timeout: this.waits.MEDIUM });
+	}
+
+	/* Opens the card whose name matches exactly ("Claw Hammer" must not open "Claw Hammer with Shock Reduction Grip") */
+	async openProductByName(name: string): Promise<void> {
+		const card: Locator = this.page
+			.locator(this.selectors.individualProductCard)
+			.filter({ has: this.page.locator(this.selectors.productName).filter({ hasText: exactTextPattern(name) }) });
+
+		await card.click();
+		console.log(`✅ Opened product: ${name}`);
 	}
 }

@@ -19,6 +19,7 @@ export type { RentalItem } from "./rentalItem";
 export type { SortOption } from "./sortOption";
 export type { ContactMessage } from "./contactMessage";
 export type { ProductDetails } from "./productDetails";
+export type { BillingAddress } from "./billingAddress";
 export type { Brand, BrandPayload } from "./brand";
 export type { Category, CategoryPayload } from "./category";
 export type { Product, ProductPayload, Paginated } from "./product";

@@ -13,3 +13,11 @@ export function randomIndex(exclusiveMax: number): number {
 	}
 	return Math.floor(Math.random() * exclusiveMax);
 }
+
+/* Random integer in [min, max], both included */
+export function randomIntBetween(min: number, max: number): number {
+	if (max < min) {
+		throw new Error(`randomIntBetween: max (${max}) must be >= min (${min})`);
+	}
+	return min + randomIndex(max - min + 1);
+}

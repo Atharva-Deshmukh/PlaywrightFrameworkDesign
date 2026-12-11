@@ -5,6 +5,7 @@ import { ProductPage } from "@pages/productPage";
 import { RentalsPage } from "@pages/rentalsPage";
 import { LoginPage } from "@pages/loginPage";
 import { ContactPage } from "@pages/contactPage";
+import { CheckoutPage } from "@pages/checkoutPage";
 
 /*  Created by each user fixture in fixtures.ts: holds that user's Page and builds page objects on demand,
     so a test never does `new HomePage(page)` itself and is not tied to one starting page.
@@ -14,6 +15,7 @@ import { ContactPage } from "@pages/contactPage";
         pageManager_AdminUser.rentalsPage()   -> new RentalsPage(page)
         pageManager_AdminUser.loginPage()     -> new LoginPage(page)
         pageManager_AdminUser.contactPage()   -> new ContactPage(page)
+        pageManager_AdminUser.checkoutPage()  -> new CheckoutPage(page)
 
     Every page object built from the same manager shares the same Page, i.e. the same logged-in user.
 */
@@ -45,6 +47,10 @@ export class PageManager {
 
 	contactPage(): ContactPage {
 		return new ContactPage(this.page);
+	}
+
+	checkoutPage(): CheckoutPage {
+		return new CheckoutPage(this.page);
 	}
 
 	/*  Session guard for when the saved session has expired mid-run: protected pages redirect to /auth/login.

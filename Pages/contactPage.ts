@@ -11,9 +11,6 @@ export class ContactPage extends BasePage {
 
 	selectors = {
 		heading: 'h3',
-		firstName: '[data-test="first-name"]',
-		lastName: '[data-test="last-name"]',
-		email: '[data-test="email"]',
 		subject: '[data-test="subject"]',
 		message: '[data-test="message"]',
 		attachment: '[data-test="attachment"]',
@@ -29,15 +26,18 @@ export class ContactPage extends BasePage {
 		console.log(`✅ Contact page reached. URL now: ${this.page.url()}`);
 	}
 
+	// A logged-in user is greeted by name and only sees subject, message and attachment
+	async verifyGreeting(displayName: string): Promise<void> {
+		await expect(this.page.getByText(`Hello ${displayName}, please fill out this form to submit your message.`)).toBeVisible();
+		console.log(`✅ Contact form greets ${displayName}`);
+	}
+
 	async fillContactForm(data: ContactMessage): Promise<void> {
-		await this.page.locator(this.selectors.firstName).fill(data.firstName);
-		await this.page.locator(this.selectors.lastName).fill(data.lastName);
-		await this.page.locator(this.selectors.email).fill(data.email);
 		await this.page.locator(this.selectors.subject).selectOption(data.subject);
 		await this.page.locator(this.selectors.message).fill(data.message);
 		await this.page.locator(this.selectors.attachment).setInputFiles(data.attachmentPath);
 
-		console.log(`✅ Contact form filled for ${data.firstName} ${data.lastName}`);
+		console.log(`✅ Contact form filled (subject: ${data.subject})`);
 	}
 
 	async clickSend(): Promise<void> {
