@@ -1,4 +1,5 @@
-import { Page, Locator } from "@playwright/test";
+import { Page, Locator, expect } from "@playwright/test";
+import { LearnLinkKey, ExternalLink, LEARN_AND_EXPLORE_LINKS } from "@testdata/footerData";
 
 /* Encapsulates the page footer, shared across all pages.
    Plain class (extends nothing, imports no page) so BasePage can expose it without a circular import. */
@@ -15,11 +16,29 @@ export class Footer {
 		learnCoursesLink: '[data-test="footer-learn-courses"]',
 		apiSpectorLink: '[data-test="footer-learn-spector"]',
 		githubLink: '[data-test="footer-learn-github"]',
+		exploreTitle: '.ptt-explore-title',
 	};
 
-	// Privacy policy and version text have no data-test attribute
+	private learnLink(key: LearnLinkKey): Locator {
+		const selectorByKey: Record<LearnLinkKey, string> = {
+			courses: this.selectors.learnCoursesLink,
+			apiSpector: this.selectors.apiSpectorLink,
+			github: this.selectors.githubLink,
+		};
+		return this.page.locator(selectorByKey[key]);
+	}
+
+	// Privacy policy, banner credits and version text have no data-test attribute
 	get privacyPolicyLink(): Locator {
 		return this.page.getByRole('link', { name: 'Privacy Policy' });
+	}
+
+	get barnImagesLink(): Locator {
+		return this.page.getByRole('link', { name: 'Barn Images' });
+	}
+
+	get unsplashLink(): Locator {
+		return this.page.getByRole('link', { name: 'Unsplash' });
 	}
 
 	get versionText(): Locator {
@@ -30,13 +49,49 @@ export class Footer {
 		return this.page.locator(this.selectors.learnAndExploreSection);
 	}
 
-	// The Learn & Explore links open external sites, so tests assert their href instead of following them
-	async getLearnAndExploreLinkUrls(): Promise<Record<'courses' | 'apiSpector' | 'github', string | null>> {
-		return {
-			courses: await this.page.locator(this.selectors.learnCoursesLink).getAttribute('href'),
-			apiSpector: await this.page.locator(this.selectors.apiSpectorLink).getAttribute('href'),
-			github: await this.page.locator(this.selectors.githubLink).getAttribute('href'),
-		};
+	// Exact title match, so the card's description text cannot satisfy the check
+	async verifyLearnLinkTitleIsVisible(key: LearnLinkKey): Promise<void> {
+		const { title } = LEARN_AND_EXPLORE_LINKS[key];
+		await expect(
+			this.learnLink(key).locator(this.selectors.exploreTitle).getByText(title, { exact: true })
+		).toBeVisible();
+		console.log(`✅ Footer shows: ${title}`);
+	}
+
+	/* Clicks a target="_blank" link and returns the tab it opened.
+	   The popup listener is armed before the click so the event cannot be missed.
+	*/
+	private async clickAndCapturePopup(link: Locator): Promise<Page> {
+		const popupPromise = this.page.waitForEvent('popup');
+		await link.click();
+		return popupPromise;
+	}
+
+	/* The external site may redirect (trailing slash, www), so the opened URL only has to start with the expected one */
+	private async verifyPopupUrlThenClose(popup: Page, expected: ExternalLink): Promise<void> {
+		try {
+			await expect(popup).toHaveURL(url => url.href.startsWith(expected.url));
+			console.log(`✅ ${expected.title} opened in a new tab: ${popup.url()}`);
+		} finally {
+			await popup.close();
+		}
+	}
+
+	async clickLearnLinkAndVerifyNewTab(key: LearnLinkKey): Promise<void> {
+		const popup = await this.clickAndCapturePopup(this.learnLink(key));
+		await this.verifyPopupUrlThenClose(popup, LEARN_AND_EXPLORE_LINKS[key]);
+	}
+
+	/* unsplash.com redirects automated browsers to an anti-bot challenge page, so the opened tab's final URL is not
+	   reliable. Instead the link's href and target are asserted, and a new tab must really open.
+	*/
+	async clickBannerCreditAndVerifyNewTab(link: Locator, expected: ExternalLink): Promise<void> {
+		await expect(link).toHaveAttribute('href', expected.url);
+		await expect(link).toHaveAttribute('target', '_blank');
+
+		const popup = await this.clickAndCapturePopup(link);
+		await popup.close();
+		console.log(`✅ ${expected.title} opened in a new tab`);
 	}
 
 	async clickPrivacyPolicy(): Promise<void> {
