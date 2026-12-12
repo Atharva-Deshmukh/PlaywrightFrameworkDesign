@@ -1,4 +1,2 @@
-translation files automation
 env wise automation
-parallel execution run
-mochawesome reporting
+different browser runs
