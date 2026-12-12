@@ -1,0 +1,143 @@
+name: Scheduled Tests
+
+on:
+  schedule:
+    # 18:30 UTC on Sunday = 00:00 (12 AM) IST on Monday, once a week. Scheduled runs only fire from the default branch
+    - cron: "30 18 * * 0"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  # Gate: a fresh login as the default admin must work. If it fails, every job below is skipped
+  preflight:
+    name: Auth preflight
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      PASSWORD: ${{ secrets.PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+          cache: npm
+
+      - run: npm ci
+
+      # Users.ts imports this git-ignored file for MFA secrets; MFA is off for the seeded admin, so it can be empty
+      - name: Create empty user-secret.json
+        run: echo '{}' > user-secret.json
+
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Run auth preflight
+        run: npm run test:preflight
+
+      - name: Upload report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: report-preflight
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 7
+
+  # The four jobs start together on separate runners once preflight passes.
+  # Each runner is a fresh machine, so each UI job logs in on its own (the `setup` project) and has its own .auth file.
+  # CI uses workers: 1 (playwright.config.ts), so the spec files inside every job run one after another.
+  tests:
+    name: ${{ matrix.title }}
+    needs: preflight
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false # a failing suite must not cancel the others
+      matrix:
+        include:
+          - { id: api-contract, title: API contract-based tests, script: "test:api:contract", browser: false }
+          - { id: api-workflow, title: API workflow-based tests, script: "test:api:workflow", browser: false }
+          - { id: ui-1-e2e, title: UI 1 - E2E tests, script: "test:ui1", browser: true }
+          - { id: ui-2, title: UI 2 - page suites, script: "test:ui2", browser: true }
+    env:
+      PASSWORD: ${{ secrets.PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+          cache: npm
+
+      - run: npm ci
+
+      - name: Create empty user-secret.json
+        run: echo '{}' > user-secret.json
+
+      # API tests use only the request fixture, so browsers are installed for the UI jobs only
+      - name: Install Chromium
+        if: ${{ matrix.browser }}
+        run: npx playwright install --with-deps chromium
+
+      - name: Run ${{ matrix.title }}
+        run: npm run ${{ matrix.script }}
+
+      - name: Upload report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: report-${{ matrix.id }}
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 7
+
+  # Runs after every test job (even when they fail) and publishes their reports to GitHub Pages
+  publish-report:
+    name: Publish reports to GitHub Pages
+    needs: [preflight, tests]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      # Each artifact lands in its own folder: site/report-<id>/{playwright-report,test-results}
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: report-*
+          path: site
+
+      # The site only needs the HTML report of each artifact, served from /<id>/
+      - name: Build the site
+        run: |
+          {
+            echo '<!doctype html><meta charset="utf-8"><title>Test reports</title>'
+            echo '<h1>Latest test reports</h1><ul>'
+          } > site/index.html
+          for dir in site/report-*; do
+            id=${dir#site/report-}
+            mkdir -p site/$id
+            mv $dir/playwright-report/* site/$id/
+            rm -rf $dir
+            echo "<li><a href=\"$id/\">$id</a></li>" >> site/index.html
+          done
+          echo '</ul>' >> site/index.html
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+      - id: deployment
+        uses: actions/deploy-pages@v4
