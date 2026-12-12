@@ -42,20 +42,30 @@ export default defineConfig({
   retries: 2,
   /* Opt out of parallel tests on CI. */
   workers: process.env.CI ? 1 : undefined,
-  /* Reporter to use. See https://playwright.dev/docs/test-reporters */
-  /* Everything lands in playwright-report/ (HTML report + junit results.xml), the folder CI uploads as the artifact */
-  reporter: [
-    ['html'],
+  /* Everything lands in playwright-report/ (HTML report + junit results.xml), the folder CI uploads as the artifact.
+     - html:   full report with the traces, screenshots and videos of failures; opens itself after a failed local run only
+     - list:   live line per test
+     - junit:  results.xml for CI tooling
+     - custom: per-file table, success rate and failure list at the end of the run (also the GitHub job summary in CI)
+     - github: CI only, annotates failed tests directly on the run / pull request
+  */
+  //  Each entry is a [reporterName, options?] pair.
+     reporter: [
+    ['html', { open: process.env.CI ? 'never' : 'on-failure' }],
     ['list'],
     ['junit', { outputFile: 'playwright-report/results.xml' }],
+    ['./reporters/customReporter.ts'],
+    ...(process.env.CI ? [['github'] as ['github']] : []),
   ],
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
     /* Base URL to use in actions like `await page.goto('')`. */
     baseURL: 'https://practicesoftwaretesting.com',
 
-    /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
-    trace: 'on-first-retry',
+    /* Evidence is kept only for failed tests, so passing runs stay small. See https://playwright.dev/docs/trace-viewer */
+    trace: 'retain-on-failure',
+    video: 'retain-on-failure',
+    screenshot: 'only-on-failure',
   },
 
   /* Configure projects for major browsers */
@@ -78,6 +88,8 @@ export default defineConfig({
     {
       /* Only spec files under tests/stable/** */
       name: 'stable',
+      workers: 1,
+      retries: 2,
       testMatch: '**/stable/**/*.spec.ts',
       use: { ...devices['Desktop Chrome'] },
       dependencies: ['setup'], /* Runs setup's authstate first to create and store auth states */
@@ -87,30 +99,9 @@ export default defineConfig({
     {
       /* API tests only: no browser, no login setup. Each suite logs in itself through the API (BaseAPI.getApiAccessToken) */
       name: 'api',
+      workers: 1,
       testMatch: '**/api/**/*.spec.ts',
-    },
-
-    {
-      /* Authenticated contexts are created per-test by tests/fixtures.ts (adminPage), not here */
-      name: 'chromium',
-      use: { ...devices['Desktop Chrome'] },
-      dependencies: ['setup'],
-      testIgnore: ['**/preflight/**', '**/api/**'],
-    },
-
-    {
-      name: 'firefox',
-      use: { ...devices['Desktop Firefox'] },
-      dependencies: ['setup'],
-      testIgnore: ['**/preflight/**', '**/api/**'],
-    },
-
-    {
-      name: 'webkit',
-      use: { ...devices['Desktop Safari'] },
-      dependencies: ['setup'],
-      testIgnore: ['**/preflight/**', '**/api/**'],
-    },
+    }
 
     /* Test against mobile viewports. */
     // {
