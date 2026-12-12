@@ -1,5 +1,6 @@
 import path from "path";
 import type { ContactMessage } from "@interfaces/contactMessage";
+import { TranslationManager } from "@translations/TranslationManager";
 
 export const CONTACT_MESSAGE: ContactMessage = {
 	subject: 'customer-service', // option value, not the visible label
@@ -7,4 +8,4 @@ export const CONTACT_MESSAGE: ContactMessage = {
 	attachmentPath: path.resolve(__dirname, '..', 'Files', 'Empty.txt'), // the form only accepts empty .txt files
 };
 
-export const CONTACT_SUCCESS_MESSAGE = 'Thanks for your message! We will contact you shortly.';
+export const CONTACT_SUCCESS_MESSAGE = TranslationManager.getInstance().get('pages.contact.confirm');

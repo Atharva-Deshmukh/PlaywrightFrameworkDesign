@@ -1,5 +1,6 @@
 import { Page, Locator, expect } from "@playwright/test";
 import { APP_CONSTANTS } from "../../constants/appConstants";
+import { TranslationManager } from "@translations/TranslationManager";
 
 /* Encapsulates the banners above the navbar, shared across all pages:
    the "View the Documentation" strip and the "Practice Black Box Testing & Bug Hunting" bar.
@@ -8,6 +9,7 @@ export class TopBanner {
 
 	readonly page: Page;
 	readonly waits = APP_CONSTANTS.TIMEOUTS;
+	readonly t = TranslationManager.getInstance();
 
 	constructor(page: Page) {
 		this.page = page;
@@ -28,15 +30,15 @@ export class TopBanner {
 	}
 
 	get documentationLink(): Locator {
-		return this.documentationStrip.getByRole('link', { name: 'Documentation' });
+		return this.documentationStrip.getByRole('link', { name: this.t.get('top-banner.documentation') });
 	}
 
 	get testingGuideButton(): Locator {
-		return this.page.locator(this.selectors.testingNotificationBar).getByRole('button', { name: 'Testing Guide' });
+		return this.page.locator(this.selectors.testingNotificationBar).getByRole('button', { name: this.t.get('top-banner.testing-guide') });
 	}
 
 	get bugHuntingButton(): Locator {
-		return this.page.locator(this.selectors.testingNotificationBar).getByRole('button', { name: 'Bug Hunting' });
+		return this.page.locator(this.selectors.testingNotificationBar).getByRole('button', { name: this.t.get('top-banner.bug-hunting') });
 	}
 
 	async getDocumentationUrl(): Promise<string | null> {
@@ -54,7 +56,7 @@ export class TopBanner {
 
 	// Red button at the top right while the split screen is open
 	get closeSplitScreenButton(): Locator {
-		return this.page.getByRole('button', { name: 'Close Split Screen' });
+		return this.page.getByRole('button', { name: this.t.get('top-banner.close-split-screen') });
 	}
 
 	async openTestingGuide(): Promise<void> {
@@ -62,7 +64,7 @@ export class TopBanner {
 		console.log("✅ Clicked Testing Guide from top banner");
 
 		await expect(this.testingGuidePanel).toBeVisible();
-		await expect(this.testingGuideHeading).toContainText('Testing Guide');
+		await expect(this.testingGuideHeading).toContainText(this.t.get('top-banner.testing-guide'));
 		await expect(this.closeSplitScreenButton).toBeVisible();
 		console.log("✅ Testing Guide panel is open on the left");
 	}

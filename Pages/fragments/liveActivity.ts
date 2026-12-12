@@ -1,5 +1,6 @@
 import { Page, Locator, expect } from "@playwright/test";
 import { APP_CONSTANTS } from "@constants/appConstants";
+import { TranslationManager } from "@translations/TranslationManager";
 
 /* Encapsulates the "Show live shop activity" widget (live sales stream), shared across all pages.
    Plain class (extends nothing, imports no page) so BasePage can expose it without a circular import. */
@@ -7,6 +8,7 @@ export class LiveActivity {
 
 	readonly page: Page;
 	readonly waits = APP_CONSTANTS.TIMEOUTS;
+	readonly t = TranslationManager.getInstance();
 
 	constructor(page: Page) {
 		this.page = page;
@@ -64,7 +66,7 @@ export class LiveActivity {
 		const header = this.page.locator(this.selectors.header);
 
 		await expect(header).toBeVisible();
-		await expect(header).toContainText("Live shop activity");
+		await expect(header).toContainText(this.t.get('live-activity.title'));
 		await expect(header.locator(this.selectors.statusDot)).toBeVisible();
 		await expect(header.locator(this.selectors.closeButton)).toBeVisible();
 		console.log("✅ Live activity header is visible");

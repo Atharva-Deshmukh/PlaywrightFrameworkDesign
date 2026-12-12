@@ -1,9 +1,12 @@
 import { Page, expect } from "@playwright/test";
 import { BasePage } from "@pages/basePage";
 import type { ContactMessage } from "@interfaces/contactMessage";
+import { TranslationManager } from "@translations/TranslationManager";
 
 /* Encapsulates the contact page (contact us form) */
 export class ContactPage extends BasePage {
+
+	private readonly t = TranslationManager.getInstance();
 
 	constructor(page: Page) {
 		super(page);
@@ -21,14 +24,14 @@ export class ContactPage extends BasePage {
 	async verifyContactPageIsReached(): Promise<void> {
 		// Resolved against baseURL (playwright.config.ts)
 		await expect(this.page).toHaveURL("/contact");
-		await expect(this.page.locator(this.selectors.heading)).toHaveText("Contact");
+		await expect(this.page.locator(this.selectors.heading)).toHaveText(this.t.get('pages.contact.title'));
 
 		console.log(`✅ Contact page reached. URL now: ${this.page.url()}`);
 	}
 
 	// A logged-in user is greeted by name and only sees subject, message and attachment
 	async verifyGreeting(displayName: string): Promise<void> {
-		await expect(this.page.getByText(`Hello ${displayName}, please fill out this form to submit your message.`)).toBeVisible();
+		await expect(this.page.getByText(this.t.get('pages.contact.known-user', { name: displayName }))).toBeVisible();
 		console.log(`✅ Contact form greets ${displayName}`);
 	}
 

@@ -5,6 +5,8 @@ import userSecrets from "./user-secret.json";
 export const USERS = {
     admin_user_1: {
         email: "admin@practicesoftwaretesting.com",
+        firstName: "John",
+        lastName: "Doe",
         displayName: "John Doe",
     },
 } as const; //  it's there to make the registry immutable. Without it, this would become a string
@@ -16,9 +18,11 @@ export const USERS = {
 export type UserKey = keyof typeof USERS;
 
 export function getUser(userKey: UserKey) {
-    const { email, displayName } = USERS[userKey];
+    const { email, firstName, lastName, displayName } = USERS[userKey];
     return {
         userName: email,
+        firstName,
+        lastName,
         displayName,
 
         /*

@@ -1,0 +1,77 @@
+{
+  "header": {
+    "menu": {
+      "hand-tools": "Hand Tools",
+      "power-tools": "Power Tools"
+    }
+  },
+  "top-banner": {
+    "documentation": "Documentation",
+    "testing-guide": "Testing Guide",
+    "bug-hunting": "Bug Hunting",
+    "close-split-screen": "Close Split Screen"
+  },
+  "footer": {
+    "privacy-policy": "Privacy Policy",
+    "barn-images": "Barn Images",
+    "unsplash": "Unsplash",
+    "learn": {
+      "courses": "Learn Test Automation",
+      "api-spector": "API Spector",
+      "github": "GitHub"
+    }
+  },
+  "chat": {
+    "title": "Chat Assistant",
+    "welcome": "Hi! How can I help you today?",
+    "find-product": {
+      "prompt": "What product are you looking for?"
+    }
+  },
+  "live-activity": {
+    "title": "Live shop activity"
+  },
+  "search": {
+    "caption": "Searched for: {{ term }}"
+  },
+  "toasts": {
+    "product-added-to-cart": "Product added to shopping cart."
+  },
+  "pages": {
+    "overview": {
+      "sort-options": {
+        "name-asc": "Name (A - Z)",
+        "name-desc": "Name (Z - A)",
+        "price-desc": "Price (High - Low)",
+        "price-asc": "Price (Low - High)",
+        "co2-asc": "CO₂ Rating (A - E)",
+        "co2-desc": "CO₂ Rating (E - A)"
+      }
+    },
+    "product-detail": {
+      "related-products": "Related products"
+    },
+    "contact": {
+      "title": "Contact",
+      "known-user": "Hello {{ name }}, please fill out this form to submit your message.",
+      "confirm": "Thanks for your message! We will contact you shortly."
+    },
+    "checkout": {
+      "cart": {
+        "title": "Cart"
+      },
+      "sign-in": {
+        "title": "Sign in",
+        "already": "Hello {{ first_name }} {{ last_name }}, you are already logged in. You can proceed to checkout."
+      },
+      "address": {
+        "title": "Billing Address"
+      },
+      "payment": {
+        "title": "Payment",
+        "success": "Payment was successful",
+        "confirm": "Thanks for your order! Your invoice number is <span id=\"invoice-number\">{{ invoice_number }}</span>."
+      }
+    }
+  }
+}

@@ -1,4 +1,7 @@
 import { test } from "@fixtures";
+import { TranslationManager } from "@translations/TranslationManager";
+
+const t = TranslationManager.getInstance();
 
 /**
  * ChatBotSuiteWorkflows
@@ -37,7 +40,7 @@ export function ChatBotSuiteWorkflows() {
 
         await test.step('Choose "Find a product" and verify the bot asks what to look for', async () => {
             await chatWidget.selectAction('find-product');
-            await chatWidget.verifyBotMessage('What product are you looking for?');
+            await chatWidget.verifyBotMessage(t.get('chat.find-product.prompt'));
         });
 
         await test.step(`Search for "${searchTerm}" and verify the product list`, async () => {

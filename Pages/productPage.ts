@@ -2,12 +2,15 @@ import { Page, Locator, expect } from "@playwright/test";
 import { BasePage } from "@pages/basePage";
 import type { ProductDetails } from "@interfaces/productDetails";
 import { normalizeText, parsePrice, exactTextPattern } from "@helpers/textUtils";
+import { TranslationManager } from "@translations/TranslationManager";
 
 /* Encapsulates a single product's detail page (/product/<id>).
    Every product shares this layout (image, name, tags, price, CO2 rating, description, quantity + cart buttons,
    specifications, related products); only the values change, so tests pass the expected values in.
 */
 export class ProductPage extends BasePage {
+
+	private readonly t = TranslationManager.getInstance();
 
 	constructor(page: Page) {
 		super(page);
@@ -43,7 +46,7 @@ export class ProductPage extends BasePage {
 		}
 		await this.page.locator(this.selectors.addToCart).click();
 
-		await expect(this.page.locator(this.selectors.toast)).toContainText(/added to shopping cart/i);
+		await expect(this.page.locator(this.selectors.toast)).toContainText(this.t.get('toasts.product-added-to-cart'), { ignoreCase: true });
 		console.log(`✅ Added to cart (quantity ${quantity})`);
 	}
 
@@ -75,7 +78,7 @@ export class ProductPage extends BasePage {
 			['specifications title', this.page.locator(s.specsTitle)],
 			['specifications table', this.page.locator(s.specsTable)],
 			['a specification row', this.page.locator(s.specRow).first()],
-			['related products heading', this.page.getByRole('heading', { name: 'Related products' })],
+			['related products heading', this.page.getByRole('heading', { name: this.t.get('pages.product-detail.related-products') })],
 			['a related product', this.page.locator(s.relatedProductName).first()],
 		];
 

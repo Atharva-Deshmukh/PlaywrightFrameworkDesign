@@ -1,6 +1,9 @@
 /* Sort options of the home page's `[data-test="sort"]` dropdown (values are what the <option> and the /products API body use) */
 
 import type { SortOption } from "@interfaces/sortOption";
+import { TranslationManager } from "@translations/TranslationManager";
+
+const t = TranslationManager.getInstance();
 
 export enum SortField {
 	NAME = 'name',
@@ -18,12 +21,12 @@ function defineSortOption(field: SortField, direction: SortDirection, label: str
 }
 
 export const SORT_OPTIONS = Object.freeze({
-	NAME_ASC: defineSortOption(SortField.NAME, SortDirection.ASC, 'Name (A - Z)'),
-	NAME_DESC: defineSortOption(SortField.NAME, SortDirection.DESC, 'Name (Z - A)'),
-	PRICE_DESC: defineSortOption(SortField.PRICE, SortDirection.DESC, 'Price (High - Low)'),
-	PRICE_ASC: defineSortOption(SortField.PRICE, SortDirection.ASC, 'Price (Low - High)'),
-	CO2_RATING_ASC: defineSortOption(SortField.CO2_RATING, SortDirection.ASC, 'CO₂ Rating (A - E)'),
-	CO2_RATING_DESC: defineSortOption(SortField.CO2_RATING, SortDirection.DESC, 'CO₂ Rating (E - A)'),
+	NAME_ASC: defineSortOption(SortField.NAME, SortDirection.ASC, t.get('pages.overview.sort-options.name-asc')),
+	NAME_DESC: defineSortOption(SortField.NAME, SortDirection.DESC, t.get('pages.overview.sort-options.name-desc')),
+	PRICE_DESC: defineSortOption(SortField.PRICE, SortDirection.DESC, t.get('pages.overview.sort-options.price-desc')),
+	PRICE_ASC: defineSortOption(SortField.PRICE, SortDirection.ASC, t.get('pages.overview.sort-options.price-asc')),
+	CO2_RATING_ASC: defineSortOption(SortField.CO2_RATING, SortDirection.ASC, t.get('pages.overview.sort-options.co2-asc')),
+	CO2_RATING_DESC: defineSortOption(SortField.CO2_RATING, SortDirection.DESC, t.get('pages.overview.sort-options.co2-desc')),
 });
 
 /* Both directions of each field, handy for "pick one of the two" scenarios */

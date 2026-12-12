@@ -1,6 +1,7 @@
 import { test, expect } from "@fixtures";
 import {
     PURCHASE_ITEMS,
+    CHECKOUT_STEPS,
     CHECKOUT_STEP_LABELS,
     CASH_ON_DELIVERY,
     PAYMENT_SUCCESS_MESSAGE,
@@ -60,7 +61,7 @@ export function E2E_ProductPurchaseWorkflows() {
         await test.step('Open the cart and verify items, quantities and total', async () => {
             await navbar.openCart();
             await checkoutPage.verifyCheckoutPageIsReached();
-            await checkoutPage.verifyStepsIndicator(CHECKOUT_STEP_LABELS, 'Cart');
+            await checkoutPage.verifyStepsIndicator(CHECKOUT_STEP_LABELS, CHECKOUT_STEPS.CART);
 
             const lines = await checkoutPage.getCartLines();
             expect(lines, 'number of cart lines').toHaveLength(PURCHASE_ITEMS.length);
@@ -80,19 +81,19 @@ export function E2E_ProductPurchaseWorkflows() {
         });
 
         await test.step('Sign in step: verify the user is already logged in', async () => {
-            await checkoutPage.verifyStepsIndicator(CHECKOUT_STEP_LABELS, 'Sign in');
-            await checkoutPage.verifyAlreadyLoggedIn(getUser('admin_user_1').displayName);
+            await checkoutPage.            verifyStepsIndicator(CHECKOUT_STEP_LABELS, CHECKOUT_STEPS.SIGN_IN);
+                        await checkoutPage.verifyAlreadyLoggedIn(getUser('admin_user_1'));
             await checkoutPage.proceedFromSignIn();
         });
 
         await test.step('Fill the billing address', async () => {
-            await checkoutPage.verifyStepsIndicator(CHECKOUT_STEP_LABELS, 'Billing Address');
+            await checkoutPage.verifyStepsIndicator(CHECKOUT_STEP_LABELS, CHECKOUT_STEPS.BILLING_ADDRESS);
             await checkoutPage.fillBillingAddress(buildPuneBillingAddress());
             await checkoutPage.proceedFromBilling();
         });
 
         await test.step('Pay with cash on delivery and confirm the order', async () => {
-            await checkoutPage.verifyStepsIndicator(CHECKOUT_STEP_LABELS, 'Payment');
+            await checkoutPage.verifyStepsIndicator(CHECKOUT_STEP_LABELS, CHECKOUT_STEPS.PAYMENT);
             await checkoutPage.selectPaymentMethod(CASH_ON_DELIVERY);
             await checkoutPage.checkPayment();
             await checkoutPage.verifyPaymentSuccessful(PAYMENT_SUCCESS_MESSAGE);

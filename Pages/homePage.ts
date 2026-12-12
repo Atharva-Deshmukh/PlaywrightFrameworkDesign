@@ -4,9 +4,12 @@ import { SortField, SortDirection } from "@constants/sortOptions";
 import type { SortOption } from "@interfaces/sortOption";
 import { Co2Rating, co2RatingRank, toCo2Rating } from "@constants/co2Rating";
 import { normalizeText, parsePrice, exactTextPattern } from "@helpers/textUtils";
+import { TranslationManager } from "@translations/TranslationManager";
 
 /* Encapsulates the storefront home page (product catalog) */
 export class HomePage extends BasePage {
+
+	private readonly t = TranslationManager.getInstance();
 
 	constructor(page: Page) {
 		super(page);
@@ -205,7 +208,7 @@ export class HomePage extends BasePage {
 
 	/* Every card on the page must have the term in its name, which proves the search really filtered the catalog */
 	async verifySearchResultsContain(term: string): Promise<void> {
-		await expect(this.page.locator(this.selectors.searchCaption)).toHaveText(`Searched for: ${term}`);
+		await expect(this.page.locator(this.selectors.searchCaption)).toHaveText(this.t.get('search.caption', { term }));
 
 		await expect(async () => {
 			const names: string[] = await this.getProductNames();

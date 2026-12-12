@@ -2,6 +2,7 @@ import { Page, Locator, expect } from "@playwright/test";
 import { BasePage } from "@pages/basePage";
 import type { BillingAddress } from "@interfaces/billingAddress";
 import { normalizeText, parsePrice } from "@helpers/textUtils";
+import { TranslationManager } from "@translations/TranslationManager";
 
 export interface CartLine {
 	name: string;
@@ -12,6 +13,8 @@ export interface CartLine {
 
 /* Encapsulates the 4-step checkout (/checkout): Cart, Sign in, Billing Address, Payment */
 export class CheckoutPage extends BasePage {
+
+	private readonly t = TranslationManager.getInstance();
 
 	constructor(page: Page) {
 		super(page);
@@ -83,9 +86,11 @@ export class CheckoutPage extends BasePage {
 
 	/* ---------- Step 2: Sign in ---------- */
 
-	async verifyAlreadyLoggedIn(displayName: string): Promise<void> {
-		await expect(this.page.getByText(`Hello ${displayName}, you are already logged in`)).toBeVisible();
-		console.log(`✅ Sign in step: ${displayName} is already logged in`);
+	async verifyAlreadyLoggedIn(user: { firstName: string; lastName: string }): Promise<void> {
+		const message: string = this.t.get('pages.checkout.sign-in.already', { first_name: user.firstName, last_name: user.lastName });
+
+		await expect(this.page.getByText(message)).toBeVisible();
+		console.log(`✅ Sign in step: ${user.firstName} ${user.lastName} is already logged in`);
 	}
 
 	async proceedFromSignIn(): Promise<void> {

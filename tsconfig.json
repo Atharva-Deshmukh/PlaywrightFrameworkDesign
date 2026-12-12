@@ -28,6 +28,7 @@
       "@interfaces": ["interfaces/index"],
       "@constants/*": ["constants/*"],
       "@testdata/*": ["testdata/*"],
+      "@translations/*": ["translations/*"],
     },
     "forceConsistentCasingInFileNames": true /* Ensure that casing is correct in imports. */,
     "noImplicitAny": true /* Enable error reporting for expressions and declarations with an implied 'any' type. */,

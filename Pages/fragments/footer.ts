@@ -1,11 +1,13 @@
 import { Page, Locator, expect } from "@playwright/test";
 import { LearnLinkKey, ExternalLink, LEARN_AND_EXPLORE_LINKS } from "@testdata/footerData";
+import { TranslationManager } from "@translations/TranslationManager";
 
 /* Encapsulates the page footer, shared across all pages.
    Plain class (extends nothing, imports no page) so BasePage can expose it without a circular import. */
 export class Footer {
 
 	readonly page: Page;
+	readonly t = TranslationManager.getInstance();
 
 	constructor(page: Page) {
 		this.page = page;
@@ -30,15 +32,15 @@ export class Footer {
 
 	// Privacy policy, banner credits and version text have no data-test attribute
 	get privacyPolicyLink(): Locator {
-		return this.page.getByRole('link', { name: 'Privacy Policy' });
+		return this.page.getByRole('link', { name: this.t.get('footer.privacy-policy') });
 	}
 
 	get barnImagesLink(): Locator {
-		return this.page.getByRole('link', { name: 'Barn Images' });
+		return this.page.getByRole('link', { name: this.t.get('footer.barn-images') });
 	}
 
 	get unsplashLink(): Locator {
-		return this.page.getByRole('link', { name: 'Unsplash' });
+		return this.page.getByRole('link', { name: this.t.get('footer.unsplash') });
 	}
 
 	get versionText(): Locator {

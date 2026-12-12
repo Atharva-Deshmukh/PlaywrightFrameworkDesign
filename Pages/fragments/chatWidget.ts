@@ -1,11 +1,9 @@
 import { Page, Locator, expect } from "@playwright/test";
 import { APP_CONSTANTS } from "@constants/appConstants";
 import { normalizeText, exactTextPattern } from "@helpers/textUtils";
+import { TranslationManager } from "@translations/TranslationManager";
 
 export type ChatAction = 'find-product' | 'order-product' | 'start-checkout' | 'support-ticket';
-
-const CHAT_TITLE = 'Chat Assistant';
-const GREETING = 'Hi! How can I help you today?';
 
 /* Encapsulates the "Open chat" assistant, shared across all pages.
    Plain class (extends nothing, imports no page) so BasePage can expose it without a circular import. */
@@ -13,6 +11,7 @@ export class ChatWidget {
 
 	readonly page: Page;
 	readonly waits = APP_CONSTANTS.TIMEOUTS;
+	readonly t = TranslationManager.getInstance();
 
 	constructor(page: Page) {
 
@@ -64,8 +63,8 @@ export class ChatWidget {
 	// Header says "Chat Assistant" and the bot has asked its opening question
 	async verifyChatWidgetLoaded(): Promise<void> {
 		await expect(this.chatWindow).toBeVisible();
-		await expect(this.chatWindow.locator(this.selectors.chatTitle)).toHaveText(CHAT_TITLE);
-		await this.verifyBotMessage(GREETING);
+		await expect(this.chatWindow.locator(this.selectors.chatTitle)).toHaveText(this.t.get('chat.title'));
+		await this.verifyBotMessage(this.t.get('chat.welcome'));
 		console.log("✅ Chat widget loaded with header and greeting");
 	}
 
