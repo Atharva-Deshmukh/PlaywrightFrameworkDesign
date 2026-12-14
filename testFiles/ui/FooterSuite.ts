@@ -1,5 +1,6 @@
 import { test, expect } from "@fixtures";
 import { LearnLinkKey, LEARN_AND_EXPLORE_LINKS, BANNER_CREDIT_LINKS, PRIVACY_POLICY_PATH } from "@testdata/footerData";
+import { APP_CONSTANTS } from "@constants/appConstants";
 
 const LEARN_LINK_KEYS = Object.keys(LEARN_AND_EXPLORE_LINKS) as LearnLinkKey[];
 
@@ -23,18 +24,23 @@ export function FooterSuiteWorkflows() {
         const homePage = pageManager_AdminUser.homePage();
         const footer = homePage.footer;
 
-        await test.step('Verify the Learn & Explore section shows all three links', async () => {
-            await expect(footer.learnAndExploreSection).toBeVisible();
-            for (const key of LEARN_LINK_KEYS) {
-                await footer.verifyLearnLinkTitleIsVisible(key);
-            }
-        });
+        // The Learn & Explore section exists only in the production build of the app (see APP_CONSTANTS.IS_LOCAL_APP)
+        if (APP_CONSTANTS.IS_LOCAL_APP) {
+            test.info().annotations.push({ type: 'skipped steps', description: 'Learn & Explore is production-only, not rendered by the local app' });
+        } else {
+            await test.step('Verify the Learn & Explore section shows all three links', async () => {
+                await expect(footer.learnAndExploreSection).toBeVisible();
+                for (const key of LEARN_LINK_KEYS) {
+                    await footer.verifyLearnLinkTitleIsVisible(key);
+                }
+            });
 
-        await test.step('Click each Learn & Explore link and verify the URL opened in a new tab', async () => {
-            for (const key of LEARN_LINK_KEYS) {
-                await footer.clickLearnLinkAndVerifyNewTab(key);
-            }
-        });
+            await test.step('Click each Learn & Explore link and verify the URL opened in a new tab', async () => {
+                for (const key of LEARN_LINK_KEYS) {
+                    await footer.clickLearnLinkAndVerifyNewTab(key);
+                }
+            });
+        }
 
         await test.step('Verify the Privacy Policy link opens the privacy page', async () => {
             await footer.clickPrivacyPolicy();
