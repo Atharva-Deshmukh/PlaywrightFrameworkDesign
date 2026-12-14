@@ -27,6 +27,14 @@ runs:
         sleep 30
         docker compose exec -T -u root laravel-api composer install --no-dev --optimize-autoloader --ignore-platform-req=ext-ffi
 
+    # The source is checked out by the runner user, so the API process (www-data) cannot write its cache and logs.
+    # Without this, login works but every authenticated call (/users/me, /invoices, ...) returns 500
+    - name: Make Laravel storage writable
+      shell: bash
+      working-directory: toolshop-app
+      run: |
+        docker compose exec -T -u root laravel-api sh -c "mkdir -p storage/framework/cache/data storage/framework/sessions storage/framework/views storage/logs bootstrap/cache && chmod -R 777 storage bootstrap/cache"
+
     - name: Wait for the database
       shell: bash
       working-directory: toolshop-app
@@ -46,6 +54,16 @@ runs:
       shell: bash
       working-directory: toolshop-app
       run: docker compose exec -T laravel-api php artisan migrate:refresh --seed
+
+    # Logging in is not enough: /users/me needs the cache and database, so it catches a half-working backend early
+    - name: Check the API works for an authenticated user
+      shell: bash
+      run: |
+        token=$(curl --fail --silent --show-error -X POST http://localhost:8091/users/login \
+          -H 'Accept: application/json' -H 'Content-Type: application/json' \
+          --data-raw '{"email":"admin@practicesoftwaretesting.com","password":"welcome01"}' | jq -r .access_token)
+        curl --fail --silent --show-error http://localhost:8091/users/me \
+          -H 'Accept: application/json' -H "Authorization: Bearer $token"
 
     # ng serve compiles on first start, so the UI can take a few minutes to answer
     - name: Wait for the API and the UI
