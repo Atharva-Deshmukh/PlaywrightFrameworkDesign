@@ -1,0 +1,66 @@
+name: Start Toolshop
+description: >
+  Runs the open-source Practice Software Testing app (Angular UI + Laravel API + MariaDB) in Docker on the runner.
+  The live site sits behind Cloudflare, which serves a bot challenge to GitHub-hosted runner IPs, so CI tests the
+  same app locally instead: UI on http://localhost:4200, API on http://localhost:8091.
+
+runs:
+  using: composite
+  steps:
+    # Pinned to a commit so the app under test only changes when we choose to bump it
+    - name: Checkout Toolshop source
+      uses: actions/checkout@v4
+      with:
+        repository: testsmith-io/practice-software-testing
+        ref: d397d9c627691b186497e218436934c196288059
+        path: toolshop-app
+
+    # -f docker-compose.yml skips the override file (mailcatcher, cron, phpmyadmin) that the tests do not need
+    - name: Start containers
+      shell: bash
+      working-directory: toolshop-app
+      env:
+        SPRINT: sprint5
+        DISABLE_LOGGING: "true"
+      run: |
+        docker compose -f docker-compose.yml up -d --force-recreate
+        sleep 30
+        docker compose exec -T -u root laravel-api composer install --no-dev --optimize-autoloader --ignore-platform-req=ext-ffi
+
+    - name: Wait for the database
+      shell: bash
+      working-directory: toolshop-app
+      run: |
+        for i in $(seq 1 30); do
+          if docker compose exec -T mariadb mysqladmin ping -h localhost -u root -proot --silent 2>/dev/null; then
+            echo "MariaDB is ready"
+            exit 0
+          fi
+          echo "Attempt $i/30: MariaDB not ready, waiting 2s"
+          sleep 2
+        done
+        echo "MariaDB did not become ready"
+        exit 1
+
+    - name: Create and seed the database
+      shell: bash
+      working-directory: toolshop-app
+      run: docker compose exec -T laravel-api php artisan migrate:refresh --seed
+
+    # ng serve compiles on first start, so the UI can take a few minutes to answer
+    - name: Wait for the API and the UI
+      shell: bash
+      working-directory: toolshop-app
+      run: |
+        curl --fail --silent --show-error http://localhost:8091/status
+        for i in $(seq 1 60); do
+          if [ "$(curl -s -o /dev/null -w '%{http_code}' http://localhost:4200)" = "200" ]; then
+            echo "Angular UI is ready"
+            exit 0
+          fi
+          echo "Attempt $i/60: UI not ready, waiting 5s"
+          sleep 5
+        done
+        echo "Angular UI did not start within 5 minutes"
+        docker compose logs angular-ui
+        exit 1

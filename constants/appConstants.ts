@@ -1,6 +1,7 @@
 // Application Constants
 export const APP_CONSTANTS = {
-  API_BASE_URL: 'https://api.practicesoftwaretesting.com',
+  // CI points this at the Toolshop app running in Docker (see .github/actions/start-toolshop)
+  API_BASE_URL: process.env.API_BASE_URL ?? 'https://api.practicesoftwaretesting.com',
 
   TIMEOUTS: {
     DEFAULT: 20000,

@@ -19,8 +19,8 @@ export class BaseAPI {
 		this.baseUrl = this.getApiBaseUrl();
 	}
 
-	/* Single place that decides which API to call. Today it is the one public Toolshop API;
-	   when environments are added, resolve it here (e.g. from process.env) and nothing else changes. */
+	/* Single place that decides which API to call: the public Toolshop API by default,
+	   or the API_BASE_URL environment variable (CI uses the Toolshop running in Docker). */
 	protected getApiBaseUrl(): string {
 		return APP_CONSTANTS.API_BASE_URL;
 	}

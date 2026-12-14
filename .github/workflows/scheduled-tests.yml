@@ -9,16 +9,24 @@ on:
 permissions:
   contents: read
 
+# The live site is behind Cloudflare, which blocks GitHub-hosted runners with a bot challenge.
+# So every job starts its own copy of the Toolshop app in Docker (.github/actions/start-toolshop) and tests that.
+# PASSWORD is the public seeded password of the default accounts, not a secret.
+env:
+  BASE_URL: http://localhost:4200
+  API_BASE_URL: http://localhost:8091
+  PASSWORD: welcome01
+
 jobs:
   # Gate: a fresh login as the default admin must work. If it fails, every job below is skipped
   preflight:
     name: Auth preflight
     runs-on: ubuntu-latest
-    timeout-minutes: 10
-    env:
-      PASSWORD: ${{ secrets.PASSWORD }}
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+
+      - uses: ./.github/actions/start-toolshop
 
       - uses: actions/setup-node@v4
         with:
@@ -54,7 +62,7 @@ jobs:
     name: ${{ matrix.title }}
     needs: preflight
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     strategy:
       fail-fast: false # a failing suite must not cancel the others
       matrix:
@@ -63,10 +71,10 @@ jobs:
           - { id: api-workflow, title: API workflow-based tests, script: "test:api:workflow", browser: false }
           - { id: ui-1-e2e, title: UI 1 - E2E tests, script: "test:ui1", browser: true }
           - { id: ui-2, title: UI 2 - page suites, script: "test:ui2", browser: true }
-    env:
-      PASSWORD: ${{ secrets.PASSWORD }}
     steps:
       - uses: actions/checkout@v4
+
+      - uses: ./.github/actions/start-toolshop
 
       - uses: actions/setup-node@v4
         with:

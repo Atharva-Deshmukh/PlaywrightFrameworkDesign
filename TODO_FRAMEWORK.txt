@@ -1,2 +1,5 @@
 env wise automation
 different browser runs
+
+Automating sites with cloudfare verify human
+https://www.browserless.io/blog/bypass-cloudflare-with-playwright#introduction
