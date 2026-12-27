@@ -1,0 +1,467 @@
+ ----------------------------------------------------------------------------------------------------------------------------
+ 
+ Locator Priority recommendations, not some hard rule
+ 
+ page.getByRole() > page.getByLabel() > page.getByPlaceholder() > page.getByText()
+
+ ----------------------------------------------------------------------------------------------------------------------------
+ 
+ page.getByRole()
+ 
+    A browser just doesn't see elements, it also tries understands what many of these elements mean.
+
+    <button>Submit</button> --> The browser understands that this is a button.
+
+    These meanings are called roles.
+
+    page.getByRole('button', { name: 'Submit' })
+    This means: searching for an element based on what it does, rather than how it is implemented in HTML.
+
+    Why preferred?
+    - it is the closest way to how users and assistive technology perceive the page, rather than depending on implementation, like classnames
+    - Provides some resiliance to change.
+        ex: page.locator('.login-btn').click();                  --> If the class name changes, this locator fails
+            page.getByRole('button', { name: 'Login' }).click(); --> This remains unaffected
+
+    page.locator() --> Use it for CSS/xpath and complex/nested locators
+
+----------------------------------------------------------------------------------------------------------------------------
+
+page.getByText():
+
+Partial match:
+await expect(page.getByText('Welcome, John')).toBeVisible();
+
+Exact match:
+await expect(page.getByText('Welcome, John', { exact: true })).toBeVisible();
+
+Regexp: 
+await expect(page.getByText(/welcome, [A-Za-z]+$/i)).toBeVisible();
+
+NOTE: Normalises whitespaces, it turns multiple spaces into one, 
+      Turns line breaks into spaces and ignores leading and trailing whitespace.
+
+It considers the text content of an element, including text from its descendant (child, grandchild, etc.) elements.
+
+<div>
+    Welcome,
+    <div>
+        <span>
+            John
+        </span>
+    </div>
+</div>
+
+await expect(
+    page.getByText('Welcome, John')
+).toBeVisible();
+
+getByText() considers the combined text content of an element and its descendants, regardless of nesting depth.
+
+----------------------------------------------------------------------------------------------------------------------------
+
+page.getByLabel() can also access aria based label along with normal CSS label
+
+<input type="password" aria-label="Password" />
+
+await page.getByLabel('Password').fill('Admin1234');
+
+----------------------------------------------------------------------------------------------------------------------------
+
+                                                Filtering Locators:
+                                                -------------------
+
+                                <ul>
+                                    <li>
+                                        <h3>Product 1</h3>
+                                        <button>Add to cart</button>
+                                    </li>
+                                    <li>
+                                        <h3>Product 2</h3>
+                                        <button>Add to cart</button>
+                                    </li>
+                                </ul>
+
+Filtering by text or regexp
+--------------------------- 
+
+await page
+    .getByRole('listitem')
+    .filter({ hasText: 'Product 2' })                  // filter({ hasText: /Product 2/ })
+    .getByRole('button', { name: 'Add to cart' })      // performs a case-insensitive substring match, not an exact match.
+    .click();
+
+
+hasText matches combined text of full DOM along with its children
+
+Filtering by not having text
+----------------------------
+
+// 5 in-stock items
+await expect(page.getByRole('listitem').filter({ hasNotText: 'Out of stock' })).toHaveCount(5);
+
+Filtering by child
+------------------
+
+                                    <ul>
+                                        <li>
+                                            <h3>Product 1</h3>
+                                            <button>Add to cart</button>
+                                        </li>
+                                        <li>
+                                            <h3>Product 2</h3>
+                                            <button>Add to cart</button>
+                                        </li>
+                                    </ul>
+
+await page
+    .getByRole('listitem')
+    .filter({ has: page.getByRole('heading', { name: 'Product 2' }) })
+    .getByRole('button', { name: 'Add to cart' })
+    .click();
+
+Note that the inner locator is matched starting from the outer one, not from the document root.
+
+Can also be written as
+
+const product = page.getByRole('listitem').filter({ hasText: 'Product 2' });
+await product.getByRole('button', { name: 'Add to cart' }).click();
+await expect(product).toHaveCount(1);
+
+Filter not by child
+-------------------
+
+await expect(page
+    .getByRole('listitem')
+    .filter({ hasNot: page.getByText('Product 2') }))
+    .toHaveCount(1);
+
+
+                                <ul>
+                                    <li>
+                                        <div>John</div>
+                                        <div><button>Say hello</button></div>
+                                    </li>
+                                    <li>
+                                        <div>Mary</div>
+                                        <div><button>Say hello</button></div>
+                                    </li>
+                                    <li>
+                                        <div>John</div>
+                                        <div><button>Say goodbye</button></div>
+                                    </li>
+                                    <li>
+                                        <div>Mary</div>
+                                        <div><button>Say goodbye</button></div>
+                                    </li>
+                                </ul>
+
+const rowLocator = page.getByRole('listitem');
+await rowLocator
+    .filter({ hasText: 'Mary' })
+    .filter({ has: page.getByRole('button', { name: 'Say goodbye' }) })
+    .screenshot({ path: 'screenshot.png' });
+
+Matching two locators simultaneously:
+-------------------------------------
+
+    const button = page.getByRole('button').and(page.getByTitle('Subscribe'));
+
+Filtering visible elements:
+---------------------------
+
+    await page.locator('button').visible().click();
+    or
+    await page.locator('button:visible').click();
+
+                                                    <ul>
+                                                        <li>apple</li>
+                                                        <li>banana</li>
+                                                        <li>orange</li>
+                                                    </ul>
+
+Getting counts of occurrences:
+------------------------------
+
+await expect(page.getByRole('listitem')).toHaveCount(3);
+console.log(await products.count()); // 3
+
+Asserting all texts:
+--------------------
+
+await expect(page
+    .getByRole('listitem'))
+    .toHaveText(['apple', 'banana', 'orange']);
+
+Getting specific item:
+---------------------
+
+await page.getByText('orange').click();
+
+or
+
+await page
+    .getByRole('listitem')
+    .filter({ hasText: 'orange' })
+    .click();
+
+Get by test-ids:
+----------------
+
+                                            <ul>
+                                                <li data-testid='apple'>apple</li>
+                                                <li data-testid='banana'>banana</li>
+                                                <li data-testid='orange'>orange</li>
+                                            </ul>
+
+await page.getByTestId('orange').click();
+
+Getting by nth item:
+--------------------
+
+ locator.first(), locator.last() or locator.nth().
+ const banana = page.getByRole('listitem').nth(1);
+
+
+CSS selectors:
+--------------
+
+await page.locator('article:has-text("Playwright")').click();
+
+// Clicks a <button> that has either a "Log in" or "Sign in" text.
+await page.locator('button:has-text("Log in"), button:has-text("Sign in")').click();
+
+----------------------------------------------------------------------------------------------------------------------------
+
+                                                    Locators with multiple matches:
+                                                    -------------------------------
+
+Way 1: Using count() and nth():
+-------------------------------
+
+const items = page.locator('.item');
+
+const count = await items.count();
+
+for (let i = 0; i < count; i++) {
+    await items.nth(i).click();
+}
+
+Here, Locators are re-evaluated against the current DOM when used.
+Important: The count is captured only once. If the number of elements changes during iteration, 
+           your loop might not cover all elements correctly.
+           But items.nth(i) is still a live locator. It requeries.
+
+Way 2: Using all():
+-------------------
+
+const elements = await page.locator('.item').all();
+
+for (const element of elements) {
+    await element.click();
+}
+
+Both count() and all():
+- Check the matching elements at the time the method executes.
+- Do not automatically wait for all matching elements to appear.
+- Do not wait for future elements to be added.
+
+If we want to wait for specific number of elements, then assert for them 
+
+const items = page.locator('.item');
+await expect(items).toHaveCount(3);   // automatically retries until the condition is satisfied or the timeout expires.
+const elements = await items.all();
+
+
+----------------------------------------------------------------------------------------------------------------------------
+
+                                                    Text extraction concepts:
+                                                    -------------------------
+
+Method	                What it retrieves	                                                     Matches
+-------                 -----------------                                                        --------
+textContent()	        Text from the element and all descendants, including hidden elements	  First matching element
+innerText()	            Rendered, visible text, considering CSS and layout	                      First matching element
+allTextContents()	    textContent() for matching elements	                                      All matching elements (array)
+allInnerTexts()	        innerText() for matching elements	                                      All matching elements (array)
+
+textContent(): - Retrieves the raw text content of the first matching element and its descendants.
+               - It preserves whitespace characters present in the HTML source.
+               - Does not consider CSS visibility.
+
+innerText(): - Retrieves rendered text, taking CSS visibility and layout into account.
+             - It excludes hidden elements
+
+<div id="status">
+    Hello
+
+    <!-- Visible block element -->
+    <div>
+        Welcome
+
+        <!-- Visible paragraph -->
+        <p>
+            Learn
+            <span>Playwright</span>
+        </p>
+
+        <!-- Invisible element: display: none -->
+        <span style="display: none;">
+            Hidden Text 1
+        </span>
+
+        <!-- Visible element -->
+        Automation
+
+        <!-- Invisible block element -->
+        <div style="display: none;">
+            Hidden Text 2
+            <p>Hidden Paragraph</p>
+        </div>
+
+        <!-- Invisible element: visibility: hidden -->
+        <p style="visibility: hidden;">
+            Hidden Text 3
+        </p>
+
+        <!-- Visible inline element -->
+        <span>Testing</span>
+    </div>
+
+    Goodbye
+
+    <!-- Invisible element -->
+    <div style="display: none;">
+        Hidden Text 4
+    </div>
+</div>
+
+const textContent = await page.locator('#status').textContent();
+const innerText = await page.locator('#status').innerText();
+console.log("textContent:", textContent);
+console.log("innerText:", innerText);
+
+Output textContent():
+
+    Hello
+
+            Welcome
+
+                Learn
+                Playwright
+
+            Hidden Text 1
+
+            Automation
+
+                Hidden Text 2
+                Hidden Paragraph
+
+            Hidden Text 3
+
+            Testing
+
+        Goodbye
+
+        Hidden Text 4
+
+Output innerText():
+
+    Hello
+    Welcome
+    Learn Playwright
+    Automation
+    Testing
+    Goodbye
+
+
+IMPORTANT exception: 
+--------------------
+- When parent iteself is hidden, the browser falls back to behavior equivalent to textContent().
+- The visibility of the element on which you invoke innerText() determines whether the browser 
+  uses rendered-text behavior or the textContent()-like fallback.
+
+<div id="status" style="display: none;">
+    Hello
+
+    <span>
+        Welcome
+
+        <!-- Hidden child inside span -->
+        <strong style="display: none;">
+            Hidden Text 1
+        </strong>
+    </span>
+
+    <p>
+        Playwright
+
+        <!-- Hidden child inside paragraph -->
+        <span style="display: none;">
+            Hidden Text 2
+        </span>
+    </p>
+</div>
+
+const textContent = await page.locator('#status').textContent();
+const innerText = await page.locator('#status').innerText();
+console.log("textContent:", textContent);
+console.log("innerText:", innerText);
+
+Output for textContent() and innerText():
+
+Hello
+
+    Welcome
+
+        Hidden Text 1
+
+    Playwright
+
+        Hidden Text 2
+
+----------------------------------------------------------------------------------------------------------------------------
+WAITS:
+------
+
+await expect(locator).toBeVisible();
+await page.locator('.spinner').waitFor({ state: 'hidden' });
+Hard Wait -> await page.waitForTimeout(3000);
+
+----------------------------------------------------------------------------------------------------------------------------
+inputValue():
+-------------
+- Returns the value for the matching <input> or <textarea> or <select> element.
+- inputValue() works on HTML form elements that have a value property.
+
+<input type="text" value="John" id="username">
+
+const value = await page.locator("#username").inputValue();
+console.log(value);
+
+Output: John
+
+----------------------------------------------------------------------------------------------------------------------------
+getAttribute:
+-------------
+- retrieves the CURRENT value of a specified HTML attribute.
+
+<input type="text" value="John" id="username">
+
+const value = await page.locator("#username").getAttribute("value");
+console.log(value); // John
+
+Difference:
+- inputValue() reads the current value of the input field.
+- getAttribute("value") reads the original HTML value attribute.
+
+<input type="text" value="John" id="username">
+Suppose the user changes the input field from John to David.
+
+Method	                    Returned value
+inputValue()	            David
+"getAttribute(""value"")"	John
+"getAttribute(""id"")"	    username
+"getAttribute(""type"")"	text
+
+----------------------------------------------------------------------------------------------------------------------------
