@@ -97,6 +97,15 @@ export default defineConfig({
     },
 
     {
+      /* Learning/practice specs under tests/0.PlaywrightConcepts/**: external practice sites, no login setup.
+         Run: npx playwright test --project=concepts <file> */
+      name: 'concepts',
+      testMatch: '**/0.PlaywrightConcepts/**/*.spec.ts',
+      retries: 0,
+      use: { ...devices['Desktop Chrome'] },
+    },
+
+    {
       /* API tests only: no browser, no login setup. Each suite logs in itself through the API (BaseAPI.getApiAccessToken) */
       name: 'api',
       workers: 1,
