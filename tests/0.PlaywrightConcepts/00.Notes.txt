@@ -1,4 +1,17 @@
+DEBUG flag:
+-----------
 use --debug flag to run tests in debugger mode, where we can see and execute
 scripts step by step
 
 yarn run playwright test tests/stable/ui_2/RentalsPage.spec.ts --project=stable --debug
+
+
+SOFT ASSERTIONS:
+----------------
+
+By default, failed assertion will terminate test execution. 
+failed soft assertions do not terminate test execution, but mark the test as failed.
+
+// Make a few checks that will not stop the test when failed...
+await expect.soft(page.getByTestId('status')).toHaveText('Success');
+await expect.soft(page.getByTestId('eta')).toHaveText('1 day');
