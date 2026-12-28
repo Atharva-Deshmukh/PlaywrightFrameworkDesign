@@ -1,0 +1,4 @@
+use --debug flag to run tests in debugger mode, where we can see and execute
+scripts step by step
+
+yarn run playwright test tests/stable/ui_2/RentalsPage.spec.ts --project=stable --debug
