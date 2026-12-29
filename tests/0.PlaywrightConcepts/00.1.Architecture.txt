@@ -1,0 +1,109 @@
+
+ 
+                          ARCHITECTURE
+ 
+ 
+        ┌───────────────────────────────────────────────────────┐
+        │          1. TEST RUNNER (Node.js)                     │
+        │          [USER'S MACHINE / TEST ENVIRONMENT]          │
+        │                                                       │
+        │  • Executes test scripts                              │
+        │  • Handles assertions, hooks & fixtures               │
+        │  • Exposes Playwright APIs to test scripts            │
+        │      - page.goto()                                    │
+        │      - page.click()                                   │
+        │      - page.locator()                                 │
+        │  • Example: Playwright Test (@playwright/test)        │
+        └──────────────────────────┬────────────────────────────┘
+                                   │
+                                   │ Playwright API calls
+                                   │ (page.click(), page.goto(), etc.)
+                                   ▼
+        ┌───────────────────────────────────────────────────────┐
+        │                  2. PLAYWRIGHT                        │
+        │          [USER'S MACHINE / NODE.JS PROCESS]           │
+        │                                                       │
+        │  • Automation library & communication bridge          │
+        │  • Translates API calls into browser automation       │
+        │    commands                                           │
+        │  • Manages browser contexts, pages & events           │
+        └──────────────────────────┬────────────────────────────┘
+                                   │
+                                   │ Internal protocol
+                                   │ (Playwright protocol)
+                                   ▼
+        ┌───────────────────────────────────────────────────────┐
+        │             3. BROWSER TRANSPORT LAYER                 │
+        │          [USER'S MACHINE / NODE.JS PROCESS]           │
+        │                                                       │
+        │  • Communicates with browser processes                │
+        │  • Transports commands, responses & events            │
+        │  • Uses browser-specific protocols                    │
+        │                                                       │
+        │  Chromium → CDP (Chrome DevTools Protocol)            │
+        │  Firefox  → Juggler / Firefox-specific protocol       │
+        │  WebKit   → WebKit-specific protocol                  │
+        └──────────────────────────┬────────────────────────────┘
+                                   │
+                    ┌──────────────┴──────────────┐
+                    │                             ▲
+                    │ Commands                    │ Responses,
+                    │                             │ results & events
+                    ▼                             │
+        ┌───────────────────────────────────────────────────────┐
+        │          4. BROWSER (Chromium / Firefox / WebKit)      │
+        │          [ACTUAL BROWSER PROCESS]                     │
+        │          [LOCAL MACHINE OR REMOTE MACHINE]            │
+        │                                                       │
+        │  • Executes website JavaScript                        │
+        │  • Maintains and updates the DOM                      │
+        │  • Renders the UI                                     │
+        │  • Handles browser-side user interactions             │
+        │  • Sends back command results, events & errors        │
+        └───────────────────────────────────────────────────────┘
+ 
+ 
+        COMMUNICATION FLOW:
+ 
+        DOWNWARD  ↓  Commands / Automation instructions
+        UPWARD    ↑  Responses / Results / Events / Errors
+
+
+/*
+ *
+ *       EXAMPLE: await page.locator('#btn').click()
+ *
+ *       1. TEST RUNNER
+ *          • Executes the click API call.
+ *          • await pauses the current async function.
+ *
+ *       2. PLAYWRIGHT
+ *          • Resolves the locator.
+ *          • Performs actionability checks (visible, stable,
+ *            enabled, receives events).
+ *          • Prepares the browser automation command.
+ *
+ *       3. BROWSER TRANSPORT
+ *          • Serializes and sends the command to the browser
+ *            using the browser-specific protocol.
+ *
+ *       4. BROWSER
+ *          • Identifies the target DOM element.
+ *          • Dispatches mouse events (mousedown, mouseup, click).
+ *          • Executes website event handlers.
+ *          • Returns operation results and relevant events.
+ *
+ *       5. RESPONSE FLOW (UPWARD)
+ *          • Browser → Transport → Playwright → Test Runner.
+ *          • Playwright resolves the click Promise.
+ *          • await resumes test execution.
+ *
+ *       RESULT:
+ *          Click completed → Promise resolved → Test continues.
+ *
+ *       NOTE:
+ *          Click completion does not guarantee that subsequent
+ *          network requests or UI updates have finished.
+ *
+ */
+ 
