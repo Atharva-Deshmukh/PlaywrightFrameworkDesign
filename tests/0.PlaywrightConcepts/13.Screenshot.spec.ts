@@ -14,7 +14,7 @@ test.beforeAll(async ({browser}) => {
 });
 
 test('viewport screenshot', async () => {
-    await page.screenshot({path: 'tests/screenshots/viewport.png', fullPage: false});
+    await page.screenshot({path: 'tests/screenshots/viewport.png', fullPage: false}); // Default
     /* Same name screenshots overwrite each other */
 });
 
