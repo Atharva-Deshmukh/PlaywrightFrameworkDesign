@@ -16,12 +16,10 @@ test('Way-1: Using built in method', async ({ page }) => {
   await expect(targetItem).toBeVisible();
 
   await itemToBeDragged.dragTo(targetItem, { /* other options */
-    sourcePosition: {x: 10, y: 10}, 
+    sourcePosition: {x: 10, y: 10},          /* By default, drags to center of target */
     targetPosition: {x: 10, y: 10},
     timeout: 2000
   }); 
-
-  await itemToBeDragged.dragTo(targetItem);   /* By default, drags to center of target */
 
   await expect(dragDropSuccess).toBeVisible();
 });
