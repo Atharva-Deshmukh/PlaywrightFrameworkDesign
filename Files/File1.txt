@@ -1,0 +1,1073 @@
+Triggering bulk Move from global kebab menu
+⚠️ No video recording available
+  ✘  55 [stable] › playwright/testFiles/LCT_06_DocumentsMove.ts:470:7 › ECO | Documents Angular: Manage Documents › Bulk Document Move via Dialog -> ALLOWED - Admin User › @LCT_Essentials TC_008 / TC_009 / TC_010 / TC_012: Validate bulk move dialog behavior (retry #1) (3.4m)
+[ConfigLoader] Resolved APP_TYPE="one-domain" TEST_ENVIRONMENT="prod-int"
+[GitLab CI] REPORTING environment variable: "true"
+🔄 Mapping prod-int to prod-int testdata folder
+📂 Looking for testdata at: /builds/horizon/apps/lifecycle-twin/playwright/testdata/testSpecific/prod-int/LCT_06_DocMoveV2.testdata.json (environment: "prod-int", essentialsMode: false)
+⚠️ Test data file not found: /builds/horizon/apps/lifecycle-twin/playwright/testdata/testSpecific/prod-int/LCT_06_DocMoveV2.testdata.json, using static fallback
+🌍 LifecycleTwinApp API using prod-int environment
+🔗 Base Api URL: https://bx.lifecycletwin-services.horizonint.cloud/api
+📤 Uploading document "Move Bulk Doc 1" to project 5568358c-29ce-4cef-af8f-cba9034a03ee
+⚠️ SIZE MISMATCH! This might cause issues. Expected: 0, Got: 28. Proceeding with actual file size: 28
+✅ Document uploaded successfully. ID: 939152df-1bfd-454e-abad-a5bd7d9b6ac9
+📤 Uploading document "Move Bulk Doc 2" to project 5568358c-29ce-4cef-af8f-cba9034a03ee
+⚠️ SIZE MISMATCH! This might cause issues. Expected: 0, Got: 30. Proceeding with actual file size: 30
+✅ Document uploaded successfully. ID: 18770675-cf11-4c3d-8d6e-b6fb141d3e2a
+📤 Uploading document "Move Bulk Doc 3" to project 5568358c-29ce-4cef-af8f-cba9034a03ee
+⚠️ SIZE MISMATCH! This might cause issues. Expected: 0, Got: 30. Proceeding with actual file size: 30
+✅ Document uploaded successfully. ID: 11ced0e4-6744-4d68-a24f-b1cfe70de826
+📤 Uploading document "Move Checked Out Doc" to project 5568358c-29ce-4cef-af8f-cba9034a03ee
+⚠️ SIZE MISMATCH! This might cause issues. Expected: 0, Got: 36. Proceeding with actual file size: 36
+✅ Document uploaded successfully. ID: ff00a1df-f7e3-4a20-b4eb-0503b28bd00c
+📤 Uploading document "Move Special !@# Doc" to project 5568358c-29ce-4cef-af8f-cba9034a03ee
+⚠️ SIZE MISMATCH! This might cause issues. Expected: 0, Got: 28. Proceeding with actual file size: 28
+✅ Document uploaded successfully. ID: 0b64a35c-7e2d-4b47-9dc2-a187c91e9ed0
+********************************************************************
+🔧 Worker 5287: Creating isolated context for admin
+✅ Auth file valid for admin (23 cookies)
+Before Test -> Setting up lifecycletwin app test ...
+Inside Page Manager: LifecycleTwin App instance for user: admin
+🔗 Base URL: https://eu.buildingx-int.siemens.com/lifecycletwin/
+ℹ️ URL does not contain 'apps' or does not contain 'accounts', skipping cookies consent
+ No login button - already authenticated via auth setup
+✅ URL verification passed: https://eu.buildingx-int.siemens.com/lifecycletwin/clients?sort=Name-asc&page=1&pageSize=50
+Selecting company: Document Management Test
+✅ Post-auth URL: https://eu.buildingx-int.siemens.com/lifecycletwin/clients?sort=Name-asc&page=1&pageSize=50
+Current company text from dropdown: "Document Management Test"
+Current company: "Document Management Test", Target company: "Document Management Test"
+🍞 Current breadcrumb path is: Document Management Test > Portfolios
+🍞 Current breadcrumb path is: Document Management Test > Portfolios
+🍞 Current breadcrumb path is: Document Management Test > Portfolios
+📋 On clients/portfolio page, selecting portfolio: DocMgmtPortfolio
+Portfolio list loaded with data: https://eu.buildingx-int.siemens.com/lifecycletwin/clients?sort=Name-asc&page=1&pageSize=50
+Reached Sites/Projects list page: https://eu.buildingx-int.siemens.com/lifecycletwin/docmgmtportfolio/projects
+Site "Doc Mgmt Site 01" not found on current page, attempting search...
+❌ Navigation failed to Portfolio: DocMgmtPortfolio, Site: Doc Mgmt Site 01
+🔍 Error: Site not found: Doc Mgmt Site 01
+⚠️ No video recording available
+  ✘  56 [stable] › playwright/testFiles/LCT_06_DocumentsMove.ts:470:7 › ECO | Documents Angular: Manage Documents › Bulk Document Move via Dialog -> ALLOWED - Admin User › @LCT_Essentials TC_008 / TC_009 / TC_010 / TC_012: Validate bulk move dialog behavior (retry #2) (39.0s)
+[ConfigLoader] Resolved APP_TYPE="one-domain" TEST_ENVIRONMENT="prod-int"
+[GitLab CI] REPORTING environment variable: "true"
+🔄 Mapping prod-int to prod-int testdata folder
+📂 Looking for testdata at: /builds/horizon/apps/lifecycle-twin/playwright/testdata/testSpecific/prod-int/LCT_06_DocMoveV2.testdata.json (environment: "prod-int", essentialsMode: false)
+⚠️ Test data file not found: /builds/horizon/apps/lifecycle-twin/playwright/testdata/testSpecific/prod-int/LCT_06_DocMoveV2.testdata.json, using static fallback
+🌍 LifecycleTwinApp API using prod-int environment
+🔗 Base Api URL: https://bx.lifecycletwin-services.horizonint.cloud/api
+********************************************************************
+🔧 Worker 5417: Creating isolated context for admin
+✅ Auth file valid for admin (23 cookies)
+Before Test -> Setting up lifecycletwin app test ...
+Inside Page Manager: LifecycleTwin App instance for user: admin
+🔗 Base URL: https://eu.buildingx-int.siemens.com/lifecycletwin/
+ℹ️ URL does not contain 'apps' or does not contain 'accounts', skipping cookies consent
+ No login button - already authenticated via auth setup
+✅ URL verification passed: https://eu.buildingx-int.siemens.com/lifecycletwin/clients?sort=Name-asc&page=1&pageSize=50
+Selecting company: Document Management Test
+✅ Post-auth URL: https://eu.buildingx-int.siemens.com/lifecycletwin/clients?sort=Name-asc&page=1&pageSize=50
+Current company text from dropdown: "Document Management Test"
+Current company: "Document Management Test", Target company: "Document Management Test"
+🍞 Current breadcrumb path is: Document Management Test > Portfolios
+🍞 Current breadcrumb path is: Document Management Test > Portfolios
+🍞 Current breadcrumb path is: Document Management Test > Portfolios
+📋 On clients/portfolio page, selecting portfolio: DocMgmtPortfolio
+Portfolio list loaded with data: https://eu.buildingx-int.siemens.com/lifecycletwin/clients?sort=Name-asc&page=1&pageSize=50
+Reached Sites/Projects list page: https://eu.buildingx-int.siemens.com/lifecycletwin/docmgmtportfolio/projects
+Selecting site: Doc Mgmt Site 01
+⚙️ E2E app type detected - clicking Documents link and toggling New UI switch
+✅ Documents link clicked
+⚠️ Could not toggle New UI switch: locator.waitFor: Timeout 10000ms exceeded.
+Call log:
+  - waiting for locator('input#switchButton[type="checkbox"]') to be visible
+    - waiting for" https://login-qa.siemens.com/authorize?audience%3Aurn%3Aauth0%3Asiemens-qa%3Asiemens-qa-bt-015=&acr_values=aal2&login_options=sup&response_type=code&redirect_uri=https%3A%2F%2Feu.buildingx-staging.si…" navigation to finish...
+    - waiting for" https://eu.buildingx-int.siemens.com/lifecycletwin/ng/" navigation to finish...
+    - navigated to "https://eu.buildingx-int.siemens.com/lifecycletwin/ng/#/customers/cd496634-2701-4a11-998c-b19270f5cad0/portfolios/cc2cf577-6cb9-4d0b-99b1-3aabc95b9b38/sites/5568358c-29ce-4cef-af8f-cba9034a03ee/docum…"
+Inside Page Manager: LifecycleTwin App instance for user: admin
+⚠️ No video recording available
+  ✘  57 [stable] › playwright/testFiles/LCT_06_DocumentsMove.ts:563:7 › ECO | Documents Angular: Manage Documents › Bulk Document Move via Dialog -> ALLOWED - Admin User › @LCT_Essentials TC_011 / TC_014: Move selected documents to a valid folder (1.7m)
+[ConfigLoader] Resolved APP_TYPE="one-domain" TEST_ENVIRONMENT="prod-int"
+[GitLab CI] REPORTING environment variable: "true"
+🔄 Mapping prod-int to prod-int testdata folder
+📂 Looking for testdata at: /builds/horizon/apps/lifecycle-twin/playwright/testdata/testSpecific/prod-int/LCT_06_DocMoveV2.testdata.json (environment: "prod-int", essentialsMode: false)
+⚠️ Test data file not found: /builds/horizon/apps/lifecycle-twin/playwright/testdata/testSpecific/prod-int/LCT_06_DocMoveV2.testdata.json, using static fallback
+🌍 LifecycleTwinApp API using prod-int environment
+🔗 Base Api URL: https://bx.lifecycletwin-services.horizonint.cloud/api
+📤 Uploading document "Move Bulk Doc 1" to project 5568358c-29ce-4cef-af8f-cba9034a03ee
+⚠️ SIZE MISMATCH! This might cause issues. Expected: 0, Got: 28. Proceeding with actual file size: 28
+✅ Document uploaded successfully. ID: ddaf9951-662e-4cdf-8cc7-5f8f0ddfefe5
+📤 Uploading document "Move Bulk Doc 2" to project 5568358c-29ce-4cef-af8f-cba9034a03ee
+⚠️ SIZE MISMATCH! This might cause issues. Expected: 0, Got: 30. Proceeding with actual file size: 30
+✅ Document uploaded successfully. ID: d5ae0fa7-d2c3-4b8d-a399-b24dd89110ea
+📤 Uploading document "Move Bulk Doc 3" to project 5568358c-29ce-4cef-af8f-cba9034a03ee
+⚠️ SIZE MISMATCH! This might cause issues. Expected: 0, Got: 30. Proceeding with actual file size: 30
+✅ Document uploaded successfully. ID: a2e05934-1ecc-42b8-8a5a-11a77ca33517
+📤 Uploading document "Move Checked Out Doc" to project 5568358c-29ce-4cef-af8f-cba9034a03ee
+⚠️ SIZE MISMATCH! This might cause issues. Expected: 0, Got: 36. Proceeding with actual file size: 36
+✅ Document uploaded successfully. ID: 6515774a-359d-42e5-a28c-80fe35fad877
+📤 Uploading document "Move Special !@# Doc" to project 5568358c-29ce-4cef-af8f-cba9034a03ee
+⚠️ SIZE MISMATCH! This might cause issues. Expected: 0, Got: 28. Proceeding with actual file size: 28
+✅ Document uploaded successfully. ID: 66d0ae0a-b5a2-4e10-8987-bf944c700b53
+********************************************************************
+🔧 Worker 5549: Creating isolated context for admin
+✅ Auth file valid for admin (23 cookies)
+Before Test -> Setting up lifecycletwin app test ...
+Inside Page Manager: LifecycleTwin App instance for user: admin
+🔗 Base URL: https://eu.buildingx-int.siemens.com/lifecycletwin/
+ℹ️ URL does not contain 'apps' or does not contain 'accounts', skipping cookies consent
+ No login button - already authenticated via auth setup
+✅ URL verification passed: https://eu.buildingx-int.siemens.com/lifecycletwin/clients?sort=Name-asc&page=1&pageSize=50
+Selecting company: Document Management Test
+✅ Post-auth URL: https://eu.buildingx-int.siemens.com/lifecycletwin/clients?sort=Name-asc&page=1&pageSize=50
+Current company text from dropdown: "Document Management Test"
+Current company: "Document Management Test", Target company: "Document Management Test"
+🍞 Current breadcrumb path is: Document Management Test > Portfolios
+🍞 Current breadcrumb path is: Document Management Test > Portfolios
+🍞 Current breadcrumb path is: Document Management Test > Portfolios
+📋 On clients/portfolio page, selecting portfolio: DocMgmtPortfolio
+Portfolio list loaded with data: https://eu.buildingx-int.siemens.com/lifecycletwin/clients?sort=Name-asc&page=1&pageSize=50
+Reached Sites/Projects list page: https://eu.buildingx-int.siemens.com/lifecycletwin/docmgmtportfolio/projects
+Selecting site: Doc Mgmt Site 01
+⚙️ E2E app type detected - clicking Documents link and toggling New UI switch
+✅ Documents link clicked
+⚠️ Could not toggle New UI switch: locator.waitFor: Timeout 10000ms exceeded.
+Call log:
+  - waiting for locator('input#switchButton[type="checkbox"]') to be visible
+    - waiting for" https://login-qa.siemens.com/authorize?audience%3Aurn%3Aauth0%3Asiemens-qa%3Asiemens-qa-bt-015=&acr_values=aal2&login_options=sup&response_type=code&redirect_uri=https%3A%2F%2Feu.buildingx-staging.si…" navigation to finish...
+    - waiting for" https://eu.buildingx-int.siemens.com/lifecycletwin/ng/" navigation to finish...
+    - navigated to "https://eu.buildingx-int.siemens.com/lifecycletwin/ng/#/customers/cd496634-2701-4a11-998c-b19270f5cad0/portfolios/cc2cf577-6cb9-4d0b-99b1-3aabc95b9b38/sites/5568358c-29ce-4cef-af8f-cba9034a03ee/docum…"
+Inside Page Manager: LifecycleTwin App instance for user: admin
+Expanding folder: Spec06_MoveTestValidations
+Expanding folder: Move Source
+Selecting folder: Move Source
+Selecting documents: Move Bulk Doc 1, Move Bulk Doc 2, Move Bulk Doc 3
+Selecting document: Move Bulk Doc 1
+Finding document row for: Move Bulk Doc 1 
+Document "Move Bulk Doc 1" selected
+Selecting document: Move Bulk Doc 2
+Finding document row for: Move Bulk Doc 2 
+Document "Move Bulk Doc 2" selected
+Selecting document: Move Bulk Doc 3
+Finding document row for: Move Bulk Doc 3 
+Document "Move Bulk Doc 3" selected
+Triggering bulk Move from global kebab menu
+Selecting destination folder in move dialog: Move Target
+⚠️ No video recording available
+  ✘  58 [stable] › playwright/testFiles/LCT_06_DocumentsMove.ts:563:7 › ECO | Documents Angular: Manage Documents › Bulk Document Move via Dialog -> ALLOWED - Admin User › @LCT_Essentials TC_011 / TC_014: Move selected documents to a valid folder (retry #1) (2.1m)
+[ConfigLoader] Resolved APP_TYPE="one-domain" TEST_ENVIRONMENT="prod-int"
+[GitLab CI] REPORTING environment variable: "true"
+⚠️ Test data file not found: /builds/horizon/apps/lifecycle-twin/playwright/testdata/testSpecific/prod-int/LCT_06_DocMoveV2.testdata.json, using static fallback
+🔄 Mapping prod-int to prod-int testdata folder
+📂 Looking for testdata at: /builds/horizon/apps/lifecycle-twin/playwright/testdata/testSpecific/prod-int/LCT_06_DocMoveV2.testdata.json (environment: "prod-int", essentialsMode: false)
+🌍 LifecycleTwinApp API using prod-int environment
+🔗 Base Api URL: https://bx.lifecycletwin-services.horizonint.cloud/api
+📤 Uploading document "Move Bulk Doc 1" to project 5568358c-29ce-4cef-af8f-cba9034a03ee
+⚠️ SIZE MISMATCH! This might cause issues. Expected: 0, Got: 28. Proceeding with actual file size: 28
+✅ Document uploaded successfully. ID: ecc1625c-bd13-4085-b77b-7e37d67a2cc5
+📤 Uploading document "Move Bulk Doc 2" to project 5568358c-29ce-4cef-af8f-cba9034a03ee
+⚠️ SIZE MISMATCH! This might cause issues. Expected: 0, Got: 30. Proceeding with actual file size: 30
+✅ Document uploaded successfully. ID: a4bff988-9f5f-4ef8-a25f-43f35ceb9462
+📤 Uploading document "Move Bulk Doc 3" to project 5568358c-29ce-4cef-af8f-cba9034a03ee
+⚠️ SIZE MISMATCH! This might cause issues. Expected: 0, Got: 30. Proceeding with actual file size: 30
+✅ Document uploaded successfully. ID: 83f906b6-52f9-4880-9ee8-874faf1e4d47
+📤 Uploading document "Move Checked Out Doc" to project 5568358c-29ce-4cef-af8f-cba9034a03ee
+⚠️ SIZE MISMATCH! This might cause issues. Expected: 0, Got: 36. Proceeding with actual file size: 36
+✅ Document uploaded successfully. ID: fdcf29a2-5da0-4064-b0be-c688185ed571
+📤 Uploading document "Move Special !@# Doc" to project 5568358c-29ce-4cef-af8f-cba9034a03ee
+⚠️ SIZE MISMATCH! This might cause issues. Expected: 0, Got: 28. Proceeding with actual file size: 28
+✅ Document uploaded successfully. ID: af91e0b2-bab2-4a5b-afb2-0b73b4e11ac9
+********************************************************************
+🔧 Worker 5681: Creating isolated context for admin
+✅ Auth file valid for admin (23 cookies)
+Before Test -> Setting up lifecycletwin app test ...
+Inside Page Manager: LifecycleTwin App instance for user: admin
+🔗 Base URL: https://eu.buildingx-int.siemens.com/lifecycletwin/
+ℹ️ URL does not contain 'apps' or does not contain 'accounts', skipping cookies consent
+ No login button - already authenticated via auth setup
+✅ URL verification passed: https://eu.buildingx-int.siemens.com/lifecycletwin/clients?sort=Name-asc&page=1&pageSize=50
+Selecting company: Document Management Test
+✅ Post-auth URL: https://eu.buildingx-int.siemens.com/lifecycletwin/clients?sort=Name-asc&page=1&pageSize=50
+Current company text from dropdown: "Document Management Test"
+Current company: "Document Management Test", Target company: "Document Management Test"
+🍞 Current breadcrumb path is: Document Management Test > Portfolios
+🍞 Current breadcrumb path is: Document Management Test > Portfolios
+🍞 Current breadcrumb path is: Document Management Test > Portfolios
+📋 On clients/portfolio page, selecting portfolio: DocMgmtPortfolio
+Portfolio list loaded with data: https://eu.buildingx-int.siemens.com/lifecycletwin/clients?sort=Name-asc&page=1&pageSize=50
+Reached Sites/Projects list page: https://eu.buildingx-int.siemens.com/lifecycletwin/docmgmtportfolio/projects
+Selecting site: Doc Mgmt Site 01
+⚙️ E2E app type detected - clicking Documents link and toggling New UI switch
+✅ Documents link clicked
+⚠️ Could not toggle New UI switch: locator.waitFor: Timeout 10000ms exceeded.
+Call log:
+  - waiting for locator('input#switchButton[type="checkbox"]') to be visible
+    - waiting for" https://login-qa.siemens.com/authorize?audience%3Aurn%3Aauth0%3Asiemens-qa%3Asiemens-qa-bt-015=&acr_values=aal2&login_options=sup&response_type=code&redirect_uri=https%3A%2F%2Feu.buildingx-staging.si…" navigation to finish...
+    - waiting for" https://eu.buildingx-int.siemens.com/lifecycletwin/ng/" navigation to finish...
+    - navigated to "https://eu.buildingx-int.siemens.com/lifecycletwin/ng/#/customers/cd496634-2701-4a11-998c-b19270f5cad0/portfolios/cc2cf577-6cb9-4d0b-99b1-3aabc95b9b38/sites/5568358c-29ce-4cef-af8f-cba9034a03ee/docum…"
+Inside Page Manager: LifecycleTwin App instance for user: admin
+Expanding folder: Spec06_MoveTestValidations
+Expanding folder: Move Source
+Selecting folder: Move Source
+Selecting documents: Move Bulk Doc 1, Move Bulk Doc 2, Move Bulk Doc 3
+Selecting document: Move Bulk Doc 1
+Finding document row for: Move Bulk Doc 1 
+Document "Move Bulk Doc 1" selected
+Selecting document: Move Bulk Doc 2
+Finding document row for: Move Bulk Doc 2 
+Document "Move Bulk Doc 2" selected
+Selecting document: Move Bulk Doc 3
+Finding document row for: Move Bulk Doc 3 
+Document "Move Bulk Doc 3" selected
+Triggering bulk Move from global kebab menu
+Selecting destination folder in move dialog: Move Target
+⚠️ No video recording available
+  ✘  59 [stable] › playwright/testFiles/LCT_06_DocumentsMove.ts:563:7 › ECO | Documents Angular: Manage Documents › Bulk Document Move via Dialog -> ALLOWED - Admin User › @LCT_Essentials TC_011 / TC_014: Move selected documents to a valid folder (retry #2) (2.1m)
+[ConfigLoader] Resolved APP_TYPE="one-domain" TEST_ENVIRONMENT="prod-int"
+[GitLab CI] REPORTING environment variable: "true"
+🔄 Mapping prod-int to prod-int testdata folder
+📂 Looking for testdata at: /builds/horizon/apps/lifecycle-twin/playwright/testdata/testSpecific/prod-int/LCT_06_DocMoveV2.testdata.json (environment: "prod-int", essentialsMode: false)
+⚠️ Test data file not found: /builds/horizon/apps/lifecycle-twin/playwright/testdata/testSpecific/prod-int/LCT_06_DocMoveV2.testdata.json, using static fallback
+🌍 LifecycleTwinApp API using prod-int environment
+🔗 Base Api URL: https://bx.lifecycletwin-services.horizonint.cloud/api
+📤 Uploading document "Move Bulk Doc 1" to project 5568358c-29ce-4cef-af8f-cba9034a03ee
+⚠️ SIZE MISMATCH! This might cause issues. Expected: 0, Got: 28. Proceeding with actual file size: 28
+✅ Document uploaded successfully. ID: 03bea2a8-3ec3-4f0f-b40c-0ae4cc5ecbc4
+📤 Uploading document "Move Bulk Doc 2" to project 5568358c-29ce-4cef-af8f-cba9034a03ee
+⚠️ SIZE MISMATCH! This might cause issues. Expected: 0, Got: 30. Proceeding with actual file size: 30
+✅ Document uploaded successfully. ID: ce06ab57-98a2-4dd3-9ba7-32f1e6d217e6
+📤 Uploading document "Move Bulk Doc 3" to project 5568358c-29ce-4cef-af8f-cba9034a03ee
+⚠️ SIZE MISMATCH! This might cause issues. Expected: 0, Got: 30. Proceeding with actual file size: 30
+✅ Document uploaded successfully. ID: c4468b03-baa3-498c-9a62-39a334817ec9
+📤 Uploading document "Move Checked Out Doc" to project 5568358c-29ce-4cef-af8f-cba9034a03ee
+⚠️ SIZE MISMATCH! This might cause issues. Expected: 0, Got: 36. Proceeding with actual file size: 36
+✅ Document uploaded successfully. ID: 5d52158f-68eb-422b-a689-2b1f39d03080
+📤 Uploading document "Move Special !@# Doc" to project 5568358c-29ce-4cef-af8f-cba9034a03ee
+⚠️ SIZE MISMATCH! This might cause issues. Expected: 0, Got: 28. Proceeding with actual file size: 28
+✅ Document uploaded successfully. ID: a0c7636f-0cee-4410-bbda-906f80e450ac
+********************************************************************
+🔧 Worker 5816: Creating isolated context for admin
+✅ Auth file valid for admin (23 cookies)
+Before Test -> Setting up lifecycletwin app test ...
+Inside Page Manager: LifecycleTwin App instance for user: admin
+🔗 Base URL: https://eu.buildingx-int.siemens.com/lifecycletwin/
+ℹ️ URL does not contain 'apps' or does not contain 'accounts', skipping cookies consent
+ No login button - already authenticated via auth setup
+✅ URL verification passed: https://eu.buildingx-int.siemens.com/lifecycletwin/clients?sort=Name-asc&page=1&pageSize=50
+Selecting company: Document Management Test
+✅ Post-auth URL: https://eu.buildingx-int.siemens.com/lifecycletwin/clients?sort=Name-asc&page=1&pageSize=50
+Current company text from dropdown: "Document Management Test"
+Current company: "Document Management Test", Target company: "Document Management Test"
+🍞 Current breadcrumb path is: Document Management Test > Portfolios
+🍞 Current breadcrumb path is: Document Management Test > Portfolios
+🍞 Current breadcrumb path is: Document Management Test > Portfolios
+📋 On clients/portfolio page, selecting portfolio: DocMgmtPortfolio
+Portfolio list loaded with data: https://eu.buildingx-int.siemens.com/lifecycletwin/clients?sort=Name-asc&page=1&pageSize=50
+Reached Sites/Projects list page: https://eu.buildingx-int.siemens.com/lifecycletwin/docmgmtportfolio/projects
+Selecting site: Doc Mgmt Site 01
+⚙️ E2E app type detected - clicking Documents link and toggling New UI switch
+✅ Documents link clicked
+⚠️ Could not toggle New UI switch: locator.waitFor: Timeout 10000ms exceeded.
+Call log:
+  - waiting for locator('input#switchButton[type="checkbox"]') to be visible
+    - waiting for" https://login-qa.siemens.com/authorize?audience%3Aurn%3Aauth0%3Asiemens-qa%3Asiemens-qa-bt-015=&acr_values=aal2&login_options=sup&response_type=code&redirect_uri=https%3A%2F%2Feu.buildingx-staging.si…" navigation to finish...
+    - waiting for" https://eu.buildingx-int.siemens.com/lifecycletwin/ng/" navigation to finish...
+    - navigated to "https://eu.buildingx-int.siemens.com/lifecycletwin/ng/#/customers/cd496634-2701-4a11-998c-b19270f5cad0/portfolios/cc2cf577-6cb9-4d0b-99b1-3aabc95b9b38/sites/5568358c-29ce-4cef-af8f-cba9034a03ee/docum…"
+Inside Page Manager: LifecycleTwin App instance for user: admin
+Expanding folder: Spec06_MoveTestValidations
+Expanding folder: Move Source
+Selecting folder: Move Source
+Getting document names up to page 1...
+Processing page 1/1 - 5 documents
+Total document names retrieved: 5
+Selecting documents: Move Bulk Doc 1
+Selecting document: Move Bulk Doc 1
+Finding document row for: Move Bulk Doc 1 
+Document "Move Bulk Doc 1" selected
+Triggering bulk Move from global kebab menu
+Searching in move dialog for: Move Source
+⚠️ No video recording available
+  ✘  60 [stable] › playwright/testFiles/LCT_06_DocumentsMove.ts:623:7 › ECO | Documents Angular: Manage Documents › Bulk Document Move via Dialog -> ALLOWED - Admin User › @LCT_Essentials TC_013: Keep a restricted destination unselectable in the move dialog (2.1m)
+[ConfigLoader] Resolved APP_TYPE="one-domain" TEST_ENVIRONMENT="prod-int"
+[GitLab CI] REPORTING environment variable: "true"
+🔄 Mapping prod-int to prod-int testdata folder
+📂 Looking for testdata at: /builds/horizon/apps/lifecycle-twin/playwright/testdata/testSpecific/prod-int/LCT_06_DocMoveV2.testdata.json (environment: "prod-int", essentialsMode: false)
+⚠️ Test data file not found: /builds/horizon/apps/lifecycle-twin/playwright/testdata/testSpecific/prod-int/LCT_06_DocMoveV2.testdata.json, using static fallback
+🌍 LifecycleTwinApp API using prod-int environment
+🔗 Base Api URL: https://bx.lifecycletwin-services.horizonint.cloud/api
+📤 Uploading document "Move Bulk Doc 1" to project 5568358c-29ce-4cef-af8f-cba9034a03ee
+⚠️ SIZE MISMATCH! This might cause issues. Expected: 0, Got: 28. Proceeding with actual file size: 28
+✅ Document uploaded successfully. ID: cc363250-ba77-4300-a661-e119d0f90337
+📤 Uploading document "Move Bulk Doc 2" to project 5568358c-29ce-4cef-af8f-cba9034a03ee
+⚠️ SIZE MISMATCH! This might cause issues. Expected: 0, Got: 30. Proceeding with actual file size: 30
+✅ Document uploaded successfully. ID: 85086629-8879-4584-be49-6d3332586ade
+📤 Uploading document "Move Bulk Doc 3" to project 5568358c-29ce-4cef-af8f-cba9034a03ee
+⚠️ SIZE MISMATCH! This might cause issues. Expected: 0, Got: 30. Proceeding with actual file size: 30
+✅ Document uploaded successfully. ID: c8d48436-41c1-41ca-b295-37892df8dc6c
+📤 Uploading document "Move Checked Out Doc" to project 5568358c-29ce-4cef-af8f-cba9034a03ee
+⚠️ SIZE MISMATCH! This might cause issues. Expected: 0, Got: 36. Proceeding with actual file size: 36
+✅ Document uploaded successfully. ID: 084ebfc5-d030-40de-8cd6-bf72bb6bedac
+📤 Uploading document "Move Special !@# Doc" to project 5568358c-29ce-4cef-af8f-cba9034a03ee
+⚠️ SIZE MISMATCH! This might cause issues. Expected: 0, Got: 28. Proceeding with actual file size: 28
+✅ Document uploaded successfully. ID: a38d760c-d447-4e17-982d-723592448e3a
+********************************************************************
+🔧 Worker 5941: Creating isolated context for admin
+✅ Auth file valid for admin (23 cookies)
+Before Test -> Setting up lifecycletwin app test ...
+Inside Page Manager: LifecycleTwin App instance for user: admin
+🔗 Base URL: https://eu.buildingx-int.siemens.com/lifecycletwin/
+ℹ️ URL does not contain 'apps' or does not contain 'accounts', skipping cookies consent
+ No login button - already authenticated via auth setup
+✅ URL verification passed: https://eu.buildingx-int.siemens.com/lifecycletwin/clients?sort=Name-asc&page=1&pageSize=50
+Selecting company: Document Management Test
+✅ Post-auth URL: https://eu.buildingx-int.siemens.com/lifecycletwin/clients?sort=Name-asc&page=1&pageSize=50
+Current company text from dropdown: "Document Management Test"
+Current company: "Document Management Test", Target company: "Document Management Test"
+🍞 Current breadcrumb path is: Document Management Test > Portfolios
+🍞 Current breadcrumb path is: Document Management Test > Portfolios
+🍞 Current breadcrumb path is: Document Management Test > Portfolios
+📋 On clients/portfolio page, selecting portfolio: DocMgmtPortfolio
+Portfolio list loaded with data: https://eu.buildingx-int.siemens.com/lifecycletwin/clients?sort=Name-asc&page=1&pageSize=50
+Reached Sites/Projects list page: https://eu.buildingx-int.siemens.com/lifecycletwin/docmgmtportfolio/projects
+Selecting site: Doc Mgmt Site 01
+⚙️ E2E app type detected - clicking Documents link and toggling New UI switch
+✅ Documents link clicked
+⚠️ Could not toggle New UI switch: locator.waitFor: Timeout 10000ms exceeded.
+Call log:
+  - waiting for locator('input#switchButton[type="checkbox"]') to be visible
+    - waiting for" https://login-qa.siemens.com/authorize?audience%3Aurn%3Aauth0%3Asiemens-qa%3Asiemens-qa-bt-015=&acr_values=aal2&login_options=sup&response_type=code&redirect_uri=https%3A%2F%2Feu.buildingx-staging.si…" navigation to finish...
+    - waiting for" https://eu.buildingx-int.siemens.com/lifecycletwin/ng/" navigation to finish...
+    - navigated to "https://eu.buildingx-int.siemens.com/lifecycletwin/ng/#/customers/cd496634-2701-4a11-998c-b19270f5cad0/portfolios/cc2cf577-6cb9-4d0b-99b1-3aabc95b9b38/sites/5568358c-29ce-4cef-af8f-cba9034a03ee/docum…"
+Inside Page Manager: LifecycleTwin App instance for user: admin
+Expanding folder: Spec06_MoveTestValidations
+Expanding folder: Move Source
+Selecting folder: Move Source
+Getting document names up to page 1...
+Processing page 1/1 - 5 documents
+Total document names retrieved: 5
+Selecting documents: Move Bulk Doc 1
+Selecting document: Move Bulk Doc 1
+Finding document row for: Move Bulk Doc 1 
+Document "Move Bulk Doc 1" selected
+Triggering bulk Move from global kebab menu
+Searching in move dialog for: Move Source
+⚠️ No video recording available
+  ✘  61 [stable] › playwright/testFiles/LCT_06_DocumentsMove.ts:623:7 › ECO | Documents Angular: Manage Documents › Bulk Document Move via Dialog -> ALLOWED - Admin User › @LCT_Essentials TC_013: Keep a restricted destination unselectable in the move dialog (retry #1) (2.1m)
+[ConfigLoader] Resolved APP_TYPE="one-domain" TEST_ENVIRONMENT="prod-int"
+[GitLab CI] REPORTING environment variable: "true"
+🔄 Mapping prod-int to prod-int testdata folder
+📂 Looking for testdata at: /builds/horizon/apps/lifecycle-twin/playwright/testdata/testSpecific/prod-int/LCT_06_DocMoveV2.testdata.json (environment: "prod-int", essentialsMode: false)
+⚠️ Test data file not found: /builds/horizon/apps/lifecycle-twin/playwright/testdata/testSpecific/prod-int/LCT_06_DocMoveV2.testdata.json, using static fallback
+🌍 LifecycleTwinApp API using prod-int environment
+🔗 Base Api URL: https://bx.lifecycletwin-services.horizonint.cloud/api
+📤 Uploading document "Move Bulk Doc 1" to project 5568358c-29ce-4cef-af8f-cba9034a03ee
+⚠️ SIZE MISMATCH! This might cause issues. Expected: 0, Got: 28. Proceeding with actual file size: 28
+✅ Document uploaded successfully. ID: 0db64ec0-3b25-4e17-879b-c60e7d10184c
+📤 Uploading document "Move Bulk Doc 2" to project 5568358c-29ce-4cef-af8f-cba9034a03ee
+⚠️ SIZE MISMATCH! This might cause issues. Expected: 0, Got: 30. Proceeding with actual file size: 30
+✅ Document uploaded successfully. ID: 5fb6f9d8-e664-44fc-a81f-0124bda8a218
+📤 Uploading document "Move Bulk Doc 3" to project 5568358c-29ce-4cef-af8f-cba9034a03ee
+⚠️ SIZE MISMATCH! This might cause issues. Expected: 0, Got: 30. Proceeding with actual file size: 30
+✅ Document uploaded successfully. ID: 4cce0c83-8952-4863-9420-2a313e2b21c8
+📤 Uploading document "Move Checked Out Doc" to project 5568358c-29ce-4cef-af8f-cba9034a03ee
+⚠️ SIZE MISMATCH! This might cause issues. Expected: 0, Got: 36. Proceeding with actual file size: 36
+✅ Document uploaded successfully. ID: 0ff19827-af19-4b4f-b6a6-a3f242f946c6
+📤 Uploading document "Move Special !@# Doc" to project 5568358c-29ce-4cef-af8f-cba9034a03ee
+⚠️ SIZE MISMATCH! This might cause issues. Expected: 0, Got: 28. Proceeding with actual file size: 28
+✅ Document uploaded successfully. ID: c37543f7-c399-4a95-8e9d-8cf82901065f
+********************************************************************
+🔧 Worker 6046: Creating isolated context for admin
+✅ Auth file valid for admin (23 cookies)
+Before Test -> Setting up lifecycletwin app test ...
+Inside Page Manager: LifecycleTwin App instance for user: admin
+🔗 Base URL: https://eu.buildingx-int.siemens.com/lifecycletwin/
+ℹ️ URL does not contain 'apps' or does not contain 'accounts', skipping cookies consent
+ No login button - already authenticated via auth setup
+✅ URL verification passed: https://eu.buildingx-int.siemens.com/lifecycletwin/clients?sort=Name-asc&page=1&pageSize=50
+Selecting company: Document Management Test
+✅ Post-auth URL: https://eu.buildingx-int.siemens.com/lifecycletwin/clients?sort=Name-asc&page=1&pageSize=50
+Current company text from dropdown: "Document Management Test"
+Current company: "Document Management Test", Target company: "Document Management Test"
+🍞 Current breadcrumb path is: Document Management Test > Portfolios
+🍞 Current breadcrumb path is: Document Management Test > Portfolios
+🍞 Current breadcrumb path is: Document Management Test > Portfolios
+📋 On clients/portfolio page, selecting portfolio: DocMgmtPortfolio
+Portfolio list loaded with data: https://eu.buildingx-int.siemens.com/lifecycletwin/clients?sort=Name-asc&page=1&pageSize=50
+Reached Sites/Projects list page: https://eu.buildingx-int.siemens.com/lifecycletwin/docmgmtportfolio/projects
+Selecting site: Doc Mgmt Site 01
+⚙️ E2E app type detected - clicking Documents link and toggling New UI switch
+✅ Documents link clicked
+⚠️ Could not toggle New UI switch: locator.waitFor: Timeout 10000ms exceeded.
+Call log:
+  - waiting for locator('input#switchButton[type="checkbox"]') to be visible
+    - waiting for" https://login-qa.siemens.com/authorize?audience%3Aurn%3Aauth0%3Asiemens-qa%3Asiemens-qa-bt-015=&acr_values=aal2&login_options=sup&response_type=code&redirect_uri=https%3A%2F%2Feu.buildingx-staging.si…" navigation to finish...
+    - waiting for" https://eu.buildingx-int.siemens.com/lifecycletwin/ng/" navigation to finish...
+    - navigated to "https://eu.buildingx-int.siemens.com/lifecycletwin/ng/#/customers/cd496634-2701-4a11-998c-b19270f5cad0/portfolios/cc2cf577-6cb9-4d0b-99b1-3aabc95b9b38/sites/5568358c-29ce-4cef-af8f-cba9034a03ee/docum…"
+Inside Page Manager: LifecycleTwin App instance for user: admin
+Expanding folder: Spec06_MoveTestValidations
+Expanding folder: Move Source
+Selecting folder: Move Source
+Getting document names up to page 1...
+Processing page 1/1 - 5 documents
+Total document names retrieved: 5
+Selecting documents: Move Bulk Doc 1
+Selecting document: Move Bulk Doc 1
+Finding document row for: Move Bulk Doc 1 
+Document "Move Bulk Doc 1" selected
+Triggering bulk Move from global kebab menu
+Searching in move dialog for: Move Source
+⚠️ No video recording available
+  ✘  62 [stable] › playwright/testFiles/LCT_06_DocumentsMove.ts:623:7 › ECO | Documents Angular: Manage Documents › Bulk Document Move via Dialog -> ALLOWED - Admin User › @LCT_Essentials TC_013: Keep a restricted destination unselectable in the move dialog (retry #2) (2.2m)
+[ConfigLoader] Resolved APP_TYPE="one-domain" TEST_ENVIRONMENT="prod-int"
+[GitLab CI] REPORTING environment variable: "true"
+🔄 Mapping prod-int to prod-int testdata folder
+📂 Looking for testdata at: /builds/horizon/apps/lifecycle-twin/playwright/testdata/testSpecific/prod-int/LCT_06_DocMoveV2.testdata.json (environment: "prod-int", essentialsMode: false)
+⚠️ Test data file not found: /builds/horizon/apps/lifecycle-twin/playwright/testdata/testSpecific/prod-int/LCT_06_DocMoveV2.testdata.json, using static fallback
+🌍 LifecycleTwinApp API using prod-int environment
+🔗 Base Api URL: https://bx.lifecycletwin-services.horizonint.cloud/api
+📤 Uploading document "Move Bulk Doc 1" to project 5568358c-29ce-4cef-af8f-cba9034a03ee
+⚠️ SIZE MISMATCH! This might cause issues. Expected: 0, Got: 28. Proceeding with actual file size: 28
+✅ Document uploaded successfully. ID: 7b1872aa-82a4-4565-8f98-60f016cef244
+📤 Uploading document "Move Bulk Doc 2" to project 5568358c-29ce-4cef-af8f-cba9034a03ee
+⚠️ SIZE MISMATCH! This might cause issues. Expected: 0, Got: 30. Proceeding with actual file size: 30
+✅ Document uploaded successfully. ID: cda944f7-c5b3-4196-aeeb-898b4b578354
+📤 Uploading document "Move Bulk Doc 3" to project 5568358c-29ce-4cef-af8f-cba9034a03ee
+⚠️ SIZE MISMATCH! This might cause issues. Expected: 0, Got: 30. Proceeding with actual file size: 30
+✅ Document uploaded successfully. ID: c63693a4-ed0c-44c3-9ac0-75d0c02bc12b
+📤 Uploading document "Move Checked Out Doc" to project 5568358c-29ce-4cef-af8f-cba9034a03ee
+⚠️ SIZE MISMATCH! This might cause issues. Expected: 0, Got: 36. Proceeding with actual file size: 36
+✅ Document uploaded successfully. ID: fcd59ac3-3fdb-4806-bed2-d796cafa34fe
+📤 Uploading document "Move Special !@# Doc" to project 5568358c-29ce-4cef-af8f-cba9034a03ee
+⚠️ SIZE MISMATCH! This might cause issues. Expected: 0, Got: 28. Proceeding with actual file size: 28
+✅ Document uploaded successfully. ID: 403d7dfa-a96a-475f-afab-ae5633d32aa3
+********************************************************************
+🔧 Worker 6152: Creating isolated context for admin
+✅ Auth file valid for admin (23 cookies)
+Before Test -> Setting up lifecycletwin app test ...
+Inside Page Manager: LifecycleTwin App instance for user: admin
+🔗 Base URL: https://eu.buildingx-int.siemens.com/lifecycletwin/
+ℹ️ URL does not contain 'apps' or does not contain 'accounts', skipping cookies consent
+ No login button - already authenticated via auth setup
+✅ URL verification passed: https://eu.buildingx-int.siemens.com/lifecycletwin/clients?sort=Name-asc&page=1&pageSize=50
+Selecting company: Document Management Test
+✅ Post-auth URL: https://eu.buildingx-int.siemens.com/lifecycletwin/clients?sort=Name-asc&page=1&pageSize=50
+Current company text from dropdown: "Document Management Test"
+Current company: "Document Management Test", Target company: "Document Management Test"
+🍞 Current breadcrumb path is: Document Management Test > Portfolios
+🍞 Current breadcrumb path is: Document Management Test > Portfolios
+🍞 Current breadcrumb path is: Document Management Test > Portfolios
+📋 On clients/portfolio page, selecting portfolio: DocMgmtPortfolio
+Portfolio list loaded with data: https://eu.buildingx-int.siemens.com/lifecycletwin/clients?sort=Name-asc&page=1&pageSize=50
+Reached Sites/Projects list page: https://eu.buildingx-int.siemens.com/lifecycletwin/docmgmtportfolio/projects
+Selecting site: Doc Mgmt Site 01
+⚙️ E2E app type detected - clicking Documents link and toggling New UI switch
+✅ Documents link clicked
+⚠️ Could not toggle New UI switch: locator.waitFor: Timeout 10000ms exceeded.
+Call log:
+  - waiting for locator('input#switchButton[type="checkbox"]') to be visible
+    - waiting for" https://login-qa.siemens.com/authorize?audience%3Aurn%3Aauth0%3Asiemens-qa%3Asiemens-qa-bt-015=&acr_values=aal2&login_options=sup&response_type=code&redirect_uri=https%3A%2F%2Feu.buildingx-staging.si…" navigation to finish...
+    - waiting for" https://eu.buildingx-int.siemens.com/lifecycletwin/ng/" navigation to finish...
+    - navigated to "https://eu.buildingx-int.siemens.com/lifecycletwin/ng/#/customers/cd496634-2701-4a11-998c-b19270f5cad0/portfolios/cc2cf577-6cb9-4d0b-99b1-3aabc95b9b38/sites/5568358c-29ce-4cef-af8f-cba9034a03ee/docum…"
+Inside Page Manager: LifecycleTwin App instance for user: admin
+Expanding folder: Spec06_MoveTestValidations
+Expanding folder: Move Source
+Selecting folder: Move Source
+Selecting documents: Move Bulk Doc 1, Move Checked Out Doc
+Selecting document: Move Bulk Doc 1
+Finding document row for: Move Bulk Doc 1 
+Document "Move Bulk Doc 1" selected
+Selecting document: Move Checked Out Doc
+Finding document row for: Move Checked Out Doc 
+Document "Move Checked Out Doc" selected
+Closing 1 toast(s)...
+Closing toast [0]...
+✅ Toast [0] closed
+✅ All toasts closed
+Confirming move operation in blocking modal
+Closing 1 toast(s)...
+Closing toast [0]...
+✅ Toast [0] closed
+✅ All toasts closed
+Folder "Spec06_MoveTestValidations" is already expanded
+Folder "Move Source" is already expanded
+Selecting folder: Move Source
+No documents API call detected after folder click (folder may already be selected).
+Total items in current folder: 4, Selected items: 0
+Getting all document data up to page 1...
+Getting visible column names in order...
+Processing page (1/1) ... Items available in page are 4, Remaining items to process: 4 
+Total documents retrieved: 4
+Folder "Spec06_MoveTestValidations" is already expanded
+Folder "Move Source" is already expanded
+Expanding folder: Move Target
+Error checking folder expansion for "Move Target": locator.getAttribute: Timeout 60000ms exceeded.
+Call log:
+  - waiting for locator('.navigation-container div.text-truncate:visible').filter({ hasText: /^\s*Move Target\s*$/ }).locator('xpath=ancestor::*[@role="treeitem"][1]').first().locator('.si-tree-view-item-dropdown-caret').first()
+    at DocumentsPage.checkFolderExpanded (/builds/horizon/apps/lifecycle-twin/playwright/pages/buildingx/lifecycle-twin/ui/documents/documentsPage.ts:1837:53)
+    at DocumentsPage.expandFolder (/builds/horizon/apps/lifecycle-twin/playwright/pages/buildingx/lifecycle-twin/ui/documents/documentsPage.ts:1781:13)
+    at expandConfiguredFolders (/builds/horizon/apps/lifecycle-twin/playwright/testFiles/LCT_06_DocumentsMove.ts:262:5)
+    at selectFolderPath (/builds/horizon/apps/lifecycle-twin/playwright/testFiles/LCT_06_DocumentsMove.ts:273:3)
+    at /builds/horizon/apps/lifecycle-twin/playwright/testFiles/LCT_06_DocumentsMove.ts:703:4 {
+  name: 'TimeoutError',
+  Symbol(step): {
+    location: {
+      file: '/builds/horizon/apps/lifecycle-twin/playwright/pages/buildingx/lifecycle-twin/ui/documents/documentsPage.ts',
+      line: 1837,
+      column: 53,
+      function: 'DocumentsPage.checkFolderExpanded'
+    },
+    category: 'pw:api',
+    title: `Get attribute "aria-expanded" locator('.navigation-container div.text-truncate:visible').filter({ hasText: /^\\s*Move Target\\s*$/ }).locator('xpath=ancestor::*[@role="treeitem"][1]').first().locator('.si-tree-view-item-dropdown-caret').first()`,
+    apiName: 'locator.getAttribute',
+    params: {
+      selector: '.navigation-container div.text-truncate:visible >> internal:has-text=/^\\s*Move Target\\s*$/ >> xpath=ancestor::*[@role="treeitem"][1] >> nth=0 >> .si-tree-view-item-dropdown-caret >> nth=0',
+      name: 'aria-expanded',
+      strict: true,
+      timeout: 60000
+    },
+    group: 'getter',
+    stepId: 'pw:api@1090',
+    boxedStack: undefined,
+    steps: [],
+    attachmentIndices: [],
+    info: TestStepInfoImpl {
+      annotations: [],
+      _testInfo: [TestInfoImpl],
+      _stepId: 'pw:api@1090',
+      _title: `Get attribute "aria-expanded" locator('.navigation-container div.text-truncate:visible').filter({ hasText: /^\\s*Move Target\\s*$/ }).locator('xpath=ancestor::*[@role="treeitem"][1]').first().locator('.si-tree-view-item-dropdown-caret').first()`,
+      _parentStep: undefined,
+      skip: [Function (anonymous)]
+    },
+    complete: [Function: complete],
+    endWallTime: 1783376368275,
+    error: {
+      message: 'TimeoutError: locator.getAttribute: Timeout 60000ms exceeded.\n' +
+        'Call log:\n' +
+        `\x1B[2m  - waiting for locator('.navigation-container div.text-truncate:visible').filter({ hasText: /^\\s*Move Target\\s*$/ }).locator('xpath=ancestor::*[@role="treeitem"][1]').first().locator('.si-tree-view-item-dropdown-caret').first()\x1B[22m\n`,
+      stack: 'TimeoutError: locator.getAttribute: Timeout 60000ms exceeded.\n' +
+        'Call log:\n' +
+        `\x1B[2m  - waiting for locator('.navigation-container div.text-truncate:visible').filter({ hasText: /^\\s*Move Target\\s*$/ }).locator('xpath=ancestor::*[@role="treeitem"][1]').first().locator('.si-tree-view-item-dropdown-caret').first()\x1B[22m\n` +
+        '\n' +
+        '    at DocumentsPage.checkFolderExpanded (/builds/horizon/apps/lifecycle-twin/playwright/pages/buildingx/lifecycle-twin/ui/documents/documentsPage.ts:1837:53)\n' +
+        '    at DocumentsPage.expandFolder (/builds/horizon/apps/lifecycle-twin/playwright/pages/buildingx/lifecycle-twin/ui/documents/documentsPage.ts:1781:13)\n' +
+        '    at expandConfiguredFolders (/builds/horizon/apps/lifecycle-twin/playwright/testFiles/LCT_06_DocumentsMove.ts:262:5)\n' +
+        '    at selectFolderPath (/builds/horizon/apps/lifecycle-twin/playwright/testFiles/LCT_06_DocumentsMove.ts:273:3)\n' +
+        '    at /builds/horizon/apps/lifecycle-twin/playwright/testFiles/LCT_06_DocumentsMove.ts:703:4',
+      cause: undefined
+    }
+  }
+}
+Folder "Move Target" is a leaf node; skipping expand.
+Selecting folder: Move Target
+Total items in current folder: 1, Selected items: 0
+Getting all document data up to page 1...
+Getting visible column names in order...
+Processing page (1/1) ... Items available in page are 1, Remaining items to process: 1 
+Total documents retrieved: 1
+⚠️ No video recording available
+  ✓  63 [stable] › playwright/testFiles/LCT_06_DocumentsMove.ts:665:7 › ECO | Documents Angular: Manage Documents › Bulk Document Move via DnD -> ALLOWED - Admin User › TC_015: Skip checked out documents during drag and drop (3.3m)
+********************************************************************
+🔧 Worker 6152: Creating isolated context for admin
+✅ Auth file valid for admin (23 cookies)
+Before Test -> Setting up lifecycletwin app test ...
+Inside Page Manager: LifecycleTwin App instance for user: admin
+🔗 Base URL: https://eu.buildingx-int.siemens.com/lifecycletwin/
+ℹ️ URL does not contain 'apps' or does not contain 'accounts', skipping cookies consent
+ No login button - already authenticated via auth setup
+✅ URL verification passed: https://eu.buildingx-int.siemens.com/lifecycletwin/clients
+Selecting company: Document Management Test
+✅ Post-auth URL: https://eu.buildingx-int.siemens.com/lifecycletwin/clients
+Current company text from dropdown: "Document Management Test"
+Current company: "Document Management Test", Target company: "Document Management Test"
+🍞 Current breadcrumb path is: Document Management Test > Portfolios
+🍞 Current breadcrumb path is: Document Management Test > Portfolios
+🍞 Current breadcrumb path is: Document Management Test > Portfolios
+📋 On clients/portfolio page, selecting portfolio: DocMgmtPortfolio
+Portfolio list loaded with data: https://eu.buildingx-int.siemens.com/lifecycletwin/clients?sort=Name-asc&page=1&pageSize=50
+Reached Sites/Projects list page: https://eu.buildingx-int.siemens.com/lifecycletwin/docmgmtportfolio/projects
+Selecting site: Doc Mgmt Site 01
+⚙️ E2E app type detected - clicking Documents link and toggling New UI switch
+✅ Documents link clicked
+⚠️ Could not toggle New UI switch: locator.waitFor: Timeout 10000ms exceeded.
+Call log:
+  - waiting for locator('input#switchButton[type="checkbox"]') to be visible
+    - waiting for" https://login-qa.siemens.com/authorize?audience%3Aurn%3Aauth0%3Asiemens-qa%3Asiemens-qa-bt-015=&acr_values=aal2&login_options=sup&response_type=code&redirect_uri=https%3A%2F%2Feu.buildingx-staging.si…" navigation to finish...
+    - waiting for" https://eu.buildingx-int.siemens.com/lifecycletwin/ng/" navigation to finish...
+    - navigated to "https://eu.buildingx-int.siemens.com/lifecycletwin/ng/#/customers/cd496634-2701-4a11-998c-b19270f5cad0/portfolios/cc2cf577-6cb9-4d0b-99b1-3aabc95b9b38/sites/5568358c-29ce-4cef-af8f-cba9034a03ee/docum…"
+Inside Page Manager: LifecycleTwin App instance for user: admin
+Expanding folder: Spec06_MoveTestValidations
+Expanding folder: Move Source
+Selecting folder: Move Source
+Opening context menu for document: Move Checked Out Doc
+Finding document row for: Move Checked Out Doc 
+Folder "Spec06_MoveTestValidations" is already expanded
+Folder "Move Source" is already expanded
+Selecting folder: Move Source
+No documents API call detected after folder click (folder may already be selected).
+Selecting documents: Move Checked Out Doc
+Selecting document: Move Checked Out Doc
+Finding document row for: Move Checked Out Doc 
+Document "Move Checked Out Doc" selected
+Triggering bulk Move from global kebab menu
+🔍 Verifying toast: "/checked.?out.*excluded/i" [warning]
+⚠️ No video recording available
+  ✘  64 [stable] › playwright/testFiles/LCT_06_DocumentsMove.ts:722:7 › ECO | Documents Angular: Manage Documents › Checked Out Document Handling - Admin User › @LCT_Essentials TC_016 / TC_017 / TC_018: Validate checked-out document handling (2.3m)
+[ConfigLoader] Resolved APP_TYPE="one-domain" TEST_ENVIRONMENT="prod-int"
+[GitLab CI] REPORTING environment variable: "true"
+🔄 Mapping prod-int to prod-int testdata folder
+📂 Looking for testdata at: /builds/horizon/apps/lifecycle-twin/playwright/testdata/testSpecific/prod-int/LCT_06_DocMoveV2.testdata.json (environment: "prod-int", essentialsMode: false)
+⚠️ Test data file not found: /builds/horizon/apps/lifecycle-twin/playwright/testdata/testSpecific/prod-int/LCT_06_DocMoveV2.testdata.json, using static fallback
+🌍 LifecycleTwinApp API using prod-int environment
+🔗 Base Api URL: https://bx.lifecycletwin-services.horizonint.cloud/api
+📤 Uploading document "Move Bulk Doc 1" to project 5568358c-29ce-4cef-af8f-cba9034a03ee
+⚠️ SIZE MISMATCH! This might cause issues. Expected: 0, Got: 28. Proceeding with actual file size: 28
+✅ Document uploaded successfully. ID: 01aefd23-2586-4417-8b5a-d8b6a15420f7
+📤 Uploading document "Move Bulk Doc 2" to project 5568358c-29ce-4cef-af8f-cba9034a03ee
+⚠️ SIZE MISMATCH! This might cause issues. Expected: 0, Got: 30. Proceeding with actual file size: 30
+✅ Document uploaded successfully. ID: ea8dde62-dd6e-475a-a4eb-099d42c0affe
+📤 Uploading document "Move Bulk Doc 3" to project 5568358c-29ce-4cef-af8f-cba9034a03ee
+⚠️ SIZE MISMATCH! This might cause issues. Expected: 0, Got: 30. Proceeding with actual file size: 30
+✅ Document uploaded successfully. ID: 18cb2d66-8ecf-4e29-a9d2-2afea11960a8
+📤 Uploading document "Move Checked Out Doc" to project 5568358c-29ce-4cef-af8f-cba9034a03ee
+⚠️ SIZE MISMATCH! This might cause issues. Expected: 0, Got: 36. Proceeding with actual file size: 36
+✅ Document uploaded successfully. ID: 491b221c-27bf-4a7f-90e6-19d9b191bb0d
+📤 Uploading document "Move Special !@# Doc" to project 5568358c-29ce-4cef-af8f-cba9034a03ee
+⚠️ SIZE MISMATCH! This might cause issues. Expected: 0, Got: 28. Proceeding with actual file size: 28
+✅ Document uploaded successfully. ID: 23ab8303-cad0-4425-b8ae-086d705b3e2c
+********************************************************************
+🔧 Worker 6311: Creating isolated context for admin
+✅ Auth file valid for admin (23 cookies)
+Before Test -> Setting up lifecycletwin app test ...
+Inside Page Manager: LifecycleTwin App instance for user: admin
+🔗 Base URL: https://eu.buildingx-int.siemens.com/lifecycletwin/
+ℹ️ URL does not contain 'apps' or does not contain 'accounts', skipping cookies consent
+ No login button - already authenticated via auth setup
+✅ URL verification passed: https://eu.buildingx-int.siemens.com/lifecycletwin/clients?sort=Name-asc&page=1&pageSize=50
+Selecting company: Document Management Test
+✅ Post-auth URL: https://eu.buildingx-int.siemens.com/lifecycletwin/clients?sort=Name-asc&page=1&pageSize=50
+Current company text from dropdown: "Document Management Test"
+Current company: "Document Management Test", Target company: "Document Management Test"
+🍞 Current breadcrumb path is: Document Management Test > Portfolios
+🍞 Current breadcrumb path is: Document Management Test > Portfolios
+🍞 Current breadcrumb path is: Document Management Test > Portfolios
+📋 On clients/portfolio page, selecting portfolio: DocMgmtPortfolio
+Portfolio list loaded with data: https://eu.buildingx-int.siemens.com/lifecycletwin/clients?sort=Name-asc&page=1&pageSize=50
+Reached Sites/Projects list page: https://eu.buildingx-int.siemens.com/lifecycletwin/docmgmtportfolio/projects
+Selecting site: Doc Mgmt Site 01
+⚙️ E2E app type detected - clicking Documents link and toggling New UI switch
+✅ Documents link clicked
+⚠️ Could not toggle New UI switch: locator.waitFor: Timeout 10000ms exceeded.
+Call log:
+  - waiting for locator('input#switchButton[type="checkbox"]') to be visible
+    - waiting for" https://login-qa.siemens.com/authorize?audience%3Aurn%3Aauth0%3Asiemens-qa%3Asiemens-qa-bt-015=&acr_values=aal2&login_options=sup&response_type=code&redirect_uri=https%3A%2F%2Feu.buildingx-staging.si…" navigation to finish...
+    - waiting for" https://eu.buildingx-int.siemens.com/lifecycletwin/ng/" navigation to finish...
+    - navigated to "https://eu.buildingx-int.siemens.com/lifecycletwin/ng/#/customers/cd496634-2701-4a11-998c-b19270f5cad0/portfolios/cc2cf577-6cb9-4d0b-99b1-3aabc95b9b38/sites/5568358c-29ce-4cef-af8f-cba9034a03ee/docum…"
+Inside Page Manager: LifecycleTwin App instance for user: admin
+Expanding folder: Spec06_MoveTestValidations
+Expanding folder: Move Source
+Selecting folder: Move Source
+Opening context menu for document: Move Checked Out Doc
+Finding document row for: Move Checked Out Doc 
+Folder "Spec06_MoveTestValidations" is already expanded
+Folder "Move Source" is already expanded
+Selecting folder: Move Source
+No documents API call detected after folder click (folder may already be selected).
+Selecting documents: Move Checked Out Doc
+Selecting document: Move Checked Out Doc
+Finding document row for: Move Checked Out Doc 
+Document "Move Checked Out Doc" selected
+Triggering bulk Move from global kebab menu
+🔍 Verifying toast: "/checked.?out.*excluded/i" [warning]
+⚠️ No video recording available
+  ✘  65 [stable] › playwright/testFiles/LCT_06_DocumentsMove.ts:722:7 › ECO | Documents Angular: Manage Documents › Checked Out Document Handling - Admin User › @LCT_Essentials TC_016 / TC_017 / TC_018: Validate checked-out document handling (retry #1) (2.2m)
+[ConfigLoader] Resolved APP_TYPE="one-domain" TEST_ENVIRONMENT="prod-int"
+[GitLab CI] REPORTING environment variable: "true"
+🔄 Mapping prod-int to prod-int testdata folder
+📂 Looking for testdata at: /builds/horizon/apps/lifecycle-twin/playwright/testdata/testSpecific/prod-int/LCT_06_DocMoveV2.testdata.json (environment: "prod-int", essentialsMode: false)
+⚠️ Test data file not found: /builds/horizon/apps/lifecycle-twin/playwright/testdata/testSpecific/prod-int/LCT_06_DocMoveV2.testdata.json, using static fallback
+🌍 LifecycleTwinApp API using prod-int environment
+🔗 Base Api URL: https://bx.lifecycletwin-services.horizonint.cloud/api
+📤 Uploading document "Move Bulk Doc 1" to project 5568358c-29ce-4cef-af8f-cba9034a03ee
+⚠️ SIZE MISMATCH! This might cause issues. Expected: 0, Got: 28. Proceeding with actual file size: 28
+✅ Document uploaded successfully. ID: 96fd98eb-7599-4ff5-8f30-beda539e639e
+📤 Uploading document "Move Bulk Doc 2" to project 5568358c-29ce-4cef-af8f-cba9034a03ee
+⚠️ SIZE MISMATCH! This might cause issues. Expected: 0, Got: 30. Proceeding with actual file size: 30
+✅ Document uploaded successfully. ID: 720e673b-946f-4e9f-b477-e85736e3b356
+📤 Uploading document "Move Bulk Doc 3" to project 5568358c-29ce-4cef-af8f-cba9034a03ee
+⚠️ SIZE MISMATCH! This might cause issues. Expected: 0, Got: 30. Proceeding with actual file size: 30
+✅ Document uploaded successfully. ID: 3db631da-448e-4d3e-a339-6231dee92a35
+📤 Uploading document "Move Checked Out Doc" to project 5568358c-29ce-4cef-af8f-cba9034a03ee
+⚠️ SIZE MISMATCH! This might cause issues. Expected: 0, Got: 36. Proceeding with actual file size: 36
+✅ Document uploaded successfully. ID: c4e88081-1c60-4f86-928a-141d0e91c82f
+📤 Uploading document "Move Special !@# Doc" to project 5568358c-29ce-4cef-af8f-cba9034a03ee
+⚠️ SIZE MISMATCH! This might cause issues. Expected: 0, Got: 28. Proceeding with actual file size: 28
+✅ Document uploaded successfully. ID: 39a3b97b-21b5-45a0-8e7d-12915fb1c3fa
+********************************************************************
+🔧 Worker 6444: Creating isolated context for admin
+✅ Auth file valid for admin (23 cookies)
+Before Test -> Setting up lifecycletwin app test ...
+Inside Page Manager: LifecycleTwin App instance for user: admin
+🔗 Base URL: https://eu.buildingx-int.siemens.com/lifecycletwin/
+ℹ️ URL does not contain 'apps' or does not contain 'accounts', skipping cookies consent
+ No login button - already authenticated via auth setup
+✅ URL verification passed: https://eu.buildingx-int.siemens.com/lifecycletwin/clients?sort=Name-asc&page=1&pageSize=50
+Selecting company: Document Management Test
+✅ Post-auth URL: https://eu.buildingx-int.siemens.com/lifecycletwin/clients?sort=Name-asc&page=1&pageSize=50
+Current company text from dropdown: "Document Management Test"
+Current company: "Document Management Test", Target company: "Document Management Test"
+🍞 Current breadcrumb path is: Document Management Test > Portfolios
+🍞 Current breadcrumb path is: Document Management Test > Portfolios
+🍞 Current breadcrumb path is: Document Management Test > Portfolios
+📋 On clients/portfolio page, selecting portfolio: DocMgmtPortfolio
+Portfolio list loaded with data: https://eu.buildingx-int.siemens.com/lifecycletwin/clients?sort=Name-asc&page=1&pageSize=50
+Reached Sites/Projects list page: https://eu.buildingx-int.siemens.com/lifecycletwin/docmgmtportfolio/projects
+Selecting site: Doc Mgmt Site 01
+⚙️ E2E app type detected - clicking Documents link and toggling New UI switch
+✅ Documents link clicked
+⚠️ Could not toggle New UI switch: locator.waitFor: Timeout 10000ms exceeded.
+Call log:
+  - waiting for locator('input#switchButton[type="checkbox"]') to be visible
+    - waiting for" https://login-qa.siemens.com/authorize?audience%3Aurn%3Aauth0%3Asiemens-qa%3Asiemens-qa-bt-015=&acr_values=aal2&login_options=sup&response_type=code&redirect_uri=https%3A%2F%2Feu.buildingx-staging.si…" navigation to finish...
+    - waiting for" https://eu.buildingx-int.siemens.com/lifecycletwin/ng/" navigation to finish...
+    - navigated to "https://eu.buildingx-int.siemens.com/lifecycletwin/ng/#/customers/cd496634-2701-4a11-998c-b19270f5cad0/portfolios/cc2cf577-6cb9-4d0b-99b1-3aabc95b9b38/sites/5568358c-29ce-4cef-af8f-cba9034a03ee/docum…"
+Inside Page Manager: LifecycleTwin App instance for user: admin
+Expanding folder: Spec06_MoveTestValidations
+Expanding folder: Move Source
+Selecting folder: Move Source
+Opening context menu for document: Move Checked Out Doc
+Finding document row for: Move Checked Out Doc 
+Folder "Spec06_MoveTestValidations" is already expanded
+Folder "Move Source" is already expanded
+Selecting folder: Move Source
+No documents API call detected after folder click (folder may already be selected).
+Selecting documents: Move Checked Out Doc
+Selecting document: Move Checked Out Doc
+Finding document row for: Move Checked Out Doc 
+Document "Move Checked Out Doc" selected
+Triggering bulk Move from global kebab menu
+🔍 Verifying toast: "/checked.?out.*excluded/i" [warning]
+⚠️ No video recording available
+  ✘  66 [stable] › playwright/testFiles/LCT_06_DocumentsMove.ts:722:7 › ECO | Documents Angular: Manage Documents › Checked Out Document Handling - Admin User › @LCT_Essentials TC_016 / TC_017 / TC_018: Validate checked-out document handling (retry #2) (2.2m)
+[ConfigLoader] Resolved APP_TYPE="one-domain" TEST_ENVIRONMENT="prod-int"
+[GitLab CI] REPORTING environment variable: "true"
+🔄 Mapping prod-int to prod-int testdata folder
+📂 Looking for testdata at: /builds/horizon/apps/lifecycle-twin/playwright/testdata/testSpecific/prod-int/LCT_06_DocMoveV2.testdata.json (environment: "prod-int", essentialsMode: false)
+⚠️ Test data file not found: /builds/horizon/apps/lifecycle-twin/playwright/testdata/testSpecific/prod-int/LCT_06_DocMoveV2.testdata.json, using static fallback
+🌍 LifecycleTwinApp API using prod-int environment
+🔗 Base Api URL: https://bx.lifecycletwin-services.horizonint.cloud/api
+📤 Uploading document "Move Bulk Doc 1" to project 5568358c-29ce-4cef-af8f-cba9034a03ee
+⚠️ SIZE MISMATCH! This might cause issues. Expected: 0, Got: 28. Proceeding with actual file size: 28
+✅ Document uploaded successfully. ID: 595fab12-f6ca-4e8f-9044-7bc274925519
+📤 Uploading document "Move Bulk Doc 2" to project 5568358c-29ce-4cef-af8f-cba9034a03ee
+⚠️ SIZE MISMATCH! This might cause issues. Expected: 0, Got: 30. Proceeding with actual file size: 30
+✅ Document uploaded successfully. ID: 2abc4ca3-8a40-4bf4-a585-c80d0f14129b
+📤 Uploading document "Move Bulk Doc 3" to project 5568358c-29ce-4cef-af8f-cba9034a03ee
+⚠️ SIZE MISMATCH! This might cause issues. Expected: 0, Got: 30. Proceeding with actual file size: 30
+✅ Document uploaded successfully. ID: fcb60e26-792d-43db-8afd-0a088e4b8310
+📤 Uploading document "Move Checked Out Doc" to project 5568358c-29ce-4cef-af8f-cba9034a03ee
+⚠️ SIZE MISMATCH! This might cause issues. Expected: 0, Got: 36. Proceeding with actual file size: 36
+✅ Document uploaded successfully. ID: 7aefe51f-c2f3-4742-a3a3-44af9f54e816
+📤 Uploading document "Move Special !@# Doc" to project 5568358c-29ce-4cef-af8f-cba9034a03ee
+⚠️ SIZE MISMATCH! This might cause issues. Expected: 0, Got: 28. Proceeding with actual file size: 28
+✅ Document uploaded successfully. ID: 8280aac7-a048-48b8-8635-29ca8c78b391
+********************************************************************
+🔧 Worker 6550: Creating isolated context for admin
+✅ Auth file valid for admin (23 cookies)
+Before Test -> Setting up lifecycletwin app test ...
+Inside Page Manager: LifecycleTwin App instance for user: admin
+🔗 Base URL: https://eu.buildingx-int.siemens.com/lifecycletwin/
+ℹ️ URL does not contain 'apps' or does not contain 'accounts', skipping cookies consent
+ No login button - already authenticated via auth setup
+✅ URL verification passed: https://eu.buildingx-int.siemens.com/lifecycletwin/clients?sort=Name-asc&page=1&pageSize=50
+Selecting company: Document Management Test
+✅ Post-auth URL: https://eu.buildingx-int.siemens.com/lifecycletwin/clients?sort=Name-asc&page=1&pageSize=50
+Current company text from dropdown: "Document Management Test"
+Current company: "Document Management Test", Target company: "Document Management Test"
+🍞 Current breadcrumb path is: Document Management Test > Portfolios
+🍞 Current breadcrumb path is: Document Management Test > Portfolios
+🍞 Current breadcrumb path is: Document Management Test > Portfolios
+📋 On clients/portfolio page, selecting portfolio: DocMgmtPortfolio
+Portfolio list loaded with data: https://eu.buildingx-int.siemens.com/lifecycletwin/clients?sort=Name-asc&page=1&pageSize=50
+Reached Sites/Projects list page: https://eu.buildingx-int.siemens.com/lifecycletwin/docmgmtportfolio/projects
+Selecting site: Doc Mgmt Site 01
+⚙️ E2E app type detected - clicking Documents link and toggling New UI switch
+✅ Documents link clicked
+⚠️ Could not toggle New UI switch: locator.waitFor: Timeout 10000ms exceeded.
+Call log:
+  - waiting for locator('input#switchButton[type="checkbox"]') to be visible
+    - waiting for" https://login-qa.siemens.com/authorize?audience%3Aurn%3Aauth0%3Asiemens-qa%3Asiemens-qa-bt-015=&acr_values=aal2&login_options=sup&response_type=code&redirect_uri=https%3A%2F%2Feu.buildingx-staging.si…" navigation to finish...
+    - waiting for" https://eu.buildingx-int.siemens.com/lifecycletwin/ng/" navigation to finish...
+    - navigated to "https://eu.buildingx-int.siemens.com/lifecycletwin/ng/#/customers/cd496634-2701-4a11-998c-b19270f5cad0/portfolios/cc2cf577-6cb9-4d0b-99b1-3aabc95b9b38/sites/5568358c-29ce-4cef-af8f-cba9034a03ee/docum…"
+Inside Page Manager: LifecycleTwin App instance for user: admin
+Expanding folder: Spec06_MoveTestValidations
+Expanding folder: Move Source
+Opening move dialog for folder: Move Folder Candidate
+Opening options for folder: Move Folder Candidate
+⚠️ No video recording available
+  ✘  67 [stable] › playwright/testFiles/LCT_06_DocumentsMove.ts:793:7 › ECO | Documents Angular: Manage Documents › Folder Move -> ALLOWED - Admin User › @LCT_Essentials TC_019 / TC_020: Move a folder to a valid destination (2.0m)
+[ConfigLoader] Resolved APP_TYPE="one-domain" TEST_ENVIRONMENT="prod-int"
+[GitLab CI] REPORTING environment variable: "true"
+🔄 Mapping prod-int to prod-int testdata folder
+📂 Looking for testdata at: /builds/horizon/apps/lifecycle-twin/playwright/testdata/testSpecific/prod-int/LCT_06_DocMoveV2.testdata.json (environment: "prod-int", essentialsMode: false)
+⚠️ Test data file not found: /builds/horizon/apps/lifecycle-twin/playwright/testdata/testSpecific/prod-int/LCT_06_DocMoveV2.testdata.json, using static fallback
+🌍 LifecycleTwinApp API using prod-int environment
+🔗 Base Api URL: https://bx.lifecycletwin-services.horizonint.cloud/api
+📤 Uploading document "Move Bulk Doc 1" to project 5568358c-29ce-4cef-af8f-cba9034a03ee
+⚠️ SIZE MISMATCH! This might cause issues. Expected: 0, Got: 28. Proceeding with actual file size: 28
+✅ Document uploaded successfully. ID: 11c9fa95-de1f-4047-9a1f-34277d7c7016
+📤 Uploading document "Move Bulk Doc 2" to project 5568358c-29ce-4cef-af8f-cba9034a03ee
+⚠️ SIZE MISMATCH! This might cause issues. Expected: 0, Got: 30. Proceeding with actual file size: 30
+✅ Document uploaded successfully. ID: 3a824a7a-5eae-4fb8-a258-cc22ed33cbfa
+📤 Uploading document "Move Bulk Doc 3" to project 5568358c-29ce-4cef-af8f-cba9034a03ee
+⚠️ SIZE MISMATCH! This might cause issues. Expected: 0, Got: 30. Proceeding with actual file size: 30
+✅ Document uploaded successfully. ID: 8b9d0005-9156-45cc-a5ab-373ed9f403bc
+📤 Uploading document "Move Checked Out Doc" to project 5568358c-29ce-4cef-af8f-cba9034a03ee
+⚠️ SIZE MISMATCH! This might cause issues. Expected: 0, Got: 36. Proceeding with actual file size: 36
+✅ Document uploaded successfully. ID: cb720d85-6a26-4301-8f0b-abef171e3060
+📤 Uploading document "Move Special !@# Doc" to project 5568358c-29ce-4cef-af8f-cba9034a03ee
+⚠️ SIZE MISMATCH! This might cause issues. Expected: 0, Got: 28. Proceeding with actual file size: 28
+✅ Document uploaded successfully. ID: fc204f4e-13d8-4bde-9a8f-4fb3c45f494d
+********************************************************************
+🔧 Worker 6655: Creating isolated context for admin
+✅ Auth file valid for admin (23 cookies)
+Before Test -> Setting up lifecycletwin app test ...
+Inside Page Manager: LifecycleTwin App instance for user: admin
+🔗 Base URL: https://eu.buildingx-int.siemens.com/lifecycletwin/
+ℹ️ URL does not contain 'apps' or does not contain 'accounts', skipping cookies consent
+ No login button - already authenticated via auth setup
+✅ URL verification passed: https://eu.buildingx-int.siemens.com/lifecycletwin/clients?sort=Name-asc&page=1&pageSize=50
+Selecting company: Document Management Test
+✅ Post-auth URL: https://eu.buildingx-int.siemens.com/lifecycletwin/clients?sort=Name-asc&page=1&pageSize=50
+Current company text from dropdown: "Document Management Test"
+Current company: "Document Management Test", Target company: "Document Management Test"
+🍞 Current breadcrumb path is: Document Management Test > Portfolios
+🍞 Current breadcrumb path is: Document Management Test > Portfolios
+🍞 Current breadcrumb path is: Document Management Test > Portfolios
+📋 On clients/portfolio page, selecting portfolio: DocMgmtPortfolio
+Portfolio list loaded with data: https://eu.buildingx-int.siemens.com/lifecycletwin/clients?sort=Name-asc&page=1&pageSize=50
+Reached Sites/Projects list page: https://eu.buildingx-int.siemens.com/lifecycletwin/docmgmtportfolio/projects
+Selecting site: Doc Mgmt Site 01
+⚙️ E2E app type detected - clicking Documents link and toggling New UI switch
+✅ Documents link clicked
+⚠️ Could not toggle New UI switch: locator.waitFor: Timeout 10000ms exceeded.
+Call log:
+  - waiting for locator('input#switchButton[type="checkbox"]') to be visible
+    - waiting for" https://login-qa.siemens.com/authorize?audience%3Aurn%3Aauth0%3Asiemens-qa%3Asiemens-qa-bt-015=&acr_values=aal2&login_options=sup&response_type=code&redirect_uri=https%3A%2F%2Feu.buildingx-staging.si…" navigation to finish...
+    - waiting for" https://eu.buildingx-int.siemens.com/lifecycletwin/ng/" navigation to finish...
+    - navigated to "https://eu.buildingx-int.siemens.com/lifecycletwin/ng/#/customers/cd496634-2701-4a11-998c-b19270f5cad0/portfolios/cc2cf577-6cb9-4d0b-99b1-3aabc95b9b38/sites/5568358c-29ce-4cef-af8f-cba9034a03ee/docum…"
+Inside Page Manager: LifecycleTwin App instance for user: admin
+Expanding folder: Spec06_MoveTestValidations
+Expanding folder: Move Source
+Opening move dialog for folder: Move Folder Candidate
+Opening options for folder: Move Folder Candidate
+⚠️ No video recording available
+  ✘  68 [stable] › playwright/testFiles/LCT_06_DocumentsMove.ts:793:7 › ECO | Documents Angular: Manage Documents › Folder Move -> ALLOWED - Admin User › @LCT_Essentials TC_019 / TC_020: Move a folder to a valid destination (retry #1) (2.1m)
+[ConfigLoader] Resolved APP_TYPE="one-domain" TEST_ENVIRONMENT="prod-int"
+[GitLab CI] REPORTING environment variable: "true"
+🔄 Mapping prod-int to prod-int testdata folder
+📂 Looking for testdata at: /builds/horizon/apps/lifecycle-twin/playwright/testdata/testSpecific/prod-int/LCT_06_DocMoveV2.testdata.json (environment: "prod-int", essentialsMode: false)
+⚠️ Test data file not found: /builds/horizon/apps/lifecycle-twin/playwright/testdata/testSpecific/prod-int/LCT_06_DocMoveV2.testdata.json, using static fallback
+🌍 LifecycleTwinApp API using prod-int environment
+🔗 Base Api URL: https://bx.lifecycletwin-services.horizonint.cloud/api
+📤 Uploading document "Move Bulk Doc 1" to project 5568358c-29ce-4cef-af8f-cba9034a03ee
+⚠️ SIZE MISMATCH! This might cause issues. Expected: 0, Got: 28. Proceeding with actual file size: 28
+✅ Document uploaded successfully. ID: 4bd6274d-c47f-4014-a038-870a29359107
+📤 Uploading document "Move Bulk Doc 2" to project 5568358c-29ce-4cef-af8f-cba9034a03ee
+⚠️ SIZE MISMATCH! This might cause issues. Expected: 0, Got: 30. Proceeding with actual file size: 30
+✅ Document uploaded successfully. ID: 0266dc34-5b9f-4a46-8daa-a62b239ab142
+📤 Uploading document "Move Bulk Doc 3" to project 5568358c-29ce-4cef-af8f-cba9034a03ee
+⚠️ SIZE MISMATCH! This might cause issues. Expected: 0, Got: 30. Proceeding with actual file size: 30
+✅ Document uploaded successfully. ID: 3767fb9c-f987-4abd-8a7c-94047d5e925c
+📤 Uploading document "Move Checked Out Doc" to project 5568358c-29ce-4cef-af8f-cba9034a03ee
+⚠️ SIZE MISMATCH! This might cause issues. Expected: 0, Got: 36. Proceeding with actual file size: 36
+✅ Document uploaded successfully. ID: 543d1c9c-5e77-4b29-8d6d-1eea7e85edfb
+📤 Uploading document "Move Special !@# Doc" to project 5568358c-29ce-4cef-af8f-cba9034a03ee
+⚠️ SIZE MISMATCH! This might cause issues. Expected: 0, Got: 28. Proceeding with actual file size: 28
+✅ Document uploaded successfully. ID: bc771445-0a17-418a-9a2c-fd809941dadd
+********************************************************************
+🔧 Worker 6760: Creating isolated context for admin
+✅ Auth file valid for admin (23 cookies)
+Before Test -> Setting up lifecycletwin app test ...
+Inside Page Manager: LifecycleTwin App instance for user: admin
+🔗 Base URL: https://eu.buildingx-int.siemens.com/lifecycletwin/
+ℹ️ URL does not contain 'apps' or does not contain 'accounts', skipping cookies consent
+ No login button - already authenticated via auth setup
+✅ URL verification passed: https://eu.buildingx-int.siemens.com/lifecycletwin/clients?sort=Name-asc&page=1&pageSize=50
+Selecting company: Document Management Test
+✅ Post-auth URL: https://eu.buildingx-int.siemens.com/lifecycletwin/clients?sort=Name-asc&page=1&pageSize=50
+Current company text from dropdown: "Document Management Test"
+Current company: "Document Management Test", Target company: "Document Management Test"
+🍞 Current breadcrumb path is: Document Management Test > Portfolios
+🍞 Current breadcrumb path is: Document Management Test > Portfolios
+🍞 Current breadcrumb path is: Document Management Test > Portfolios
+📋 On clients/portfolio page, selecting portfolio: DocMgmtPortfolio
+Portfolio list loaded with data: https://eu.buildingx-int.siemens.com/lifecycletwin/clients?sort=Name-asc&page=1&pageSize=50
+Reached Sites/Projects list page: https://eu.buildingx-int.siemens.com/lifecycletwin/docmgmtportfolio/projects
+Selecting site: Doc Mgmt Site 01
+⚙️ E2E app type detected - clicking Documents link and toggling New UI switch
+✅ Documents link clicked
+⚠️ Could not toggle New UI switch: locator.waitFor: Timeout 10000ms exceeded.
+Call log:
+  - waiting for locator('input#switchButton[type="checkbox"]') to be visible
+    - waiting for" https://login-qa.siemens.com/authorize?audience%3Aurn%3Aauth0%3Asiemens-qa%3Asiemens-qa-bt-015=&acr_values=aal2&login_options=sup&response_type=code&redirect_uri=https%3A%2F%2Feu.buildingx-staging.si…" navigation to finish...
+    - waiting for" https://eu.buildingx-int.siemens.com/lifecycletwin/ng/" navigation to finish...
+    - navigated to "https://eu.buildingx-int.siemens.com/lifecycletwin/ng/#/customers/cd496634-2701-4a11-998c-b19270f5cad0/portfolios/cc2cf577-6cb9-4d0b-99b1-3aabc95b9b38/sites/5568358c-29ce-4cef-af8f-cba9034a03ee/docum…"
+Inside Page Manager: LifecycleTwin App instance for user: admin
+Expanding folder: Spec06_MoveTestValidations
+Expanding folder: Move Source
+Opening move dialog for folder: Move Folder Candidate
+Opening options for folder: Move Folder Candidate
+⚠️ No video recording available
+  ✘  69 [stable] › playwright/testFiles/LCT_06_DocumentsMove.ts:793:7 › ECO | Documents Angular: Manage Documents › Folder Move -> ALLOWED - Admin User › @LCT_Essentials TC_019 / TC_020: Move a folder to a valid destination (retry #2) (2.0m)
+[MASKED]/HorizonController/BP%20Digital%20Ecosystem%20ART%20%28qm%29/SI%20Building%20X%20%28ccm%29/CreateTestCaseIfNeededAndResults/PostAsync/
+{
+  identifierTC: null,
+  tcExecutionRecord: null,
+  testPlan: 'Ecodomus Functional Test - INT',
+  testResult: {
+    Name: 'ECO|Feature: 2760500,2877111,2934905 LCT_01: DocumentsNavigation',
+    Status: 'Passed',
+    StartTime: '/Date(1783367052413+0100)/',
+    EndTime: '/Date(1783367053413+0100)/',
+    Duration: 1000,
+    TesterEmail: '',
+    StepResults: [ [Object] ]
+  },
+  testScript: {
+    configurationLink: null,
+    identifierTS: null,
+    testPhaseLink: null,
+    testPlanLink: null,
+    testSteps: [ [Object] ],
+    titleTS: null,
+    webIdTS: 238244
+  },
+  titleTC: 'ECO|Feature: 2760500,2877111,2934905 LCT_01: DocumentsNavigation',
+  webIdTC: 0
+}
+{
+  identifierTC: null,
+  tcExecutionRecord: null,
+  testPlan: 'Ecodomus Functional Test - INT',
+  testResult: {
+    Name: 'ECO|Feature: 2760500,2877111 LCT_02: DocumentsList',
+    Status: 'Passed',
+    StartTime: '/Date(1783367785610+0100)/',
+    EndTime: '/Date(1783367786610+0100)/',
+    Duration: 1000,
+    TesterEmail: '',
+    StepResults: [ [Object] ]
+  },
+  testScript: {
+    configurationLink: null,
+    identifierTS: null,
+    testPhaseLink: null,
+    testPlanLink: null,
+    testSteps: [ [Object] ],
+    titleTS: null,
+    webIdTS: 238244
+  },
+  titleTC: 'ECO|Feature: 2760500,2877111 LCT_02: DocumentsList',
+  webIdTC: 0
+}
+{
+  identifierTC: null,
+  tcExecutionRecord: null,
+  testPlan: 'Ecodomus Functional Test - INT',
+  testResult: {
+    Name: 'ECO|Feature: 2760500,2877111 LCT_03: DocumentsFilter',
+    Status: 'Passed',
+    StartTime: '/Date(1783370479256+0100)/',
+    EndTime: '/Date(1783370480256+0100)/',
+    Duration: 1000,
+    TesterEmail: '',
+    StepResults: [ [Object] ]
+  },
+  testScript: {
+    configurationLink: null,
+    identifierTS: null,
+    testPhaseLink: null,
+    testPlanLink: null,
+    testSteps: [ [Object] ],
+    titleTS: null,
+    webIdTS: 238244
+  },
+  titleTC: 'ECO|Feature: 2760500,2877111 LCT_03: DocumentsFilter',
+  webIdTC: 0
+}
+{
+  identifierTC: null,
+  tcExecutionRecord: null,
+  testPlan: 'Ecodomus Functional Test - INT',
+  testResult: {
+    Name: 'ECO|Feature: 2760500,2877111 LCT_04: DocumentsFilterChildDirectory',
+    Status: 'Passed',
+    StartTime: '/Date(1783371620182+0100)/',
+    EndTime: '/Date(1783371621182+0100)/',
+    Duration: 1000,
+    TesterEmail: '',
+    StepResults: [ [Object] ]
+  },
+  testScript: {
+    configurationLink: null,
+    identifierTS: null,
+    testPhaseLink: null,
+    testPlanLink: null,
+    testSteps: [ [Object] ],
+    titleTS: null,
+    webIdTS: 238244
+  },
+  titleTC: 'ECO|Feature: 2760500,2877111 LCT_04: DocumentsFilterChildDirectory',
+  webIdTC: 0
+}
+{
+  identifierTC: null,
+  tcExecutionRecord: null,
+  testPlan: 'Ecodomus Functional Test - INT',
+  testResult: {
+    Name: 'ECO|Feature: 2760500,2877111 Documents Angular: Manage Documents',
+    Status: 'Passed',
+    StartTime: '/Date(1783371744450+0100)/',
+    EndTime: '/Date(1783371745450+0100)/',
+    Duration: 1000,
+    TesterEmail: '',
+    StepResults: [ [Object] ]
+  },
+  testScript: {
+    configurationLink: null,
+    identifierTS: null,
+    testPhaseLink: null,
+    testPlanLink: null,
+    testSteps: [ [Object] ],
+    titleTS: null,
+    webIdTS: 238244
+  },
+  titleTC: 'ECO|Feature: 2760500,2877111 Documents Angular: Manage Documents',
+  webIdTC: 0
+}
+{
+  identifierTC: null,
+  tcExecutionRecord: null,
+  testPlan: 'Ecodomus Functional Test - INT',
+  testResult: {
+    Name: 'ECO|Feature: 2760500,2878044,2877111 Documents Angular: Manage Documents',
+    Status: 'Failed',
+    StartTime: '/Date(1783372572965+0100)/',
+    EndTime: '/Date(1783372573965+0100)/',
+    Duration: 1000,
+    TesterEmail: '',
+    StepResults: [ [Object] ]
+  },
+  testScript: {
+    configurationLink: null,
+    identifierTS: null,
+    testPhaseLink: null,
+    testPlanLink: null,
+    testSteps: [ [Object] ],
+    titleTS: null,
+    webIdTS: 238244
+  },
+  titleTC: 'ECO|Feature: 2760500,2878044,2877111 Documents Angular: Manage Documents',
+  webIdTC: 0
+}
+Terminated
+WARNING: step_script could not run to completion because the timeout was exceeded. For more control over job and script timeouts see: https://docs.gitlab.com/ci/runners/configure_runners/#set-script-and-after_script-timeouts
+ERROR: Job failed: execution took longer than 3h0m0s seconds
