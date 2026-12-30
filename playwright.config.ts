@@ -102,7 +102,7 @@ export default defineConfig({
       name: 'concepts',
       testMatch: '**/0.PlaywrightConcepts/**/*.spec.ts',
       retries: 0,
-      use: { ...devices['Desktop Chrome'] },
+      use: { ...devices['Desktop Chrome'], video: 'on' },
     },
 
     {
