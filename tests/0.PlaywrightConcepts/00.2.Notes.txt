@@ -15,3 +15,66 @@ failed soft assertions do not terminate test execution, but mark the test as fai
 // Make a few checks that will not stop the test when failed...
 await expect.soft(page.getByTestId('status')).toHaveText('Success');
 await expect.soft(page.getByTestId('eta')).toHaveText('1 day');
+
+
+
+Understanding Glob patterns:
+----------------------------
+
+
+  *: cannot cross /, hence matches everything except /
+
+    *.js
+      Matches:
+        file.js
+        app.js
+      Not Matches:
+        hello.txt
+        src/file.js
+        src/app.js
+
+    src/*.js
+      Matches: 
+        src/app.js
+        src/file.js
+      Not Matches:
+        src/components/button.js
+        app.js
+
+
+  ** — Match anything, including /
+
+   **/*.js
+    Matches:
+        file.js
+        src/file.js
+        src/components/button.js
+        src/components/forms/input.js
+
+  ? — Match a literal question mark only
+
+    Matches:
+        https://example.com/?page=1
+    Not Matches:
+        https://example.com/page=1
+        https://example.com/xpage=1
+
+  {a,b} — Match any one alternative
+
+    *.{js,ts}
+
+        Matches:
+            app.js
+            app.ts
+            index.js
+            index.ts
+
+ \ — Escape special characters
+
+    file\*.txt
+
+        Matches:
+            file*.txt
+        Not Matches:
+            file123.txt
+            fileabc.txt
