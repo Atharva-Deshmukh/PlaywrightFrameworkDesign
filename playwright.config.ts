@@ -102,7 +102,6 @@ export default defineConfig({
       dependencies: ['setup'],
       fullyParallel: true,
     },
-
     {
       /* Learning/practice specs under tests/0.PlaywrightConcepts/**: external practice sites, no login setup.
          Run: npx playwright test --project=concepts <file> */
@@ -110,6 +109,13 @@ export default defineConfig({
       testMatch: '**/0.PlaywrightConcepts/**/*.spec.ts',
       retries: 0,
       use: { ...devices['Desktop Chrome'], video: 'on' },
+      workers: 1
+    },
+    {
+      name: 'concepts-firefox',
+      testMatch: '**/0.PlaywrightConcepts/**/*.spec.ts',
+      retries: 0,
+      use: { ...devices['Desktop Firefox'], video: 'on' },
       workers: 1
     },
 
