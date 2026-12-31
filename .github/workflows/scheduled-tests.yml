@@ -178,6 +178,8 @@ jobs:
   publish-report:
     name: Publish reports to GitHub Pages
     needs: build-site
+    # Without this, the default success() also looks at the earlier jobs (a failed test job would skip the deploy)
+    if: ${{ !cancelled() && needs.build-site.result == 'success' }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
