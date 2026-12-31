@@ -58,7 +58,7 @@ jobs:
             test-results/
           retention-days: 2
 
-  # The four jobs start together on separate runners once preflight passes.
+  # The six jobs start together on separate runners once preflight passes: 2 API jobs, and 2 UI suites x 2 browsers.
   # Each runner is a fresh machine, so each UI job logs in on its own (the `setup` project) and has its own .auth file.
   # CI uses workers: 1 (playwright.config.ts), so the spec files inside every job run one after another.
   tests:
@@ -70,10 +70,12 @@ jobs:
       fail-fast: false # a failing suite must not cancel the others
       matrix:
         include:
-          - { id: api-contract, title: API contract-based tests, script: "test:api:contract", browser: false }
-          - { id: api-workflow, title: API workflow-based tests, script: "test:api:workflow", browser: false }
-          - { id: ui-1-e2e, title: UI 1 - E2E tests, script: "test:ui1", browser: true }
-          - { id: ui-2, title: UI 2 - page suites, script: "test:ui2", browser: true }
+          - { id: api-contract, title: API contract-based tests, script: "test:api:contract", browsers: "" }
+          - { id: api-workflow, title: API workflow-based tests, script: "test:api:workflow", browsers: "" }
+          - { id: ui-1-e2e-chrome, title: UI 1 - E2E tests (Chrome), script: "test:ui1", browsers: chromium }
+          - { id: ui-1-e2e-firefox, title: UI 1 - E2E tests (Firefox), script: "test:ui1:firefox", browsers: chromium firefox }
+          - { id: ui-2-chrome, title: UI 2 - page suites (Chrome), script: "test:ui2", browsers: chromium }
+          - { id: ui-2-firefox, title: UI 2 - page suites (Firefox), script: "test:ui2:firefox", browsers: chromium firefox }
     steps:
       - uses: actions/checkout@v4
 
@@ -91,10 +93,11 @@ jobs:
       - name: Create empty user-secret.json
         run: echo '{}' > user-secret.json
 
-      # API tests use only the request fixture, so browsers are installed for the UI jobs only
-      - name: Install Chromium
-        if: ${{ matrix.browser }}
-        run: npx playwright install --with-deps chromium
+      # API tests use only the request fixture, so browsers are installed for the UI jobs only.
+      # Firefox jobs also need Chromium: the shared `setup` project logs in with Chromium
+      - name: Install browsers (${{ matrix.browsers }})
+        if: ${{ matrix.browsers != '' }}
+        run: npx playwright install --with-deps ${{ matrix.browsers }}
 
       - name: Run ${{ matrix.title }}
         run: npm run ${{ matrix.script }}

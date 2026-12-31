@@ -82,13 +82,24 @@ export default defineConfig({
     },
 
     {
-      /* Only spec files under tests/stable/** */
+      /* Only spec files under tests/stable/**, in Chrome. The Firefox twin below is the same project on another browser */
       name: 'stable',
       workers: 1,
       retries: 2,
       testMatch: '**/stable/**/*.spec.ts',
       use: { ...devices['Desktop Chrome'] },
       dependencies: ['setup'], /* Runs setup's authstate first to create and store auth states */
+      fullyParallel: true,
+    },
+
+    {
+      /* Same specs in Firefox. The saved auth state is plain cookies/localStorage, so the Chromium-made login is reused */
+      name: 'stable-firefox',
+      workers: 1,
+      retries: 2,
+      testMatch: '**/stable/**/*.spec.ts',
+      use: { ...devices['Desktop Firefox'] },
+      dependencies: ['setup'],
       fullyParallel: true,
     },
 

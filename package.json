@@ -19,6 +19,8 @@
     "test:api:workflow": "playwright test --project=api tests/api/workflow-based",
     "test:ui1": "playwright test --project=stable tests/stable/ui_1_E2E",
     "test:ui2": "playwright test --project=stable tests/stable/ui_2",
+    "test:ui1:firefox": "playwright test --project=stable-firefox tests/stable/ui_1_E2E",
+    "test:ui2:firefox": "playwright test --project=stable-firefox tests/stable/ui_2",
     "lint:commit": "commitlint --from=origin/master --format ./commitlint.formatter.js"
   },
   "dependencies": {
