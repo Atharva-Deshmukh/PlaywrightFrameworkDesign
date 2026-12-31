@@ -4,6 +4,11 @@ description: >
   The live site sits behind Cloudflare, which serves a bot challenge to GitHub-hosted runner IPs, so CI tests the
   same app locally instead: UI on http://localhost:4200, API on http://localhost:8091.
 
+inputs:
+  password:
+    description: Password of the seeded default accounts, used by the API check below
+    required: true
+
 runs:
   using: composite
   steps:
@@ -56,12 +61,16 @@ runs:
       run: docker compose exec -T laravel-api php artisan migrate:refresh --seed
 
     # Logging in is not enough: /users/me needs the cache and database, so it catches a half-working backend early
+    # The secrets context is not available inside a composite action, so the workflow passes it in as an input
     - name: Check the API works for an authenticated user
       shell: bash
+      env:
+        PASSWORD: ${{ inputs.password }}
       run: |
+        body=$(jq -n --arg password "$PASSWORD" '{email: "admin@practicesoftwaretesting.com", password: $password}')
         token=$(curl --fail --silent --show-error -X POST http://localhost:8091/users/login \
           -H 'Accept: application/json' -H 'Content-Type: application/json' \
-          --data-raw '{"email":"admin@practicesoftwaretesting.com","password":"welcome01"}' | jq -r .access_token)
+          --data-raw "$body" | jq -r .access_token)
         curl --fail --silent --show-error http://localhost:8091/users/me \
           -H 'Accept: application/json' -H "Authorization: Bearer $token"
 

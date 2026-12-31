@@ -11,11 +11,11 @@ permissions:
 
 # The live site is behind Cloudflare, which blocks GitHub-hosted runners with a bot challenge.
 # So every job starts its own copy of the Toolshop app in Docker (.github/actions/start-toolshop) and tests that.
-# PASSWORD is the public seeded password of the default accounts, not a secret.
+# PASSWORD is the password of the default accounts, stored as the repository secret PASSWORD.
 env:
   BASE_URL: http://localhost:4200
   API_BASE_URL: http://localhost:8091
-  PASSWORD: welcome01
+  PASSWORD: ${{ secrets.PASSWORD }}
 
 jobs:
   # Gate: a fresh login as the default admin must work. If it fails, every job below is skipped
@@ -27,6 +27,8 @@ jobs:
       - uses: actions/checkout@v4
 
       - uses: ./.github/actions/start-toolshop
+        with:
+          password: ${{ secrets.PASSWORD }}
 
       - uses: actions/setup-node@v4
         with:
@@ -76,6 +78,8 @@ jobs:
       - uses: actions/checkout@v4
 
       - uses: ./.github/actions/start-toolshop
+        with:
+          password: ${{ secrets.PASSWORD }}
 
       - uses: actions/setup-node@v4
         with:
