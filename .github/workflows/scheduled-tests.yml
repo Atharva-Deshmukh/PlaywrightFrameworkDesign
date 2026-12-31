@@ -51,9 +51,10 @@ jobs:
         with:
           name: report-preflight
           path: |
+            blob-report/
             playwright-report/
             test-results/
-          retention-days: 7
+          retention-days: 2
 
   # The four jobs start together on separate runners once preflight passes.
   # Each runner is a fresh machine, so each UI job logs in on its own (the `setup` project) and has its own .auth file.
@@ -100,43 +101,77 @@ jobs:
         with:
           name: report-${{ matrix.id }}
           path: |
+            blob-report/
             playwright-report/
             test-results/
-          retention-days: 7
+          retention-days: 2
 
-  # Runs after every test job (even when they fail) and builds one site from all their HTML reports
+  # Runs after every test job (even when they fail) and merges their blob reports into ONE HTML report
   build-site:
-    name: Build reports site
+    name: Build combined report
     needs: [preflight, tests]
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    env:
+      PLAYWRIGHT_HTML_REPORT: site # where merge-reports writes the combined HTML report
+      PLAYWRIGHT_HTML_OPEN: never
     steps:
-      # Each artifact lands in its own folder: site/report-<id>/{playwright-report,test-results}
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+          cache: npm
+
+      - run: npm ci
+
+      # Each artifact lands in its own folder: artifacts/report-<id>/{blob-report,playwright-report,test-results}
       - uses: actions/download-artifact@v4
         with:
           pattern: report-*
-          path: site
+          path: artifacts
 
-      # The site only needs the HTML report of each artifact, served from /<id>/
-      - name: Build the site
+      # Every job's blob is named report.zip, so each one is renamed after its job before merging
+      - name: Merge into one HTML report
         run: |
-          {
-            echo '<!doctype html><meta charset="utf-8"><title>Test reports</title>'
-            echo '<h1>Latest test reports</h1><ul>'
-          } > site/index.html
-          for dir in site/report-*; do
-            id=${dir#site/report-}
-            mkdir -p site/$id
-            mv $dir/playwright-report/* site/$id/
-            rm -rf $dir
-            echo "<li><a href=\"$id/\">$id</a></li>" >> site/index.html
+          mkdir all-blob-reports
+          for dir in artifacts/report-*; do
+            if [ -f "$dir/blob-report/report.zip" ]; then
+              cp "$dir/blob-report/report.zip" "all-blob-reports/${dir#artifacts/report-}.zip"
+            fi
           done
-          echo '</ul>' >> site/index.html
+          npx playwright merge-reports --reporter html ./all-blob-reports
+
+      # Every failed test's trace.zip goes to /traces/<job>--<test>.zip with an index page at /traces/.
+      # "Open" loads the zip in the hosted Playwright Trace Viewer in a new tab (it needs the absolute URL;
+      # GitHub Pages allows that cross-origin fetch), "Download" is the plain trace.zip
+      - name: Collect failure traces
+        run: |
+          base="https://${GITHUB_REPOSITORY_OWNER}.github.io/${GITHUB_REPOSITORY#*/}"
+          mkdir -p site/traces
+          for dir in artifacts/report-*; do
+            id=${dir#artifacts/report-}
+            for trace in $dir/test-results/*/trace.zip; do
+              [ -f "$trace" ] || continue
+              cp "$trace" "site/traces/$id--$(basename "$(dirname "$trace")").zip"
+            done
+          done
+          {
+            echo '<!doctype html><meta charset="utf-8"><title>Failure traces</title>'
+            echo '<h1>Failure traces</h1><p><a href="../">Back to the combined report</a></p><ul>'
+            for zip in site/traces/*.zip; do
+              [ -f "$zip" ] || continue
+              name=$(basename "$zip")
+              echo "<li>${name%.zip} - <a href=\"https://trace.playwright.dev/?trace=$base/traces/$name\" target=\"_blank\" rel=\"noopener\">Open trace</a> | <a href=\"$name\" download>Download</a></li>"
+            done
+            echo '</ul>'
+          } > site/traces/index.html
 
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
+          retention-days: 2
 
   # Separate job on purpose: deploying in the same job as the upload fails with "No artifacts named github-pages",
   # because GitHub's artifact listing does not show the new artifact yet

@@ -199,7 +199,7 @@ class CustomReporter implements Reporter {
 		const failures = records.filter(r => r.status === 'failed' || r.status === 'timedOut');
 		if (failures.length > 0) {
 			lines.push('', '#### Failures', '', ...failures.map(r => `- **${md(r.file)} › ${md(r.title)}**: \`${md(this.truncate(r.error, 160)) || 'no message'}\``));
-			lines.push('', 'Open the `playwright-report` artifact for traces, screenshots and videos.');
+			lines.push('', 'Open the published reports site (last job of the run) for the HTML report and a trace viewer link per failure.');
 		}
 
 		fs.appendFileSync(summaryFile, lines.join('\n') + '\n\n');

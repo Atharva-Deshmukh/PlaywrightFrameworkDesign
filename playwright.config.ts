@@ -42,20 +42,16 @@ export default defineConfig({
   retries: 2,
   /* Opt out of parallel tests on CI. */
   workers: process.env.CI ? 1 : undefined,
-  /* Everything lands in playwright-report/ (HTML report + junit results.xml), the folder CI uploads as the artifact.
-     - html:   full report with the traces, screenshots and videos of failures; opens itself after a failed local run only
-     - list:   live line per test
+  /* Everything lands in playwright-report/ (junit results.xml) and blob-report/ (CI), the folders CI uploads as the artifact.
+     - html:   local only, full report with the traces, screenshots and videos of failures; opens itself after a failed run
+     - blob:   CI only, raw data of the run; the last CI job merges the blobs of all parallel jobs into ONE HTML report
      - junit:  results.xml for CI tooling
      - custom: per-file table, success rate and failure list at the end of the run (also the GitHub job summary in CI)
-     - github: CI only, annotates failed tests directly on the run / pull request
   */
   //  Each entry is a [reporterName, options?] pair.
      reporter: [
-    ['html', { open: process.env.CI ? 'never' : 'on-failure' }],
-    ['list'],
-    ['junit', { outputFile: 'playwright-report/results.xml' }],
+    process.env.CI ? ['blob', { outputDir: 'blob-report', fileName: 'report.zip' }] : ['html', { open: 'on-failure' }],
     ['./reporters/customReporter.ts'],
-    ...(process.env.CI ? [['github'] as ['github']] : []),
   ],
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
@@ -103,6 +99,7 @@ export default defineConfig({
       testMatch: '**/0.PlaywrightConcepts/**/*.spec.ts',
       retries: 0,
       use: { ...devices['Desktop Chrome'], video: 'on' },
+      workers: 1
     },
 
     {
