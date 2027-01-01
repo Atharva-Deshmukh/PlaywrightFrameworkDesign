@@ -6,6 +6,18 @@ scripts step by step
 yarn run playwright test tests/stable/ui_2/RentalsPage.spec.ts --project=stable --debug
 
 
+RETRIES:
+----------------
+- By default failing tests are not retried.
+
+export default defineConfig({
+  // Give failing tests 3 retry attempts
+  retries: 3,
+});
+
+its a framework level option, hence used outside use {}
+
+
 SOFT ASSERTIONS:
 ----------------
 
@@ -16,6 +28,80 @@ failed soft assertions do not terminate test execution, but mark the test as fai
 await expect.soft(page.getByTestId('status')).toHaveText('Success');
 await expect.soft(page.getByTestId('eta')).toHaveText('1 day');
 
+
+PLAYWRIGHT.CONFIG.TS file
+-------------------------
+
+use: {} can be defined at two levels:
+  1. Outside projects[] – Global configuration applicable to all projects.
+
+    export default defineConfig({
+      use: {
+        browserName: 'chromium',
+        headless: true,
+        screenshot: 'only-on-failure',
+        trace: 'on-first-retry',
+      },
+
+      projects: [
+        {
+          name: 'Chrome',
+        },
+        {
+          name: 'Firefox',
+          use: {
+            browserName: 'firefox',
+          },
+        },
+      ],
+    });
+
+
+  2. Inside projects[] – Configuration specific to an individual project.
+
+
+    export default defineConfig({
+    projects: [
+      {
+        name: 'Chrome',
+        use: {
+          browserName: 'chromium',
+          headless: true,
+        },
+      },
+      {
+        name: 'Firefox',
+        use: {
+          browserName: 'firefox',
+          headless: false,
+        },
+      },
+    ],
+  });
+
+
+When there are multiple config files, use --config flag
+playwright.config.ts
+playwright.chrome.config.ts
+playwright.regression.config.ts
+playwright.staging.config.ts
+
+npx playwright test --config=playwright.chrome.config.ts
+
+or we can directly add them in package.json scripts
+
+{
+  "scripts": {
+    "test": "playwright test",
+    "test:chrome": "playwright test --config=playwright.chrome.config.ts",
+    "test:regression": "playwright test --config=playwright.regression.config.ts",
+    "test:staging": "playwright test --config=playwright.staging.config.ts"
+  }
+}
+
+npm run test:chrome
+npm run test:regression
+npm run test:staging
 
 
 Understanding Glob patterns:
@@ -78,3 +164,149 @@ Understanding Glob patterns:
         Not Matches:
             file123.txt
             fileabc.txt
+
+Workers
+-------
+
+Workers are isolated processes.
+
+Things shared between Workers:
+
+Environment variables (initial values) - All workers inherit environment variables from the process that launches them.
+Configuration - Workers use the configuration supplied by the Playwright test runner.
+External resources - Workers can access the same database, API, files, and external services, provided they have access.
+Test files and source code - Workers execute the same project code and can access the same test files.
+
+Not shared:
+
+Global variables - Each worker has its own JavaScript memory
+Browser instances - Each worker has its own worker-scoped browser fixture.
+Browser contexts and pages - Each test gets its own isolated context and page by default.
+In-memory objects - Objects, arrays, counters and variables created in one worker's memory are not automatically accessible to another worker.
+Changes to process.env - Changing an environment variable inside one worker does not change the value in another worker.
+
+When a test fails and Playwright considers the worker potentially unreliable, 
+it discards that worker and starts a new worker to continue execution.
+The replacement worker has a fresh process and browser instance.
+This ensures that subsequent tests do not inherit potentially corrupted worker state.
+
+PARALLELISM:
+------------
+
+By default, test files execute in parallel, while tests within a file execute sequentially.
+
+If you want all test files to execute sequentially, you can configure a single worker.
+
+Way 1: Command line
+  npx playwright test --workers=1
+
+Way 2: Configuration file
+  export default defineConfig({
+      workers: 1,
+  });
+
+
+                                        How to limit workers?
+                                        ---------------------
+
+Way-1: CLI --> npx playwright test --workers 4
+
+Way-2: config file
+    export default defineConfig({
+    // Limit the number of workers on CI, use default locally
+    workers: process.env.CI ? 2 : undefined,
+    });
+
+                                    How to Disable parallelism?
+                                    --------------------------
+
+Way-1: CLI --> npx playwright test --workers=1
+Way-2: config file -->   workers: 1,
+
+How to parallelize tests within a single file?
+----------------------------------------------
+
+Way 1: Using test.describe.configure()
+
+    import { test, expect } from '@playwright/test';
+
+    test.describe.configure({ mode: 'parallel' });
+
+    test('runs in parallel 1', async ({ page }) => {
+        await expect(true).toBeTruthy();
+    });
+
+    test('runs in parallel 2', async ({ page }) => {
+        await expect(true).toBeTruthy();
+    });
+
+    test('runs in parallel 3', async ({ page }) => {
+        await expect(true).toBeTruthy();
+    });
+
+
+CATCH HERE, if there are hooks:
+
+    import { test, expect } from '@playwright/test';
+
+    test.describe.configure({ mode: 'parallel' });
+
+    test.beforeEach(async ({ page }) => {
+        console.log('Before each test');
+    });
+
+    test.afterEach(async ({ page }) => {
+        console.log('After each test');
+    });
+
+    test('Test 1', async ({ page }) => {
+        console.log('Running Test 1');
+    });
+
+    test('Test 2', async ({ page }) => {
+        console.log('Running Test 2');
+    });
+
+    test('Test 3', async ({ page }) => {
+        console.log('Running Test 3');
+    });
+
+If all three tests run in separate workers, 
+the beforeEach hook runs once in each worker, immediately before its test. 
+The afterEach hook runs after its test.
+
+beforeAll and afterAll hook
+In parallel mode, Playwright runs the tests in separate worker processes. 
+Therefore, beforeAll and afterAll can run once per worker, rather than once globally 
+for the entire describe block.
+
+Way 2: Using fullyParallel in playwright.config.ts
+
+    import { defineConfig } from '@playwright/test';
+
+    export default defineConfig({
+
+        fullyParallel: true,
+
+        workers: 4,
+
+    });
+
+
+  TESTINFO:
+  ---------
+
+  import { test, expect } from '@playwright/test';
+
+test('TestInfo Object', async ({ page }, testInfo) => {
+
+  /**
+   * TEST INFORMATION
+   */
+  console.log('Test title:', testInfo.title);
+  console.log('Test title path:', testInfo.titlePath);
+  console.log('Test ID:', testInfo.testId);
+  console.log('Test file:', testInfo.file);
+  console.log('Project name:', testInfo.project.name);
+
+});
